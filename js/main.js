@@ -34,3 +34,21 @@ if (video && botonVideo) {
     }
   });
 }
+// ---------- 3. Cursor personalizado ----------
+
+if (window.matchMedia("(hover: hover)").matches) {
+
+  const cursor = document.createElement("div");
+
+  cursor.classList.add("cursor-punto");
+
+  document.body.appendChild(cursor);
+
+  document.addEventListener("mousemove", (evento) => {
+
+    cursor.style.left = evento.clientX + "px";
+    cursor.style.top = evento.clientY + "px";
+
+  });
+
+}
