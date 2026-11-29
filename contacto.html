@@ -20,7 +20,7 @@
 
   <header class="container">
     <p class="titulo-sitio">KatDog</p>
-    <p class="lema">Desde Salta pal Mundo</p>
+    <p class="lema">Desde Salta para Mundo</p>
 
     <nav class="navbar navbar-expand-lg" aria-label="Principal">
       <div class="container-fluid">
@@ -86,21 +86,79 @@
 
       <h1>Contacto</h1>
 
-      <p>
-        Para consultas, contrataciones y propuestas de eventos,
-        podés comunicarte con nosotros a través de nuestro correo.
-      </p>
+      <div class="row g-5">
 
-      <div class="contacto-datos">
-        <span>BOOKING Y CONTRATACIONES</span>
+      <!-- Datos de contacto -->
+      <section class="col-lg-5" aria-labelledby="titulo-datos">
+        <h2 id="titulo-datos">Booking y consultas</h2>
+        <p>¿Querés que toquemos en tu fiesta o tenés una propuesta? Escribinos.</p>
+        <ul class="lista-contacto">
+          <li><strong>Mail:</strong> <a href="mailto:katdog.booking@gmail.com">katdog.booking@gmail.com</a></li>
+          <li><strong>Instagram:</strong> @Katdog</li>
+        </ul>
+      </section>
 
-        <a href="mailto:katdog.booking@gmail.com">
-          katdog.booking@gmail.com
-        </a>
-      </div>
+      <!-- Formulario -->
+      <section class="col-lg-7" aria-labelledby="titulo-form">
+        <h2 id="titulo-form">Escribinos</h2>
 
-    </section>
+        
+        <form id="formContacto" novalidate>
 
+          <div class="mb-3">
+            <label for="nombre" class="form-label">Nombre</label>
+            <input type="text" class="form-control" id="nombre" name="nombre"
+                   autocomplete="name" aria-describedby="error-nombre" aria-invalid="false">
+            <div class="mensaje-error" id="error-nombre"></div>
+          </div>
+
+          <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" class="form-control" id="email" name="email"
+                   autocomplete="email" aria-describedby="error-email" aria-invalid="false">
+            <div class="mensaje-error" id="error-email"></div>
+          </div>
+
+          <div class="mb-3">
+            <label for="motivo" class="form-label">Motivo</label>
+            <select class="form-select" id="motivo" name="motivo"
+                    aria-describedby="error-motivo" aria-invalid="false">
+              <option value="">Elegí una opción</option>
+              <option value="Booking">Booking</option>
+              <option value="Prensa">Prensa</option>
+              <option value="Colaboración">Colaboración</option>
+              <option value="Otro">Otro</option>
+            </select>
+            <div class="mensaje-error" id="error-motivo"></div>
+          </div>
+
+          <!-- Solo aparece si el motivo es Booking -->
+          <div class="mb-3" id="grupoFecha" hidden>
+            <label for="fecha" class="form-label">Fecha del evento</label>
+            <input type="date" class="form-control" id="fecha" name="fecha"
+                   aria-describedby="error-fecha" aria-invalid="false" disabled>
+            <div class="mensaje-error" id="error-fecha"></div>
+          </div>
+
+          <div class="mb-3">
+            <label for="mensaje" class="form-label">Mensaje</label>
+            <textarea class="form-control" id="mensaje" name="mensaje" rows="5"
+                      aria-describedby="error-mensaje contador" aria-invalid="false"></textarea>
+            <div class="d-flex justify-content-between">
+              <div class="mensaje-error" id="error-mensaje"></div>
+              <div class="contador" id="contador">0 / 500</div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-katdog" id="botonEnviar">Enviar mensaje</button>
+
+          <!-- Resultado del envío: los lectores de pantalla lo anuncian solos -->
+          <div id="estadoEnvio" class="estado-envio" role="status" aria-live="polite"></div>
+
+        </form>
+      </section>
+
+    </div>
   </main>
 
   <footer>
