@@ -1419,3 +1419,17 @@ body {
     display: none;
   }
 }
+
+
+
+
+/*INTERACTIVIDAD CON JS EN EL INICIO!*/
+/* Sección donde aparece el contenido musical */
+#musica-dinamica {
+  width: 100%;
+  min-height: 1px;
+}
+
+.hero-inicio {
+  min-height: 110vh;
+}
