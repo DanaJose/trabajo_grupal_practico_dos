@@ -1433,3 +1433,23 @@ body {
 .hero-inicio {
   min-height: 110vh;
 }
+
+
+/* Instagram en la página de contacto */
+.instagram-link {
+  color: var(--tinta);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.instagram-link i {
+  font-size: 20px;
+}
+
+.instagram-link:hover {
+  color: var(--rojo);
+  transform: scale(1.05);
+}
