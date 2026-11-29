@@ -1340,3 +1340,53 @@ footer .contenedor-footer {
   }
 
 }
+
+/* ---------- GLITCH DE LA GALERÍA ---------- */
+
+/* Las fotos empiezan en blanco y negro */
+.foto-galeria img {
+  filter: grayscale(100%);
+  transition: filter 0.4s ease, transform 0.3s ease;
+}
+
+/* Al pasar el mouse recuperan el color */
+.foto-galeria:hover img {
+  filter: grayscale(0%);
+}
+
+/* Efecto de caos aleatorio */
+.foto-galeria.glitch-random img {
+  filter:
+    grayscale(0%)
+    drop-shadow(5px 0 red)
+    drop-shadow(-5px 0 red);
+
+  animation: glitchRandom 0.25s steps(2);
+}
+
+/* Movimiento del glitch */
+@keyframes glitchRandom {
+  0% {
+    transform: translate(0, 0);
+  }
+
+  25% {
+    transform: translate(5px, -2px);
+  }
+
+  50% {
+    transform: translate(-5px, 2px);
+  }
+
+  75% {
+    transform: translate(3px, 1px);
+  }
+
+  100% {
+    transform: translate(0, 0);
+  }
+}
+/* En celulares, al tocar una foto, aparece a color */
+.foto-galeria.activa img {
+  filter: grayscale(0%);
+}
