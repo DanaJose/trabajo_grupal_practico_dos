@@ -1390,3 +1390,32 @@ footer .contenedor-footer {
 .foto-galeria.activa img {
   filter: grayscale(0%);
 }
+/* ---------- CURSOR PERSONALIZADO ---------- */
+
+body {
+  cursor: none;
+}
+
+.cursor-punto {
+  width: 10px;
+  height: 10px;
+  background-color: #b01419;
+  border-radius: 50%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+}
+
+/* En celulares dejamos el comportamiento táctil normal */
+@media (hover: none) {
+  body {
+    cursor: auto;
+  }
+
+  .cursor-punto {
+    display: none;
+  }
+}
