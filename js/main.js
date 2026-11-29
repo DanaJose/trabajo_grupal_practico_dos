@@ -52,3 +52,96 @@ if (window.matchMedia("(hover: hover)").matches) {
   });
 
 }
+
+
+// ======================================
+// CARGA DINÁMICA DE MUSICA.HTML
+// ======================================
+
+const destinoMusica = document.getElementById("musica-contenido");
+
+let musicaCargada = false;
+
+// ======================================
+// FUNCIÓN PARA CARGAR MÚSICA
+// ======================================
+
+async function cargarMusica() {
+
+  if (musicaCargada || !destinoMusica) return;
+
+  musicaCargada = true;
+
+  try {
+
+    const rutaMusica = window.location.hostname === "danajose.github.io"
+      ? "musica/"
+      : "musica.html";
+
+    const respuesta = await fetch(rutaMusica);
+
+    if (!respuesta.ok) {
+      throw new Error("No se pudo encontrar Música");
+    }
+
+    const html = await respuesta.text();
+
+    const documento = new DOMParser().parseFromString(
+      html,
+      "text/html"
+    );
+
+    const contenidoMusica = documento.querySelector("main");
+
+    if (!contenidoMusica) {
+      throw new Error("No se encontró el elemento main");
+    }
+
+    destinoMusica.appendChild(
+      document.importNode(contenidoMusica, true)
+    );
+
+    console.log("¡Música cargada correctamente!");
+
+  } catch (error) {
+
+    console.error("Error al cargar Música:", error);
+
+    destinoMusica.textContent = "Error: " + error.message;
+
+    musicaCargada = false;
+  }
+}
+
+// ======================================
+// DETECTAR EL FINAL DE LA PORTADA
+// ======================================
+
+const portada = document.querySelector(".hero-inicio");
+
+let cargaActivada = false;
+
+function detectarFinalPortada() {
+
+  if (!portada || !destinoMusica || cargaActivada) return;
+
+  const finalPortada = portada.getBoundingClientRect().bottom;
+
+  if (
+    window.scrollY > 30 &&
+    finalPortada <= window.innerHeight + 80
+  ) {
+
+    cargaActivada = true;
+
+    console.log("¡Llegaste al final de la portada!");
+
+    cargarMusica();
+
+    window.removeEventListener("scroll", detectarFinalPortada);
+  }
+}
+
+if (portada && destinoMusica) {
+  window.addEventListener("scroll", detectarFinalPortada);
+}
