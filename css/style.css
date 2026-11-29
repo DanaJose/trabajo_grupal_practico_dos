@@ -1316,3 +1316,61 @@ footer .contenedor-footer {
   }
 
 }
+
+/* FORMULARIO DE CONTACTO 
+
+/* El aviso de error no ocupa lugar cuando está vacío */
+.mensaje-error:empty { display: none; }
+
+/* Campos con error: borde en un rojo claro, que se ve bien sobre negro */
+.form-control.is-invalid,
+.form-select.is-invalid {
+  border-color: #ff5555;
+}
+.form-control.is-invalid:focus,
+.form-select.is-invalid:focus {
+  border-color: #ff5555;
+  box-shadow: 0 0 0 3px rgba(255, 85, 85, 0.25);
+}
+
+/* Contador de caracteres del mensaje */
+.contador {
+  font-size: 0.9rem;
+  color: var(--humo);
+  margin-top: 0.25rem;
+  margin-left: auto;
+  white-space: nowrap;
+}
+.contador-excedido {
+  color: #ff5555;
+  font-weight: 700;
+}
+
+/* Resultado del envío */
+.estado-envio:empty { display: none; }
+.estado-envio {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radio);
+  font-weight: 500;
+}
+.estado-ok {
+  background-color: rgba(62, 207, 122, 0.12);
+  border: 1.5px solid #3ecf7a;
+  color: #8be3ab;
+}
+.estado-error {
+  background-color: rgba(255, 85, 85, 0.12);
+  border: 1.5px solid #ff5555;
+  color: #ffb3b3;
+}
+
+/* Datos de contacto */
+.lista-contacto { list-style: none; padding-left: 0; }
+.lista-contacto li { margin-bottom: 0.5rem; }
+.lista-contacto a {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.lista-contacto a:hover { color: #ff5555; }
