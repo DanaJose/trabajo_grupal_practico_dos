@@ -580,6 +580,17 @@ footer .contenedor-footer {
   z-index: 1;
 }
 
+/* Enlaces de las imágenes de la portada: el aro de foco se dibuja sobre la imagen */
+.boton-katdog:focus-visible {
+  outline: none;
+}
+
+.boton-katdog:focus-visible img {
+  outline: 3px solid #fff;
+  outline-offset: 6px;
+  border-radius: 6px;
+}
+
 /* Pie dentro del video */
 .hero-pie {
   display: flex;
