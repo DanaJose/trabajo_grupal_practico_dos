@@ -3,26 +3,45 @@
 // =========================================================
 
 // ---------- 1. Marcar la página activa en el menú ----------
-const pagina = location.pathname.split("/").pop() || "index.html";
+function marcarPaginaActiva() {
+  // Saca "index.html" del final, así "/trayectoria/" y "/trayectoria/index.html"
+  // cuentan como la misma página
+  const limpiar = ruta => ruta.replace(/index\.html$/, "");
+  const paginaActual = limpiar(location.pathname);
 
-document.querySelectorAll(".navbar a[href]").forEach(enlace => {
-  if (enlace.getAttribute("href").split("#")[0] === pagina) {
-    enlace.classList.add("active");
-    const menu = enlace.closest(".dropdown");
-    if (menu) menu.querySelector(".dropdown-toggle").classList.add("active");
-  }
-});
+  document
+    .querySelectorAll(".navbar .nav-link[href], .navbar .dropdown-item[href]")
+    .forEach(enlace => {
+      // Los botones de los desplegables llevan href="#": se saltean
+      if (enlace.getAttribute("href") === "#") return;
+
+      // enlace.pathname es la ruta completa ya resuelta (por ejemplo "/trayectoria/"),
+      // aunque en el HTML esté escrita como "../trayectoria/"
+      if (limpiar(enlace.pathname) === paginaActual) {
+        enlace.classList.add("active");
+        enlace.setAttribute("aria-current", "page");
+
+        // Si está dentro de un desplegable, también se marca el botón del desplegable
+        const menu = enlace.closest(".dropdown");
+        if (menu) menu.querySelector(".dropdown-toggle").classList.add("active");
+      }
+    });
+}
 
 // ---------- 2. Video de fondo de la portada ----------
-const video = document.querySelector(".hero-video");
-const botonVideo = document.getElementById("btnVideo");
+function controlarVideo() {
+  const video = document.querySelector(".hero-video");
+  if (!video) return;   // en las otras páginas no hay video
 
-if (video && botonVideo) {
-  // Si la persona pidió menos movimiento en su sistema, arranca pausado
+  const botonVideo = document.getElementById("btnVideo");
+
+  // Si la persona pidió menos movimiento en su sistema, el video arranca pausado
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     video.pause();
-    botonVideo.textContent = "Reproducir video";
+    if (botonVideo) botonVideo.textContent = "Reproducir video";
   }
+
+  if (!botonVideo) return;
 
   botonVideo.addEventListener("click", () => {
     if (video.paused) {
@@ -34,114 +53,89 @@ if (video && botonVideo) {
     }
   });
 }
-// ---------- 3. Cursor personalizado ----------
 
-if (window.matchMedia("(hover: hover)").matches) {
+// ---------- 3. Cursor personalizado (el punto) ----------
+function activarCursorPersonalizado() {
+  // Solo en dispositivos con mouse; en celulares se deja el comportamiento táctil normal
+  if (!window.matchMedia("(hover: hover)").matches) return;
 
   const cursor = document.createElement("div");
-
   cursor.classList.add("cursor-punto");
-
+  cursor.style.opacity = "0";          // no se ve hasta que se mueva el mouse
   document.body.appendChild(cursor);
 
-  document.addEventListener("mousemove", (evento) => {
+  // Recién ahora se oculta el cursor del sistema: si algo fallara antes,
+  // la persona seguiría viendo su cursor normal
+  document.body.classList.add("cursor-activo");
 
+  document.addEventListener("mousemove", evento => {
     cursor.style.left = evento.clientX + "px";
     cursor.style.top = evento.clientY + "px";
-
+    cursor.style.opacity = "1";
   });
 
+  // Si el mouse sale de la ventana, el punto se esconde
+  document.documentElement.addEventListener("mouseleave", () => {
+    cursor.style.opacity = "0";
+  });
 }
 
-
-// ======================================
-// CARGA DINÁMICA DE MUSICA.HTML
-// ======================================
-
-const destinoMusica = document.getElementById("musica-contenido");
-
-let musicaCargada = false;
-
-// ======================================
-// FUNCIÓN PARA CARGAR MÚSICA
-// ======================================
-
-async function cargarMusica() {
-
-  if (musicaCargada || !destinoMusica) return;
-
-  musicaCargada = true;
-
+// ---------- 4. Carga dinámica de la página de Música en el inicio ----------
+async function cargarMusica(destino) {
   try {
-
-    const rutaMusica = window.location.hostname === "danajose.github.io"
-      ? "musica/"
-      : "musica.html";
-
-    const respuesta = await fetch(rutaMusica);
+    // La ruta es la misma en tu computadora (Live Server) y en GitHub Pages
+    const respuesta = await fetch("musica/");
 
     if (!respuesta.ok) {
-      throw new Error("No se pudo encontrar Música");
+      throw new Error("No se pudo encontrar la página de Música");
     }
 
     const html = await respuesta.text();
+    const documento = new DOMParser().parseFromString(html, "text/html");
+    const principal = documento.querySelector("main");
 
-    const documento = new DOMParser().parseFromString(
-      html,
-      "text/html"
-    );
-
-    const contenidoMusica = documento.querySelector("main");
-
-    if (!contenidoMusica) {
-      throw new Error("No se encontró el elemento main");
+    if (!principal) {
+      throw new Error("No se encontró el contenido de Música");
     }
 
-    destinoMusica.appendChild(
-      document.importNode(contenidoMusica, true)
-    );
-
-    console.log("¡Música cargada correctamente!");
+    // El contenido se copia dentro de un <div>: la portada ya tiene su propio <main>
+    // y una página tiene que tener uno solo
+    const bloque = document.createElement("div");
+    bloque.className = principal.className;
+    bloque.append(...document.importNode(principal, true).childNodes);
+    destino.appendChild(bloque);
 
   } catch (error) {
-
     console.error("Error al cargar Música:", error);
 
-    destinoMusica.textContent = "Error: " + error.message;
-
-    musicaCargada = false;
+    destino.textContent = "No pudimos cargar la música acá. ";
+    const enlace = document.createElement("a");
+    enlace.href = "musica/";
+    enlace.textContent = "Ir a la página de Música";
+    destino.appendChild(enlace);
   }
 }
 
-// ======================================
-// DETECTAR EL FINAL DE LA PORTADA
-// ======================================
+// Detecta cuándo se llega al final de la portada y entonces carga la música
+function cargarMusicaAlFinalDeLaPortada() {
+  const portada = document.querySelector(".hero-inicio");
+  const destino = document.getElementById("musica-contenido");
+  if (!portada || !destino) return;   // solo existe en el inicio
 
-const portada = document.querySelector(".hero-inicio");
+  function detectarFinalPortada() {
+    const finalPortada = portada.getBoundingClientRect().bottom;
 
-let cargaActivada = false;
-
-function detectarFinalPortada() {
-
-  if (!portada || !destinoMusica || cargaActivada) return;
-
-  const finalPortada = portada.getBoundingClientRect().bottom;
-
-  if (
-    window.scrollY > 30 &&
-    finalPortada <= window.innerHeight + 80
-  ) {
-
-    cargaActivada = true;
-
-    console.log("¡Llegaste al final de la portada!");
-
-    cargarMusica();
-
-    window.removeEventListener("scroll", detectarFinalPortada);
+    if (window.scrollY > 30 && finalPortada <= window.innerHeight + 80) {
+      window.removeEventListener("scroll", detectarFinalPortada);  // se carga una sola vez
+      cargarMusica(destino);
+    }
   }
+
+  window.addEventListener("scroll", detectarFinalPortada, { passive: true });
 }
 
-if (portada && destinoMusica) {
-  window.addEventListener("scroll", detectarFinalPortada);
-}
+// ---------- Arranque: se ejecuta todo al cargar la página ----------
+marcarPaginaActiva();
+controlarVideo();
+activarCursorPersonalizado();
+cargarMusicaAlFinalDeLaPortada();
