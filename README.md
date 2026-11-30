@@ -22,7 +22,7 @@ KatDog es un sitio web creado para presentar al dúo de DJs **KatDog**, integrad
 - **Sitio publicado:** https://danajose.github.io/trabajo_grupal_practico_dos/index.html
 - **Documentación del proyecto (PDF):**## Documentación
 
-[Ver documentación en PDF](documentos/NOMBRE-DE-TU-CARPETA/NOMBRE-DEL-PDF.pdf)
+[Ver documentación PDF](documentos/informe.pdf)
 
 ## Tecnologías utilizadas
 
