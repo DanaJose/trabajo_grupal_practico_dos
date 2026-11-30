@@ -20,7 +20,9 @@ KatDog es un sitio web creado para presentar al dúo de DJs **KatDog**, integrad
 ## Acceso al sitio
 
 - **Sitio publicado:** https://danajose.github.io/trabajo_grupal_practico_dos/index.html
-- **Documentación del proyecto (PDF):** https://canva.link/e7myt77ld312752
+- **Documentación del proyecto (PDF):**## Documentación
+
+[Ver documentación PDF](documentos/informe.pdf)
 
 ## Tecnologías utilizadas
 
@@ -51,3 +53,6 @@ Durante el desarrollo de KatDog utilizamos **ChatGPT y Claude** como herramienta
 - **Corrección de código:** para localizar errores y mejorar la organización de HTML, CSS y JavaScript.
 
 Las respuestas obtenidas fueron revisadas, probadas y adaptadas por el grupo. La identidad visual, la propuesta estética y las decisiones finales del proyecto fueron desarrolladas por sus integrantes.
+## Documentación
+
+
