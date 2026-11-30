@@ -1166,6 +1166,15 @@ footer .contenedor-footer {
   animation-delay: 1.8s;
 }
 
+.foto-6 {
+    width: 25%;
+  height: 520px;
+  top: 460px;
+  left: -2%;
+  transform: rotate(-4deg);
+  animation-delay: 0.8s;
+}
+
 /* Animación de aparición */
 @keyframes aparecerFoto {
   from {
