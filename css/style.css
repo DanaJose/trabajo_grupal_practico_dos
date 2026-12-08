@@ -212,6 +212,14 @@ header {
   background-color: transparent;
   color: var(--rojo-claro);
 }
+.separador {
+  border: 0;
+  border-top: 1.5px solid var(--rojo);
+  width: 100%;
+  padding: 0;
+  margin: 1.7rem 0 1.7rem;
+  opacity: 1;
+}
 
 
 /* ---------- 5. DESPLEGABLES ---------- */
@@ -620,7 +628,7 @@ footer .contenedor-footer {
 .boton-katdog:focus-visible {
   outline: none;
 }
-
+s
 .boton-katdog:focus-visible img {
   outline: 3px solid #fff;
   outline-offset: 6px;
