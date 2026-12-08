@@ -1,16 +1,16 @@
 /* =========================================================
-   style.css: TP2 Informática General 2026 (KatDog)
+   style.css: TP2 InformÃ¡tica General 2026 (KatDog)
 
    Colores del logo: rojo #d7061c y negro #201e1f
    Orden del archivo:
     1. Variables            9. Formulario y avisos
     2. Base                10. Footer
     3. Cabecera            11. Inicio (video, logo y pie)
-    4. Menú                12. Box de KatDog
+    4. MenÃº                12. Box de KatDog
     5. Desplegables        13. Movimiento reducido
     6. Botones             14. Componentes compartidos
-    7. Portada general     15. Trayectoria, Música, En vivo,
-    8. Tarjetas y galería      Galería, Nosotros y Contacto
+    7. Portada general     15. Trayectoria, MÃºsica, En vivo,
+    8. Tarjetas y galerÃ­a      GalerÃ­a, Nosotros y Contacto
                            16. Glitch, cursor y extras del inicio
 
    Puntos de corte (los mismos que Bootstrap):
@@ -23,13 +23,13 @@
 :root {
   /* Colores del logo */
   --rojo: #d7061c;
-  --negro: #0000;
+  --negro: #000000;
 
   /* Derivados de los colores del logo */
   --rojo-oscuro: #a80416;   /* hover de botones */
   --rojo-claro: #ff5a6a;    /* rojo para texto chico, enlaces, errores y foco */
-  --superficie: #151314;    /* tarjetas, menús y campos (más oscuro que el fondo) */
-  --borde: #00000;         /* líneas suaves */
+  --superficie: #111111;    /* tarjetas, menÃºs y campos (mÃ¡s oscuro que el fondo) */
+  --borde: #333333;         /* lÃ­neas suaves */
 
   /* Neutros */
   --tinta: #ffffff;
@@ -83,7 +83,7 @@ p, li {
 }
 
 /* El rojo del logo sobre negro tiene poco contraste en texto chico,
-   por eso los enlaces usan su versión clara */
+   por eso los enlaces usan su versiÃ³n clara */
 a {
   color: var(--rojo-claro);
 }
@@ -129,7 +129,7 @@ header {
 }
 
 
-/* ---------- 4. MENÚ ---------- */
+/* ---------- 4. MENÃš ---------- */
 
 .navbar {
   background-color: var(--superficie);
@@ -262,14 +262,14 @@ header {
 }
 
 
-/* ---------- 7. PORTADA GENERAL (para páginas internas con foto de fondo) ---------- */
+/* ---------- 7. PORTADA GENERAL (para pÃ¡ginas internas con foto de fondo) ---------- */
 
 .hero {
   min-height: 70vh;
   display: flex;
   align-items: center;
   background-image:
-    linear-gradient(rgba(32, 30, 31, 0.80), rgba(32, 30, 31, 0.92)),
+    linear-gradient(rgba(0, 0, 0, 0.80), rgba(0, 0, 0, 0.92)),
     url("../img/hero/hero.jpg");
   background-size: cover;
   background-position: center;
@@ -284,7 +284,7 @@ header {
 }
 
 
-/* ---------- 8. TARJETAS Y GALERÍA SIMPLE ---------- */
+/* ---------- 8. TARJETAS Y GALERÃA SIMPLE ---------- */
 
 .tarjeta {
   background-color: var(--superficie);
@@ -384,7 +384,7 @@ header {
   font-weight: 700;
 }
 
-/* Resultado del envío */
+/* Resultado del envÃ­o */
 .estado-envio:empty {
   display: none;
 }
@@ -486,7 +486,7 @@ footer .contenedor-footer {
   z-index: -1;
 }
 
-/* Menú en blanco sobre el video */
+/* MenÃº en blanco sobre el video */
 .pagina-inicio .navbar {
   background-color: rgba(0, 0, 0, 0.4);
   border-color: rgba(255, 255, 255, 0.7);
@@ -512,7 +512,7 @@ footer .contenedor-footer {
 }
 
 .pagina-inicio .dropdown-menu {
-  background-color: rgba(32, 30, 31, 0.94);
+  background-color: rgba(0, 0, 0, 0.94);
   border-color: rgba(255, 255, 255, 0.7);
 }
 
@@ -531,7 +531,7 @@ footer .contenedor-footer {
   outline-color: #fff;
 }
 
-/* Imágenes superpuestas */
+/* ImÃ¡genes superpuestas */
 .hero-centro {
   flex: 1;
   display: flex;
@@ -580,7 +580,7 @@ footer .contenedor-footer {
   z-index: 1;
 }
 
-/* Enlaces de las imágenes de la portada: el aro de foco se dibuja sobre la imagen */
+/* Enlaces de las imÃ¡genes de la portada: el aro de foco se dibuja sobre la imagen */
 .boton-katdog:focus-visible {
   outline: none;
 }
@@ -683,8 +683,8 @@ footer .contenedor-footer {
     animation: none !important;
   }
 
-  /* Sin esto, las fotos de la galería quedarían invisibles: la regla de arriba
-     apaga la animación que las hace aparecer */
+  /* Sin esto, las fotos de la galerÃ­a quedarÃ­an invisibles: la regla de arriba
+     apaga la animaciÃ³n que las hace aparecer */
   .foto-galeria {
     opacity: 1 !important;
   }
@@ -693,7 +693,7 @@ footer .contenedor-footer {
 
 /* ---------- 14. COMPONENTES COMPARTIDOS ---------- */
 
-/* Etiqueta pequeña sobre el título de cada página */
+/* Etiqueta pequeÃ±a sobre el tÃ­tulo de cada pÃ¡gina */
 .etiqueta,
 .etiqueta-musica,
 .etiqueta-galeria,
@@ -707,7 +707,7 @@ footer .contenedor-footer {
   margin-bottom: 0.75rem;
 }
 
-/* Encabezado de bloque numerado (Música y En vivo) */
+/* Encabezado de bloque numerado (MÃºsica y En vivo) */
 .encabezado-bloque,
 .titulo-video-en-vivo {
   display: flex;
@@ -748,7 +748,7 @@ footer .contenedor-footer {
   margin-top: 1rem;
 }
 
-/* Frase de cierre (Galería y En vivo) */
+/* Frase de cierre (GalerÃ­a y En vivo) */
 .cierre-galeria,
 .cierre-en-vivo {
   text-align: center;
@@ -768,7 +768,7 @@ footer .contenedor-footer {
 
 /* ---------- 15A. TRAYECTORIA ---------- */
 
-/* Alineación de los textos */
+/* AlineaciÃ³n de los textos */
 .encabezado-trayectoria h1,
 .trayectoria section:not(.encabezado-trayectoria) h2,
 .trayectoria section:not(.encabezado-trayectoria) p {
@@ -816,7 +816,7 @@ footer .contenedor-footer {
   font-size: 1.6rem;
 }
 
-/* Detalle rojo en los títulos */
+/* Detalle rojo en los tÃ­tulos */
 .trayectoria h2::after {
   content: "";
   display: block;
@@ -826,7 +826,7 @@ footer .contenedor-footer {
   margin-top: 0.8rem;
 }
 
-/* Párrafos */
+/* PÃ¡rrafos */
 .trayectoria section p {
   color: var(--humo);
   max-width: 700px;
@@ -834,7 +834,7 @@ footer .contenedor-footer {
   font-size: 1rem;
 }
 
-/* Estadísticas */
+/* EstadÃ­sticas */
 .estadisticas {
   width: 40%;
   margin: 2rem auto;
@@ -896,14 +896,14 @@ footer .contenedor-footer {
 }
 
 
-/* ---------- 15B. MÚSICA ---------- */
+/* ---------- 15B. MÃšSICA ---------- */
 
 .pagina-musica {
   padding-top: 65px;
   padding-bottom: 80px;
 }
 
-/* Introducción */
+/* IntroducciÃ³n */
 .introduccion-musica {
   max-width: 750px;
   margin-bottom: 65px;
@@ -1000,7 +1000,7 @@ footer .contenedor-footer {
   overflow: hidden;
 }
 
-/* Títulos SET 01, SET 02, etc. */
+/* TÃ­tulos SET 01, SET 02, etc. */
 .tarjeta-set h3 {
   margin: 0 0 1rem;
   font-family: var(--fuente-titulo);
@@ -1058,13 +1058,13 @@ footer .contenedor-footer {
 }
 
 
-/* ---------- 15D. GALERÍA: COLLAGE ---------- */
+/* ---------- 15D. GALERÃA: COLLAGE ---------- */
 
 .pagina-galeria {
   overflow: hidden;
 }
 
-/* Introducción */
+/* IntroducciÃ³n */
 .intro-galeria {
   text-align: center;
   padding: 65px 0 20px;
@@ -1175,7 +1175,7 @@ footer .contenedor-footer {
   animation-delay: 0.8s;
 }
 
-/* Animación de aparición */
+/* AnimaciÃ³n de apariciÃ³n */
 @keyframes aparecerFoto {
   from {
     opacity: 0;
@@ -1411,7 +1411,7 @@ footer .contenedor-footer {
 }
 
 
-/* ---------- 16A. GALERÍA: EFECTO GLITCH ---------- */
+/* ---------- 16A. GALERÃA: EFECTO GLITCH ---------- */
 
 /* Las fotos empiezan en blanco y negro */
 .foto-galeria img {
@@ -1465,7 +1465,7 @@ footer .contenedor-footer {
 
 /* ---------- 16B. CURSOR PERSONALIZADO (el punto) ---------- */
 
-/* El cursor del sistema solo se oculta cuando main.js ya creó el punto
+/* El cursor del sistema solo se oculta cuando main.js ya creÃ³ el punto
    y le puso la clase cursor-activo al body */
 body.cursor-activo {
   cursor: none;
@@ -1485,7 +1485,7 @@ body.cursor-activo {
   transform: translate(-50%, -50%);
 }
 
-/* En celulares se deja el comportamiento táctil normal */
+/* En celulares se deja el comportamiento tÃ¡ctil normal */
 @media (hover: none) {
   body.cursor-activo {
     cursor: auto;
@@ -1499,13 +1499,13 @@ body.cursor-activo {
 
 /* ---------- 16C. EXTRAS DEL INICIO ---------- */
 
-/* Lugar donde aparece la música cargada con JavaScript */
+/* Lugar donde aparece la mÃºsica cargada con JavaScript */
 #musica-contenido {
   width: 100%;
   min-height: 1px;
 }
 
-/* Instagram en la página de contacto */
+/* Instagram en la pÃ¡gina de contacto */
 .instagram-link {
   color: var(--tinta);
   text-decoration: none;
