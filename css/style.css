@@ -1490,3 +1490,9 @@ body.cursor-activo {
   color: var(--rojo-claro);
   transform: scale(1.05);
 }
+.logo-sitio {
+  width: 190px;
+  height: auto;
+  display: block;
+  margin: 0;
+}
