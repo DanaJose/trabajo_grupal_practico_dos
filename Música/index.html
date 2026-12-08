@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nosotros | KatDog</title>
+  <title>Música | KatDog</title>
 
   <!-- Tipografía -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,7 +17,8 @@
 </head>
 
 <body>
-  <header class="container">
+
+ <header class="container">
 
   <nav class="navbar navbar-expand-lg" aria-label="Principal">
     <div class="container-fluid">
@@ -25,7 +26,6 @@
       <a class="navbar-brand" href="../index.html">
         <img src="../img/nombre.PNG" alt="KatDog" class="logo-sitio">
       </a>
-
 
         <button class="navbar-toggler" type="button"
           data-bs-toggle="collapse" data-bs-target="#menu"
@@ -40,18 +40,22 @@
               <a class="nav-link" href="../index.html">Inicio</a>
             </li>
 
+      
+
+            <!-- Menú KatDog -->
             <li class="nav-item dropdown">
               <a class="nav-link dropdown-toggle" href="#" id="menuKatdog"
                 role="button" data-bs-toggle="dropdown" aria-expanded="false">
                 KatDog
               </a>
+
               <ul class="dropdown-menu" aria-labelledby="menuKatdog">
-                <li><a class="dropdown-item" href="../katdog/">Quién es KatDog</a></li>
+                <li><a class="dropdown-item" href="../katdog/">Sobre KatDog</a></li>
                 <li><a class="dropdown-item" href="../trayectoria/">Trayectoria</a></li>
                 <li><a class="dropdown-item" href="../musica/">Música</a></li>
                 <li><a class="dropdown-item" href="../en-vivo/">En vivo</a></li>
                 <li><a class="dropdown-item" href="../galeria/">Galería</a></li>
-                <li><a class="dropdown-item" href="../nosotros/">Nosotros</a></li>
+    
               </ul>
             </li>
 
@@ -63,47 +67,71 @@
         </div>
       </div>
     </nav>
-  
   </header>
+  <div class="separador"></div>
 
-<hr class="separador">
+  <main class="container pagina-musica">
 
-<main class="container nosotros">
-
-    <h1>Nosotros</h1>
-    <p class="introduccion-nosotros">
-      Detrás de KatDog también están las personas que le dan vida al proyecto.
-    </p>
-
-    <section class="integrante">
-      <div class="foto-integrante">
-        <img src="../img/tribi.jpg" alt="Tribi Bernel">
-      </div>
-
-      <div class="info-integrante">
-        <h2>Tribi Bernel</h2>
-        <p>
-          Tribi es espontáneo, sociable y siempre tiene energía para proponer
-          algo nuevo. Disfruta conectar con los demás y tiene una personalidad
-          divertida y afectuosa que se hace notar tanto arriba como abajo del escenario.
-        </p>
-      </div>
+    <section class="introduccion-musica">
+      <p class="etiqueta-musica">KATDOG / SOUND ARCHIVE</p>
+      <h1>Música</h1>
+      <p>
+        Sets, mezclas y sonidos de KatDog.
+        Un espacio para escuchar y explorar su universo musical.
+      </p>
     </section>
 
-    <section class="integrante integrante-invertido">
-      <div class="foto-integrante">
-        <img src="../img/laucha.jpeg" alt="Lautaro «Laucha» Latorre">
+    <!-- LIVE SET -->
+    <section class="bloque-musical">
+
+      <div class="encabezado-bloque">
+        <span class="numero-musica">01</span>
+        <div>
+          <h2>Live Set</h2>
+          <p>VIDEO / YOUTUBE</p>
+        </div>
       </div>
 
-      <div class="info-integrante">
-        <h2>Lautaro Latorre</h2>
-        <p>
-          Lautaro es tranquilo, observador y práctico. Suele tomarse su tiempo
-          para entender las cosas y encontrar soluciones. Detrás de su perfil
-          reservado hay una persona compañera, cariñosa y siempre atenta
-          a quienes lo rodean.
-        </p>
+      <div class="video-musica">
+        <iframe
+          src="https://www.youtube.com/embed/YbVHA1PrSSI"
+          title="KatDog - Live Set"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen>
+        </iframe>
       </div>
+
+      <p class="descripcion-musica">
+        Una selección musical para escuchar y disfrutar.
+      </p>
+
+    </section>
+
+    <!-- SOUNDTRACK -->
+    <section class="bloque-musical">
+
+      <div class="encabezado-bloque">
+        <span class="numero-musica">02</span>
+        <div>
+          <h2>Soundtrack</h2>
+          <p>SOUND / SOUNDCLOUD</p>
+        </div>
+      </div>
+
+      <div class="soundcloud-musica">
+        <iframe
+          title="KatDog - Roll &amp; Go 22-02-26"
+          height="166"
+          allow="autoplay"
+          src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/katdogmusic/katdog-roll-go-22-02-26&amp;color=%23d71920&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=true">
+        </iframe>
+      </div>
+
+      <p class="descripcion-musica">
+        KatDog — Roll & Go 22-02-26
+      </p>
+
     </section>
 
   </main>
@@ -120,4 +148,3 @@
 
 </body>
 </html>
-
