@@ -40,7 +40,7 @@ function marcarPaginaActiva() {
 
 function controlarVideo() {
 
-  const video = document.querySelector(".hero-video");
+const video = document.querySelector(".video-fondo-global");
 
   if (!video) return;
 
@@ -306,3 +306,43 @@ controlarVideo();
 activarCursorPersonalizado();
 
 cargarSeccionesAlScroll();
+// ---------- CINTA KATDOG ----------
+function iniciarCinta() {
+  const cinta = document.querySelector(".cinta-katdog");
+  const contenido = document.querySelector(".cinta-katdog-contenido");
+
+  if (!cinta || !contenido) return;
+
+  // Evita duplicar el contenido si la función se ejecuta otra vez
+  if (contenido.dataset.duplicado === "true") return;
+
+  const textoOriginal = contenido.innerHTML;
+
+  // Repite el texto varias veces para cubrir todo el recorrido
+  while (contenido.scrollWidth < window.innerWidth * 6) {
+    contenido.innerHTML += textoOriginal;
+  }
+
+  contenido.dataset.duplicado = "true";
+
+  let posicion = 0;
+  const velocidad = 0.5; // Cuanto más alto, más rápido
+
+  function moverCinta() {
+    posicion -= velocidad;
+
+    const mitad = contenido.scrollWidth / 2;
+
+    if (Math.abs(posicion) >= mitad) {
+      posicion = 0;
+    }
+
+    contenido.style.transform = `translateX(${posicion}px)`;
+
+    requestAnimationFrame(moverCinta);
+  }
+
+  moverCinta();
+}
+
+document.addEventListener("DOMContentLoaded", iniciarCinta);
