@@ -21,18 +21,19 @@
 </head>
 
 <body>
-  <!-- Encabezado -->
-+<header class="container">
 
-  <nav class="navbar navbar-expand-lg" aria-label="Principal">
-    <div class="container-fluid">
+  <header class="container">
 
-      <a class="navbar-brand" href="../index.html">
-        <img src="../img/nombre.PNG" alt="KatDog" class="logo-sitio">
-      </a>
+    <nav class="navbar navbar-expand-lg" aria-label="Principal">
+      <div class="container-fluid">
+
+        <a class="navbar-brand" href="../index.html">
+          <img src="../img/nombre.PNG" alt="KatDog" class="logo-sitio">
+        </a>
+
         <button class="navbar-toggler" type="button"
-                data-bs-toggle="collapse" data-bs-target="#menu"
-                aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+          data-bs-toggle="collapse" data-bs-target="#menu"
+          aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
           <span class="navbar-toggler-icon"></span>
         </button>
 
@@ -48,7 +49,7 @@
             <li class="nav-item dropdown">
 
               <a class="nav-link dropdown-toggle" href="#" id="menuKatdog"
-                 role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                role="button" data-bs-toggle="dropdown" aria-expanded="false">
                 KatDog
               </a>
 
@@ -73,16 +74,22 @@
     </nav>
 
   </header>
+
   <div class="separador"></div>
 
   <!-- Contenido principal -->
   <main class="container contacto">
+
+    <!-- Fondo animado -->
     <div class="fondo-contenido">
-  <video class="fondo-global" autoplay muted loop playsinline>
-    <source src="../video/fondo6.mp4" type="video/mp4">
-  </video>
-  <div class="fondo-oscuro"></div>
-</div>
+
+      <video class="fondo-global" autoplay muted loop playsinline>
+        <source src="../video/fondo6s.mp4" type="video/mp4">
+      </video>
+
+      <div class="fondo-oscuro"></div>
+
+    </div>
 
     <section class="contacto-seccion">
 
@@ -107,10 +114,10 @@
             <li>
               <strong>Instagram:</strong>
               <a href="https://www.instagram.com/katdog.ok/"
-                 target="_blank"
-                 rel="noopener noreferrer"
-                 class="instagram-link"
-                 aria-label="Visitar Instagram de KatDog">
+                target="_blank"
+                rel="noopener noreferrer"
+                class="instagram-link"
+                aria-label="Visitar Instagram de KatDog">
                 <i class="bi bi-instagram"></i> @Katdog.ok
               </a>
             </li>
@@ -132,7 +139,7 @@
               <label for="nombre" class="form-label">Nombre</label>
 
               <input type="text" class="form-control" id="nombre" name="nombre" required
-                     autocomplete="name" aria-describedby="error-nombre" aria-invalid="false">
+                autocomplete="name" aria-describedby="error-nombre" aria-invalid="false">
 
               <div class="mensaje-error" id="error-nombre"></div>
 
@@ -144,7 +151,7 @@
               <label for="email" class="form-label">Email</label>
 
               <input type="email" class="form-control" id="email" name="email" required
-                     autocomplete="email" aria-describedby="error-email" aria-invalid="false">
+                autocomplete="email" aria-describedby="error-email" aria-invalid="false">
 
               <div class="mensaje-error" id="error-email"></div>
 
@@ -156,7 +163,7 @@
               <label for="motivo" class="form-label">Motivo</label>
 
               <select class="form-select" id="motivo" name="motivo" required
-                      aria-describedby="error-motivo" aria-invalid="false">
+                aria-describedby="error-motivo" aria-invalid="false">
 
                 <option value="">Elegí una opción</option>
                 <option value="Booking">Booking</option>
@@ -170,13 +177,13 @@
 
             </div>
 
-            <!-- Fecha del evento: aparece cuando se elige Booking -->
+            <!-- Fecha del evento -->
             <div class="mb-3" id="grupoFecha" hidden>
 
               <label for="fecha" class="form-label">Fecha del evento</label>
 
               <input type="date" class="form-control" id="fecha" name="fecha" required
-                     aria-describedby="error-fecha" aria-invalid="false" disabled>
+                aria-describedby="error-fecha" aria-invalid="false" disabled>
 
               <div class="mensaje-error" id="error-fecha"></div>
 
@@ -188,7 +195,7 @@
               <label for="mensaje" class="form-label">Mensaje</label>
 
               <textarea class="form-control" id="mensaje" name="mensaje" rows="5" required
-                        aria-describedby="error-mensaje contador" aria-invalid="false"></textarea>
+                aria-describedby="error-mensaje contador" aria-invalid="false"></textarea>
 
               <div class="d-flex justify-content-between">
 
@@ -232,4 +239,3 @@
 
 </body>
 </html>
-

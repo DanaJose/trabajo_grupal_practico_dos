@@ -748,7 +748,7 @@ s
     font-size: 17px;
     line-height: 1.5;
   }
-  border: 2px solid var(--rojo);
+  border:2px solid var(--rojo);
 }
 
 
@@ -1556,7 +1556,6 @@ body.cursor-activo {
 }
 
 
-
 /* FONDO ANIMADO SOLO EN EL CONTENIDO */
 
 main {
@@ -1589,5 +1588,3 @@ main {
   inset: 0;
   background: rgba(0, 0, 0, 0.75);
 }
-
-
