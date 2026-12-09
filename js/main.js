@@ -317,7 +317,7 @@ function iniciarCinta() {
 
   let posicion = 0;
 
-  const velocidad = 1.5;
+  const velocidad = 0.5;
 
   function moverCinta() {
 
