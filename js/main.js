@@ -254,7 +254,7 @@ function cargarSeccionesAlScroll() {
     const finalAnterior = elementoAnterior.getBoundingClientRect().bottom;
 
     // Cuando la persona se acerca al final de la sección anterior
-    if (finalAnterior <= window.innerHeight + 150) {
+  if (finalAnterior <= 150) {
 
       cargando = true;
 

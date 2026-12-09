@@ -1848,3 +1848,90 @@ main {
   aspect-ratio: 16 / 9;
   object-fit: cover;
 }
+/* AJUSTE DE LA PORTADA DE INICIO */
+
+.pagina-inicio main.contenido-inicio {
+  padding: 0;
+}
+
+.pagina-inicio .hero-inicio {
+  position: relative;
+  height: calc(100svh - 75px);
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.pagina-inicio .hero-inicio header {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+}
+
+.pagina-inicio .hero-centro {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 1rem 10% 1.5rem;
+}
+
+.pagina-inicio .imagenes-superpuestas {
+  min-height: 260px;
+}
+
+.pagina-inicio .imagen-katdoog {
+  top: -30px;
+}
+
+.pagina-inicio .hero-inicio .navbar-collapse {
+  position: relative;
+  z-index: 20;
+}
+
+/* FOOTER VISIBLE EN LA PORTADA */
+
+.pagina-inicio .hero-pie {
+  min-height: 75px;
+  margin: 0;
+  position: relative;
+  z-index: 2;
+}
+/* CINTA HORIZONTAL KATDOG */
+
+.cinta-katdog {
+  width: 100%;
+  overflow: hidden;
+  border-top: 1px solid var(--rojo);
+  border-bottom: 1px solid var(--rojo);
+  padding: 10px 0;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.cinta-katdog-contenido {
+  display: flex;
+  width: max-content;
+  animation: moverCinta 25s linear infinite;
+}
+
+.cinta-katdog-contenido span {
+  flex-shrink: 0;
+  padding-right: 25px;
+  color: var(--rojo);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  white-space: nowrap;
+}
+
+@keyframes moverCinta {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
