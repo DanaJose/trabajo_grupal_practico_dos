@@ -628,7 +628,6 @@ footer .contenedor-footer {
 .boton-katdog:focus-visible {
   outline: none;
 }
-s
 .boton-katdog:focus-visible img {
   outline: 3px solid #fff;
   outline-offset: 6px;
@@ -680,13 +679,15 @@ s
   padding: 2.8rem;
   margin-top: 1.5rem;
 }
+
 .separador {
   border-top: 1.5px solid var(--rojo);
   width: 100%;
   padding: 0;
   margin: 1.7rem 0;
-  opacity:1;
+  opacity: 1;
 }
+
 .imagen-nosotros {
   width: 35%;
   flex-shrink: 0;
@@ -723,11 +724,13 @@ s
   margin-bottom: 0;
 }
 
+/* Adaptación para celulares */
 @media (max-width: 767.98px) {
   .box-nosotros {
     flex-direction: column;
     gap: 1.5rem;
     padding: 1.2rem;
+    border: 2px solid var(--rojo);
   }
 
   .imagen-nosotros {
@@ -740,19 +743,11 @@ s
     order: 1;
   }
 
-  .texto-nosotros h2 {
-    font-size: 2rem;
-  }
-
   .texto-nosotros p {
     font-size: 17px;
     line-height: 1.5;
   }
-  border:2px solid var(--rojo);
 }
-
-
-
 /* ---------- 13. MOVIMIENTO REDUCIDO ---------- */
 
 @media (prefers-reduced-motion: reduce) {
