@@ -1,14 +1,13 @@
 
- // =========================================================
- // main.js: funciones comunes a todas las páginas
- // =========================================================
+// =========================================================
+// main.js: funciones comunes a todas las páginas
+// =========================================================
 
 
 // ---------- 1. Marcar la página activa en el menú ----------
 
 function marcarPaginaActiva() {
 
-  // Quita index.html del final de la ruta
   const limpiar = ruta => ruta.replace(/index\.html$/, "");
 
   const paginaActual = limpiar(location.pathname);
@@ -17,7 +16,6 @@ function marcarPaginaActiva() {
     .querySelectorAll(".navbar .nav-link[href], .navbar .dropdown-item[href]")
     .forEach(enlace => {
 
-      // Saltea los botones de los desplegables
       if (enlace.getAttribute("href") === "#") return;
 
       if (limpiar(enlace.pathname) === paginaActual) {
@@ -25,7 +23,6 @@ function marcarPaginaActiva() {
         enlace.classList.add("active");
         enlace.setAttribute("aria-current", "page");
 
-        // También marca el botón del desplegable
         const menu = enlace.closest(".dropdown");
 
         if (menu) {
@@ -40,14 +37,12 @@ function marcarPaginaActiva() {
 
 function controlarVideo() {
 
-const video = document.querySelector(".video-fondo-global");
+  const video = document.querySelector(".video-fondo-global");
 
   if (!video) return;
 
   const botonVideo = document.getElementById("btnVideo");
 
-  // Si la persona prefiere menos movimiento,
-  // el video comienza pausado
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
 
     video.pause();
@@ -80,7 +75,6 @@ const video = document.querySelector(".video-fondo-global");
 
 function activarCursorPersonalizado() {
 
-  // Solo funciona en dispositivos con mouse
   if (!window.matchMedia("(hover: hover)").matches) return;
 
   const cursor = document.createElement("div");
@@ -92,7 +86,6 @@ function activarCursorPersonalizado() {
 
   document.body.classList.add("cursor-activo");
 
-  // Sigue el movimiento del mouse
   document.addEventListener("mousemove", evento => {
 
     cursor.style.left = evento.clientX + "px";
@@ -101,7 +94,6 @@ function activarCursorPersonalizado() {
 
   });
 
-  // Oculta el punto cuando el mouse sale de la ventana
   document.documentElement.addEventListener("mouseleave", () => {
 
     cursor.style.opacity = "0";
@@ -116,7 +108,6 @@ async function cargarSeccion(destino, ruta, clase) {
 
   try {
 
-    // Buscamos el archivo HTML
     const respuesta = await fetch(ruta);
 
     if (!respuesta.ok) {
@@ -125,28 +116,25 @@ async function cargarSeccion(destino, ruta, clase) {
 
     const html = await respuesta.text();
 
-    // Convertimos el HTML en un documento
     const documento = new DOMParser().parseFromString(
       html,
       "text/html"
     );
 
-    // Buscamos el contenido principal
     const principal = documento.querySelector("main");
 
     if (!principal) {
       throw new Error("No se encontró el contenido principal");
     }
 
-    // Creamos un contenedor
     const bloque = document.createElement("div");
 
     bloque.className = clase;
 
-    // Copiamos el contenido
     const copia = document.importNode(principal, true);
 
-    // Corregimos las rutas de imágenes y videos
+    // Corregir rutas de imágenes, videos y otros archivos
+
     copia.querySelectorAll("[src]").forEach(elemento => {
 
       const rutaArchivo = elemento.getAttribute("src");
@@ -165,7 +153,8 @@ async function cargarSeccion(destino, ruta, clase) {
       }
     });
 
-    // Corregimos también las rutas de enlaces
+    // Corregir rutas de enlaces
+
     copia.querySelectorAll("a[href]").forEach(enlace => {
 
       const rutaEnlace = enlace.getAttribute("href");
@@ -175,7 +164,8 @@ async function cargarSeccion(destino, ruta, clase) {
         !rutaEnlace.startsWith("#") &&
         !rutaEnlace.startsWith("http") &&
         !rutaEnlace.startsWith("mailto:") &&
-        !rutaEnlace.startsWith("tel:")
+        !rutaEnlace.startsWith("tel:") &&
+        !rutaEnlace.startsWith("javascript:")
       ) {
 
         enlace.setAttribute(
@@ -185,10 +175,11 @@ async function cargarSeccion(destino, ruta, clase) {
       }
     });
 
-    // Insertamos el contenido en Inicio
+    // Insertar el contenido
+
     bloque.append(...copia.childNodes);
 
-    destino.appendChild(bloque);
+    destino.replaceChildren(bloque);
 
     return bloque;
 
@@ -218,7 +209,6 @@ function cargarSeccionesAlScroll() {
 
   if (!portada) return;
 
-  // Orden en el que aparecerán las páginas
   const secciones = [
 
     {
@@ -244,7 +234,6 @@ function cargarSeccionesAlScroll() {
   let indice = 0;
   let cargando = false;
 
-  // La primera sección aparece después de la portada
   let elementoAnterior = portada;
 
   async function detectarScroll() {
@@ -253,8 +242,9 @@ function cargarSeccionesAlScroll() {
 
     const finalAnterior = elementoAnterior.getBoundingClientRect().bottom;
 
-    // Cuando la persona se acerca al final de la sección anterior
-  if (finalAnterior <= 150) {
+    // Cargar cuando la sección anterior está llegando a su final
+
+    if (finalAnterior <= window.innerHeight + 300) {
 
       cargando = true;
 
@@ -272,7 +262,6 @@ function cargarSeccionesAlScroll() {
         return;
       }
 
-      // Cargamos la siguiente página
       elementoAnterior = await cargarSeccion(
         destino,
         seccion.ruta,
@@ -283,42 +272,43 @@ function cargarSeccionesAlScroll() {
 
       cargando = false;
 
-      // Comprueba si la siguiente sección también debe cargarse
-      detectarScroll();
+      // Comprobar si hay otra sección cerca para cargar
+
+      requestAnimationFrame(detectarScroll);
     }
   }
+
+  // Detectar desplazamiento
 
   window.addEventListener("scroll", detectarScroll, {
     passive: true
   });
 
-  // Comprueba también al entrar en Inicio
+  // Detectar cambios de tamaño
+
+  window.addEventListener("resize", detectarScroll);
+
+  // Comprobar al entrar a Inicio
+
   detectarScroll();
 }
 
 
-// ---------- 6. Arranque de las funciones ----------
+// ---------- 6. Cinta animada KatDog ----------
 
-marcarPaginaActiva();
-
-controlarVideo();
-
-activarCursorPersonalizado();
-
-cargarSeccionesAlScroll();
-// ---------- CINTA KATDOG ----------
 function iniciarCinta() {
+
   const cinta = document.querySelector(".cinta-katdog");
   const contenido = document.querySelector(".cinta-katdog-contenido");
 
   if (!cinta || !contenido) return;
 
-  // Evita duplicar el contenido si la función se ejecuta otra vez
   if (contenido.dataset.duplicado === "true") return;
 
   const textoOriginal = contenido.innerHTML;
 
-  // Repite el texto varias veces para cubrir todo el recorrido
+  // Repetir el texto para cubrir todo el ancho
+
   while (contenido.scrollWidth < window.innerWidth * 6) {
     contenido.innerHTML += textoOriginal;
   }
@@ -326,9 +316,11 @@ function iniciarCinta() {
   contenido.dataset.duplicado = "true";
 
   let posicion = 0;
-  const velocidad = 0.5; // Cuanto más alto, más rápido
+
+  const velocidad = 1.5;
 
   function moverCinta() {
+
     posicion -= velocidad;
 
     const mitad = contenido.scrollWidth / 2;
@@ -345,4 +337,19 @@ function iniciarCinta() {
   moverCinta();
 }
 
-document.addEventListener("DOMContentLoaded", iniciarCinta);
+
+// ---------- 7. Iniciar todas las funciones ----------
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  marcarPaginaActiva();
+
+  controlarVideo();
+
+  activarCursorPersonalizado();
+
+  cargarSeccionesAlScroll();
+
+  iniciarCinta();
+
+});
