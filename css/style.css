@@ -673,11 +673,8 @@ footer .contenedor-footer {
   display: flex;
   align-items: center;
   gap: 2rem;
-  background-color: var(--superficie);
-  border: none;
   border-radius: 0;
   padding: 2.8rem;
-  margin-top: 1.5rem;
 }
 
 .separador {
