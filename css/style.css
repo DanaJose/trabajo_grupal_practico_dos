@@ -1612,3 +1612,22 @@ main {
   min-height: 100vh;
   background: transparent;
 }
+/* Márgenes generales de las secciones de Inicio */
+#musica-contenido,
+#galeria-contenido,
+#contacto-contenido {
+  width: 90%;
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 3rem 2rem;
+  box-sizing: border-box;
+}
+@media (max-width: 768px) {
+  #musica-contenido,
+  #galeria-contenido,
+  #contacto-contenido {
+    width: 95%;
+    padding: 2rem 1rem;
+  }
+}
