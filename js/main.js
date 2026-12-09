@@ -80,61 +80,94 @@ function activarCursorPersonalizado() {
   });
 }
 
-// ---------- 4. Carga dinámica de la página de Música en el inicio ----------
+
+ // ---------- 4. Carga dinámica de Música en Inicio ----------
 async function cargarMusica(destino) {
   try {
-    // La ruta es la misma en tu computadora (Live Server) y en GitHub Pages
-    const respuesta = await fetch("musica/");
+    // Buscamos el archivo HTML de Música
+    const respuesta = await fetch("musica/index.html");
 
     if (!respuesta.ok) {
-      throw new Error("No se pudo encontrar la página de Música");
+      throw new Error("No se pudo encontrar musica/index.html");
     }
 
     const html = await respuesta.text();
-    const documento = new DOMParser().parseFromString(html, "text/html");
-    const principal = documento.querySelector("main");
+
+    const documento = new DOMParser().parseFromString(
+      html,
+      "text/html"
+    );
+
+    // Buscamos solamente el contenido principal
+    const principal = documento.querySelector("main.pagina-musica");
 
     if (!principal) {
-      throw new Error("No se encontró el contenido de Música");
+      throw new Error("No se encontró .pagina-musica");
     }
 
-    // El contenido se copia dentro de un <div>: la portada ya tiene su propio <main>
-    // y una página tiene que tener uno solo
+    // Copiamos el contenido sin duplicar el main
     const bloque = document.createElement("div");
     bloque.className = principal.className;
-    bloque.append(...document.importNode(principal, true).childNodes);
+
+    const copia = document.importNode(principal, true);
+
+    // Corregimos las rutas de videos e imágenes
+    copia.querySelectorAll("[src]").forEach(elemento => {
+      const ruta = elemento.getAttribute("src");
+
+      if (ruta && !ruta.startsWith("http") && !ruta.startsWith("data:")) {
+        elemento.setAttribute(
+          "src",
+          new URL(ruta, respuesta.url).href
+        );
+      }
+    });
+
+    bloque.append(...copia.childNodes);
     destino.appendChild(bloque);
 
   } catch (error) {
     console.error("Error al cargar Música:", error);
 
     destino.textContent = "No pudimos cargar la música acá. ";
+
     const enlace = document.createElement("a");
     enlace.href = "musica/";
     enlace.textContent = "Ir a la página de Música";
+
     destino.appendChild(enlace);
   }
 }
 
-// Detecta cuándo se llega al final de la portada y entonces carga la música
+// ---------- 5. Detectar el final de Inicio ----------
 function cargarMusicaAlFinalDeLaPortada() {
   const portada = document.querySelector(".hero-inicio");
   const destino = document.getElementById("musica-contenido");
-  if (!portada || !destino) return;   // solo existe en el inicio
+
+  if (!portada || !destino) return;
+
+  let cargando = false;
 
   function detectarFinalPortada() {
     const finalPortada = portada.getBoundingClientRect().bottom;
 
-    if (window.scrollY > 30 && finalPortada <= window.innerHeight + 80) {
-      window.removeEventListener("scroll", detectarFinalPortada);  // se carga una sola vez
+    if (!cargando && window.scrollY > 30 &&
+        finalPortada <= window.innerHeight + 80) {
+
+      cargando = true;
+
+      window.removeEventListener("scroll", detectarFinalPortada);
+
       cargarMusica(destino);
     }
   }
 
-  window.addEventListener("scroll", detectarFinalPortada, { passive: true });
+  window.addEventListener("scroll", detectarFinalPortada, {
+    passive: true
+  });
 }
 
-// ---------- Arranque: se ejecuta todo al cargar la página ----------
+// ---------- Arranque ----------
 marcarPaginaActiva();
 controlarVideo();
 activarCursorPersonalizado();
