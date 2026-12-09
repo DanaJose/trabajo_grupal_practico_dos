@@ -1045,10 +1045,41 @@ footer .contenedor-footer {
 
 /* ---------- 15C. EN VIVO ---------- */
 
-/* Contenedor de los cuatro sets */
+
+/* ---------- 15C. EN VIVO ---------- */
+
+/* Contenedor general */
+.en-vivo {
+  width: 90%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 4rem 0;
+}
+
+/* Video principal protagonista */
+.video-principal-en-vivo {
+  width: 100%;
+  max-width: 1100px;
+  aspect-ratio: 16 / 9;
+  margin: 2rem auto 5rem;
+  overflow: hidden;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+}
+
+.video-principal-en-vivo video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: transparent;
+}
+
+/* Sección de los otros sets */
 .seccion-sets {
-  margin-top: 5rem;
-  margin-bottom: 4rem;
+  margin: 4rem 0;
 }
 
 .titulo-sets-en-vivo {
@@ -1059,23 +1090,28 @@ footer .contenedor-footer {
   margin-top: 0.5rem;
 }
 
-/* Recuadros de cada set */
+/* Grilla de videos secundarios */
+.grilla-sets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem;
+}
+
+/* Cada video */
 .tarjeta-set {
-  height: 100%;
-  padding: 1.25rem;
-  display: flex;
-  flex-direction: column;
-  background-color: var(--superficie);
-  border: 1.5px solid var(--rojo);
-  border-radius: var(--radio);
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
   overflow: hidden;
 }
 
-/* TÃ­tulos SET 01, SET 02, etc. */
+/* Títulos */
 .tarjeta-set h3 {
-  margin: 0 0 1rem;
+  margin-bottom: 1rem;
   font-family: var(--fuente-titulo);
-  font-size: 1.6rem;
+  font-size: 1.5rem;
   color: var(--rojo);
 }
 
@@ -1083,12 +1119,12 @@ footer .contenedor-footer {
   color: #fff;
 }
 
-/* Medidas iguales para los cuatro videos */
+/* Videos secundarios */
 .tarjeta-set .video-en-vivo {
   width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  background-color: #000;
+  background: transparent;
 }
 
 .tarjeta-set .video-en-vivo video {
@@ -1096,37 +1132,28 @@ footer .contenedor-footer {
   width: 100%;
   height: 100%;
   object-fit: contain;
+  background: transparent;
 }
 
-/* Recuadro del video principal */
-.video-principal-en-vivo {
-  width: 100%;
-  max-width: 100%;
-  aspect-ratio: 16 / 9;
-  padding: 1rem;
-  background-color: var(--superficie);
-  border: 1.5px solid var(--rojo);
-  border-radius: var(--radio);
-  overflow: hidden;
-}
-
-.video-principal-en-vivo video {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  background-color: #000;
-}
-
+/* Adaptación para celulares */
 @media (max-width: 767.98px) {
-  .seccion-sets {
-    margin-top: 3rem;
+
+  .en-vivo {
+    width: 94%;
+    padding: 2rem 0;
   }
 
-  .tarjeta-set {
-    padding: 1rem;
+  .video-principal-en-vivo {
+    margin-bottom: 3rem;
   }
+
+  .grilla-sets {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
 }
+
 
 
 /* ---------- 15D. GALERÃA: COLLAGE ---------- */
@@ -1629,5 +1656,195 @@ main {
   #contacto-contenido {
     width: 95%;
     padding: 2rem 1rem;
+  
   }
+}
+
+
+/* SETS EN FILA HORIZONTAL */
+
+.grilla-sets {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 25px;
+}
+
+.tarjeta-set {
+  min-width: 0;
+}
+
+.tarjeta-set h3 {
+  margin-bottom: 10px;
+}
+
+.tarjeta-set .video-en-vivo video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+/* TABLET */
+@media (max-width: 768px) {
+  .grilla-sets {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* CELULAR */
+@media (max-width: 480px) {
+  .grilla-sets {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+   EN VIVO - DISEÑO EDITORIAL KATDOG
+========================================= */
+
+/* VIDEO PRINCIPAL */
+
+.video-principal-en-vivo {
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 5px;
+  background: #080808;
+}
+
+.video-principal-en-vivo video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+/* SECCIÓN DE SETS */
+
+.seccion-sets {
+  margin-top: 55px;
+  margin-bottom: 60px;
+}
+
+.titulo-sets-en-vivo {
+  margin-bottom: 22px;
+}
+
+.titulo-sets-en-vivo h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(25px, 3vw, 36px);
+  color: white;
+  text-transform: uppercase;
+}
+
+/* GRILLA HORIZONTAL */
+
+.grilla-sets {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* TARJETAS */
+
+.tarjeta-set {
+  min-width: 0;
+  padding: 12px;
+  background: rgba(8, 8, 8, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-top: 2px solid #d7061c;
+  border-radius: 4px;
+  transition: transform 0.3s ease,
+              border-color 0.3s ease,
+              background 0.3s ease;
+}
+
+.tarjeta-set:hover {
+  transform: translateY(-4px);
+  border-color: #d7061c;
+  background: rgba(15, 15, 15, 0.95);
+}
+
+/* ENCABEZADO DE CADA SET */
+
+.encabezado-set {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.encabezado-set h3 {
+  margin: 0;
+  color: white;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 20px;
+  letter-spacing: 2px;
+}
+
+.encabezado-set h3 span {
+  color: #d7061c;
+}
+
+.set-indicador {
+  font-family: 'Barlow', sans-serif;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #d7061c;
+}
+
+/* VIDEOS PEQUEÑOS */
+
+.tarjeta-set .video-en-vivo {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #080808;
+}
+
+.tarjeta-set .video-en-vivo video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .grilla-sets {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* CELULAR */
+
+@media (max-width: 480px) {
+  .grilla-sets {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .seccion-sets {
+    margin-top: 40px;
+  }
+}
+
+/* MARCO ROJO DEL VIDEO PRINCIPAL */
+
+.video-principal-en-vivo {
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-top: 2px solid #d7061c;
+  border-radius: 4px;
+  background: rgba(8, 8, 8, 0.82);
+}
+
+.video-principal-en-vivo video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
 }
