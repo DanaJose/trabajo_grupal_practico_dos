@@ -1580,3 +1580,35 @@ main {
   inset: 0;
   background: rgba(0, 0, 0, 0.75);
 }
+/* Contenedor general */
+.contenido-inicio {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Video compartido por todas las secciones */
+.video-fondo-global {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* Las secciones dejan ver el video */
+#musica-contenido,
+#galeria-contenido,
+#contacto-contenido {
+  position: relative;
+  background: transparent;
+}
+
+/* La portada ocupa toda la pantalla */
+.hero-inicio {
+  position: relative;
+  min-height: 100vh;
+  background: transparent;
+}

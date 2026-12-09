@@ -16,90 +16,104 @@
 
 <body class="pagina-inicio">
 
-  <div class="hero-inicio">
+  <header class="container">
+    <nav class="navbar navbar-expand-lg" aria-label="Principal">
+      <div class="container-fluid">
 
-    <!-- Video de fondo -->
-    <video class="hero-video" autoplay muted loop playsinline
+        <a class="navbar-brand d-lg-none" href="index.html">KatDog</a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#menu"
+                aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav ms-auto">
+
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Inicio</a>
+            </li>
+
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" id="menuKatdog"
+                 role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                KatDog
+              </a>
+
+              <ul class="dropdown-menu" aria-labelledby="menuKatdog">
+                <li><a class="dropdown-item" href="katdog/">Sobre KatDog</a></li>
+                <li><a class="dropdown-item" href="trayectoria/">Trayectoria</a></li>
+                <li><a class="dropdown-item" href="musica/">Música</a></li>
+                <li><a class="dropdown-item" href="en-vivo/">En vivo</a></li>
+                <li><a class="dropdown-item" href="galeria/">Galería</a></li>
+              </ul>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="contacto/">Contacto</a>
+            </li>
+
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="contenido-inicio">
+
+    <!-- Fondo animado compartido -->
+    <video class="video-fondo-global" autoplay muted loop playsinline
            poster="img/poster.jpg" aria-hidden="true">
-      <source src="video/hero.mp4" type="video/mp4">
+      <source src="video/fondo66.mp4" type="video/mp4">
     </video>
 
-    <div class="hero-capa"></div>
+    <!-- PORTADA -->
+    <section class="hero-inicio">
 
-    <header class="container">
-      <nav class="navbar navbar-expand-lg" aria-label="Principal">
-        <div class="container-fluid">
+      <div class="hero-capa"></div>
 
-          <a class="navbar-brand d-lg-none" href="index.html">KatDog</a>
+      <div class="hero-centro">
 
-          <button class="navbar-toggler" type="button"
-                  data-bs-toggle="collapse" data-bs-target="#menu"
-                  aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
-            <span class="navbar-toggler-icon"></span>
-          </button>
+        <h1 class="visually-hidden">KatDog, dúo de DJs de Salta</h1>
 
-          <div class="collapse navbar-collapse" id="menu">
-            <ul class="navbar-nav ms-auto">
+        <div class="imagenes-superpuestas">
 
-              <li class="nav-item">
-                <a class="nav-link" href="index.html">Inicio</a>
-              </li>
+          <a href="nosotros/" class="boton-katdog">
+            <img class="imagen-katdoog" src="img/katdoog.png"
+                 alt="El gato y el perro de KatDog">
+          </a>
 
-              <li class="nav-item dropdown">
-                <a class="nav-link dropdown-toggle" href="#" id="menuKatdog" role="button"
-                   data-bs-toggle="dropdown" aria-expanded="false">KatDog</a>
+          <a href="katdog/" class="boton-katdog">
+            <img class="imagen-nombre" src="img/nombre.PNG"
+                 alt="KatDog">
+          </a>
 
-                <ul class="dropdown-menu" aria-labelledby="menuKatdog">
-                  <li><a class="dropdown-item" href="katdog/">Sobre KatDog</a></li>
-                  <li><a class="dropdown-item" href="trayectoria/">Trayectoria</a></li>
-                  <li><a class="dropdown-item" href="musica/">Música</a></li>
-                  <li><a class="dropdown-item" href="en-vivo/">En vivo</a></li>
-                  <li><a class="dropdown-item" href="galeria/">Galería</a></li>
-                </ul>
-              </li>
-
-              <li class="nav-item">
-                <a class="nav-link" href="contacto/">Contacto</a>
-              </li>
-
-            </ul>
-          </div>
         </div>
-      </nav>
-    </header>
-    <!-- Imágenes superpuestas -->
-    <main class="hero-centro">
-
-      <!-- Título de la página: no se ve, pero lo leen los lectores de pantalla -->
-      <h1 class="visually-hidden">KatDog, dúo de DJs de Salta</h1>
-
-      <div class="imagenes-superpuestas">
-
-        <a href="nosotros/" class="boton-katdog">
-          <img class="imagen-katdoog" src="img/katdoog.png"
-               alt="El gato y el perro de KatDog: conocé a quienes forman el dúo">
-        </a>
-
-        <a href="katdog/" class="boton-katdog">
-          <img class="imagen-nombre" src="img/nombre.PNG"
-               alt="KatDog: ver quién es KatDog">
-        </a>
-
       </div>
-    </main>
 
-    <!-- Pie -->
-    <footer class="hero-pie">
-      <div class="container contenedor-footer">
-    <span>© 2026 KatDog. Todos los derechos reservados.</span>
-        <button type="button" class="btn-video" id="btnVideo" aria-label="Pausar video de fondo">Pausar video</button>
-      </div>
-    </footer>
+    </section>
 
-  </div>
+    <!-- MÚSICA -->
+    <div id="musica-contenido"></div>
 
-  <!-- Aquí main.js carga la música al llegar al final de la portada -->
-  <div id="musica-contenido"></div>
+    <!-- GALERÍA -->
+    <div id="galeria-contenido"></div>
+
+    <!-- CONTACTO -->
+    <div id="contacto-contenido"></div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="hero-pie">
+    <div class="container contenedor-footer">
+      <span>© 2026 KatDog. Todos los derechos reservados.</span>
+      <button type="button" class="btn-video" id="btnVideo">
+        Pausar video
+      </button>
+    </div>
+  </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/main.js"></script>

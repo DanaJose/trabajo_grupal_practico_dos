@@ -1,174 +1,308 @@
-// =========================================================
-// main.js: funciones comunes a todas las páginas
-// =========================================================
+
+ // =========================================================
+ // main.js: funciones comunes a todas las páginas
+ // =========================================================
+
 
 // ---------- 1. Marcar la página activa en el menú ----------
+
 function marcarPaginaActiva() {
-  // Saca "index.html" del final, así "/trayectoria/" y "/trayectoria/index.html"
-  // cuentan como la misma página
+
+  // Quita index.html del final de la ruta
   const limpiar = ruta => ruta.replace(/index\.html$/, "");
+
   const paginaActual = limpiar(location.pathname);
 
   document
     .querySelectorAll(".navbar .nav-link[href], .navbar .dropdown-item[href]")
     .forEach(enlace => {
-      // Los botones de los desplegables llevan href="#": se saltean
+
+      // Saltea los botones de los desplegables
       if (enlace.getAttribute("href") === "#") return;
 
-      // enlace.pathname es la ruta completa ya resuelta (por ejemplo "/trayectoria/"),
-      // aunque en el HTML esté escrita como "../trayectoria/"
       if (limpiar(enlace.pathname) === paginaActual) {
+
         enlace.classList.add("active");
         enlace.setAttribute("aria-current", "page");
 
-        // Si está dentro de un desplegable, también se marca el botón del desplegable
+        // También marca el botón del desplegable
         const menu = enlace.closest(".dropdown");
-        if (menu) menu.querySelector(".dropdown-toggle").classList.add("active");
+
+        if (menu) {
+          menu.querySelector(".dropdown-toggle").classList.add("active");
+        }
       }
     });
 }
 
+
 // ---------- 2. Video de fondo de la portada ----------
+
 function controlarVideo() {
+
   const video = document.querySelector(".hero-video");
-  if (!video) return;   // en las otras páginas no hay video
+
+  if (!video) return;
 
   const botonVideo = document.getElementById("btnVideo");
 
-  // Si la persona pidió menos movimiento en su sistema, el video arranca pausado
+  // Si la persona prefiere menos movimiento,
+  // el video comienza pausado
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
     video.pause();
-    if (botonVideo) botonVideo.textContent = "Reproducir video";
+
+    if (botonVideo) {
+      botonVideo.textContent = "Reproducir video";
+    }
   }
 
   if (!botonVideo) return;
 
   botonVideo.addEventListener("click", () => {
+
     if (video.paused) {
+
       video.play();
       botonVideo.textContent = "Pausar video";
+
     } else {
+
       video.pause();
       botonVideo.textContent = "Reproducir video";
+
     }
   });
 }
 
-// ---------- 3. Cursor personalizado (el punto) ----------
+
+// ---------- 3. Cursor personalizado ----------
+
 function activarCursorPersonalizado() {
-  // Solo en dispositivos con mouse; en celulares se deja el comportamiento táctil normal
+
+  // Solo funciona en dispositivos con mouse
   if (!window.matchMedia("(hover: hover)").matches) return;
 
   const cursor = document.createElement("div");
+
   cursor.classList.add("cursor-punto");
-  cursor.style.opacity = "0";          // no se ve hasta que se mueva el mouse
+  cursor.style.opacity = "0";
+
   document.body.appendChild(cursor);
 
-  // Recién ahora se oculta el cursor del sistema: si algo fallara antes,
-  // la persona seguiría viendo su cursor normal
   document.body.classList.add("cursor-activo");
 
+  // Sigue el movimiento del mouse
   document.addEventListener("mousemove", evento => {
+
     cursor.style.left = evento.clientX + "px";
     cursor.style.top = evento.clientY + "px";
     cursor.style.opacity = "1";
+
   });
 
-  // Si el mouse sale de la ventana, el punto se esconde
+  // Oculta el punto cuando el mouse sale de la ventana
   document.documentElement.addEventListener("mouseleave", () => {
+
     cursor.style.opacity = "0";
+
   });
 }
 
 
- // ---------- 4. Carga dinámica de Música en Inicio ----------
-async function cargarMusica(destino) {
+// ---------- 4. Cargar una página dentro de Inicio ----------
+
+async function cargarSeccion(destino, ruta, clase) {
+
   try {
-    // Buscamos el archivo HTML de Música
-    const respuesta = await fetch("musica/index.html");
+
+    // Buscamos el archivo HTML
+    const respuesta = await fetch(ruta);
 
     if (!respuesta.ok) {
-      throw new Error("No se pudo encontrar musica/index.html");
+      throw new Error("No se pudo encontrar " + ruta);
     }
 
     const html = await respuesta.text();
 
+    // Convertimos el HTML en un documento
     const documento = new DOMParser().parseFromString(
       html,
       "text/html"
     );
 
-    // Buscamos solamente el contenido principal
-    const principal = documento.querySelector("main.pagina-musica");
+    // Buscamos el contenido principal
+    const principal = documento.querySelector("main");
 
     if (!principal) {
-      throw new Error("No se encontró .pagina-musica");
+      throw new Error("No se encontró el contenido principal");
     }
 
-    // Copiamos el contenido sin duplicar el main
+    // Creamos un contenedor
     const bloque = document.createElement("div");
-    bloque.className = principal.className;
 
+    bloque.className = clase;
+
+    // Copiamos el contenido
     const copia = document.importNode(principal, true);
 
-    // Corregimos las rutas de videos e imágenes
+    // Corregimos las rutas de imágenes y videos
     copia.querySelectorAll("[src]").forEach(elemento => {
-      const ruta = elemento.getAttribute("src");
 
-      if (ruta && !ruta.startsWith("http") && !ruta.startsWith("data:")) {
+      const rutaArchivo = elemento.getAttribute("src");
+
+      if (
+        rutaArchivo &&
+        !rutaArchivo.startsWith("http") &&
+        !rutaArchivo.startsWith("data:") &&
+        !rutaArchivo.startsWith("blob:")
+      ) {
+
         elemento.setAttribute(
           "src",
-          new URL(ruta, respuesta.url).href
+          new URL(rutaArchivo, respuesta.url).href
         );
       }
     });
 
+    // Corregimos también las rutas de enlaces
+    copia.querySelectorAll("a[href]").forEach(enlace => {
+
+      const rutaEnlace = enlace.getAttribute("href");
+
+      if (
+        rutaEnlace &&
+        !rutaEnlace.startsWith("#") &&
+        !rutaEnlace.startsWith("http") &&
+        !rutaEnlace.startsWith("mailto:") &&
+        !rutaEnlace.startsWith("tel:")
+      ) {
+
+        enlace.setAttribute(
+          "href",
+          new URL(rutaEnlace, respuesta.url).href
+        );
+      }
+    });
+
+    // Insertamos el contenido en Inicio
     bloque.append(...copia.childNodes);
+
     destino.appendChild(bloque);
 
-  } catch (error) {
-    console.error("Error al cargar Música:", error);
+    return bloque;
 
-    destino.textContent = "No pudimos cargar la música acá. ";
+  } catch (error) {
+
+    console.error("Error al cargar la sección:", error);
+
+    destino.textContent = "No pudimos cargar esta sección. ";
 
     const enlace = document.createElement("a");
-    enlace.href = "musica/";
-    enlace.textContent = "Ir a la página de Música";
+
+    enlace.href = ruta;
+    enlace.textContent = "Visitar la página";
 
     destino.appendChild(enlace);
+
+    return destino;
   }
 }
 
-// ---------- 5. Detectar el final de Inicio ----------
-function cargarMusicaAlFinalDeLaPortada() {
+
+// ---------- 5. Cargar secciones progresivamente al hacer scroll ----------
+
+function cargarSeccionesAlScroll() {
+
   const portada = document.querySelector(".hero-inicio");
-  const destino = document.getElementById("musica-contenido");
 
-  if (!portada || !destino) return;
+  if (!portada) return;
 
+  // Orden en el que aparecerán las páginas
+  const secciones = [
+
+    {
+      id: "musica-contenido",
+      ruta: "musica/index.html",
+      clase: "pagina-musica"
+    },
+
+    {
+      id: "galeria-contenido",
+      ruta: "galeria/index.html",
+      clase: "pagina-galeria"
+    },
+
+    {
+      id: "contacto-contenido",
+      ruta: "contacto/index.html",
+      clase: "pagina-contacto"
+    }
+
+  ];
+
+  let indice = 0;
   let cargando = false;
 
-  function detectarFinalPortada() {
-    const finalPortada = portada.getBoundingClientRect().bottom;
+  // La primera sección aparece después de la portada
+  let elementoAnterior = portada;
 
-    if (!cargando && window.scrollY > 30 &&
-        finalPortada <= window.innerHeight + 80) {
+  async function detectarScroll() {
+
+    if (cargando || indice >= secciones.length) return;
+
+    const finalAnterior = elementoAnterior.getBoundingClientRect().bottom;
+
+    // Cuando la persona se acerca al final de la sección anterior
+    if (finalAnterior <= window.innerHeight + 150) {
 
       cargando = true;
 
-      window.removeEventListener("scroll", detectarFinalPortada);
+      const seccion = secciones[indice];
 
-      cargarMusica(destino);
+      const destino = document.getElementById(seccion.id);
+
+      if (!destino) {
+
+        console.error("No se encontró el contenedor:", seccion.id);
+
+        indice++;
+        cargando = false;
+
+        return;
+      }
+
+      // Cargamos la siguiente página
+      elementoAnterior = await cargarSeccion(
+        destino,
+        seccion.ruta,
+        seccion.clase
+      );
+
+      indice++;
+
+      cargando = false;
+
+      // Comprueba si la siguiente sección también debe cargarse
+      detectarScroll();
     }
   }
 
-  window.addEventListener("scroll", detectarFinalPortada, {
+  window.addEventListener("scroll", detectarScroll, {
     passive: true
   });
+
+  // Comprueba también al entrar en Inicio
+  detectarScroll();
 }
 
-// ---------- Arranque ----------
+
+// ---------- 6. Arranque de las funciones ----------
+
 marcarPaginaActiva();
+
 controlarVideo();
+
 activarCursorPersonalizado();
-cargarMusicaAlFinalDeLaPortada();
+
+cargarSeccionesAlScroll();
