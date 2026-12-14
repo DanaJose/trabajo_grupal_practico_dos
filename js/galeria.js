@@ -1,11 +1,24 @@
+
 // =========================================================
 // galeria.js: efectos de la página Galería
 // =========================================================
 
-const galeria = document.querySelector(".collage-galeria");
-const fotos = document.querySelectorAll(".foto-galeria");
+function inicializarGaleria(contenedor = document) {
 
-if (galeria && fotos.length > 0) {
+  const galeria = contenedor.querySelector(".collage-galeria");
+
+  if (!galeria) return;
+
+  // Evitar inicializar dos veces la misma galería
+
+  if (galeria.dataset.inicializada === "true") return;
+
+  galeria.dataset.inicializada = "true";
+
+  const fotos = galeria.querySelectorAll(".foto-galeria");
+
+  if (fotos.length === 0) return;
+
 
   // ---------- 1. Efecto al tocar una foto ----------
 
@@ -17,12 +30,16 @@ if (galeria && fotos.length > 0) {
 
   });
 
+
   // ---------- 2. Glitch aleatorio ----------
 
   setInterval(() => {
 
     const numeroAleatorio = Math.floor(Math.random() * fotos.length);
+
     const fotoAleatoria = fotos[numeroAleatorio];
+
+    if (!fotoAleatoria) return;
 
     fotoAleatoria.classList.add("glitch-random");
 
@@ -32,15 +49,24 @@ if (galeria && fotos.length > 0) {
 
   }, 1800);
 
-}
+
   // ---------- 3. Flechas para pasar las fotos ----------
 
-  const anterior = document.querySelector(".flecha-galeria.anterior");
-  const siguiente = document.querySelector(".flecha-galeria.siguiente");
+  const contenedorGaleria = galeria.closest(".pagina-galeria") || contenedor;
+
+  const anterior = contenedorGaleria.querySelector(
+    ".flecha-galeria.anterior"
+  );
+
+  const siguiente = contenedorGaleria.querySelector(
+    ".flecha-galeria.siguiente"
+  );
 
   function pasarFoto(direccion) {
 
-    const espacio = parseFloat(getComputedStyle(galeria).gap);
+    const estilos = getComputedStyle(galeria);
+
+    const espacio = parseFloat(estilos.gap) || 0;
 
     const anchoFoto = fotos[0].getBoundingClientRect().width;
 
@@ -51,10 +77,40 @@ if (galeria && fotos.length > 0) {
 
   }
 
-  anterior.addEventListener("click", () => {
-    pasarFoto(-1);
+  if (anterior) {
+
+    anterior.addEventListener("click", () => {
+      pasarFoto(-1);
+    });
+
+  }
+
+  if (siguiente) {
+
+    siguiente.addEventListener("click", () => {
+      pasarFoto(1);
+    });
+
+  }
+
+}
+
+
+// ---------- 4. Inicializar al abrir la página ----------
+
+if (document.readyState === "loading") {
+
+  document.addEventListener("DOMContentLoaded", () => {
+    inicializarGaleria(document);
   });
 
-  siguiente.addEventListener("click", () => {
-    pasarFoto(1);
-  });
+} else {
+
+  inicializarGaleria(document);
+
+}
+
+
+// Permitir que main.js inicialice la galería cargada en Inicio
+
+window.inicializarGaleria = inicializarGaleria;

@@ -1,7 +1,11 @@
 
+
 // =========================================================
 // main.js: funciones comunes a todas las páginas
 // =========================================================
+
+// Guardar la ubicación de este archivo para encontrar galeria.js
+const rutaMain = document.currentScript ? document.currentScript.src : null;
 
 
 // ---------- 1. Marcar la página activa en el menú ----------
@@ -26,7 +30,7 @@ function marcarPaginaActiva() {
         const menu = enlace.closest(".dropdown");
 
         if (menu) {
-          menu.querySelector(".dropdown-toggle").classList.add("active");
+          menu.querySelector(".dropdown-toggle")?.classList.add("active");
         }
       }
     });
@@ -102,7 +106,50 @@ function activarCursorPersonalizado() {
 }
 
 
-// ---------- 4. Cargar una página dentro de Inicio ----------
+// ---------- 4. Cargar galeria.js cuando sea necesario ----------
+
+let promesaGaleriaJS = null;
+
+function cargarJavaScriptGaleria() {
+
+  if (typeof window.inicializarGaleria === "function") {
+    return Promise.resolve();
+  }
+
+  if (promesaGaleriaJS) {
+    return promesaGaleriaJS;
+  }
+
+  if (!rutaMain) {
+    return Promise.reject(
+      new Error("No se pudo encontrar la ubicación de main.js")
+    );
+  }
+
+  const rutaGaleriaJS = new URL("galeria.js", rutaMain).href;
+
+  promesaGaleriaJS = new Promise((resolve, reject) => {
+
+    const script = document.createElement("script");
+
+    script.src = rutaGaleriaJS;
+
+    script.onload = resolve;
+
+    script.onerror = () => {
+      promesaGaleriaJS = null;
+      reject(new Error("No se pudo cargar galeria.js"));
+    };
+
+    document.body.appendChild(script);
+
+  });
+
+  return promesaGaleriaJS;
+}
+
+
+// ---------- 5. Cargar una página dentro de Inicio ----------
 
 async function cargarSeccion(destino, ruta, clase) {
 
@@ -181,6 +228,15 @@ async function cargarSeccion(destino, ruta, clase) {
 
     destino.replaceChildren(bloque);
 
+    // Inicializar la galería después de insertarla en Inicio
+
+    if (clase === "pagina-galeria") {
+
+      await cargarJavaScriptGaleria();
+
+      window.inicializarGaleria(bloque);
+    }
+
     return bloque;
 
   } catch (error) {
@@ -201,7 +257,7 @@ async function cargarSeccion(destino, ruta, clase) {
 }
 
 
-// ---------- 5. Cargar secciones progresivamente al hacer scroll ----------
+// ---------- 6. Cargar secciones progresivamente al hacer scroll ----------
 
 function cargarSeccionesAlScroll() {
 
@@ -242,8 +298,6 @@ function cargarSeccionesAlScroll() {
 
     const finalAnterior = elementoAnterior.getBoundingClientRect().bottom;
 
-    // Cargar cuando la sección anterior está llegando a su final
-
     if (finalAnterior <= window.innerHeight + 300) {
 
       cargando = true;
@@ -272,29 +326,21 @@ function cargarSeccionesAlScroll() {
 
       cargando = false;
 
-      // Comprobar si hay otra sección cerca para cargar
-
       requestAnimationFrame(detectarScroll);
     }
   }
-
-  // Detectar desplazamiento
 
   window.addEventListener("scroll", detectarScroll, {
     passive: true
   });
 
-  // Detectar cambios de tamaño
-
   window.addEventListener("resize", detectarScroll);
-
-  // Comprobar al entrar a Inicio
 
   detectarScroll();
 }
 
 
-// ---------- 6. Cinta animada KatDog ----------
+// ---------- 7. Cinta animada KatDog ----------
 
 function iniciarCinta() {
 
@@ -306,8 +352,6 @@ function iniciarCinta() {
   if (contenido.dataset.duplicado === "true") return;
 
   const textoOriginal = contenido.innerHTML;
-
-  // Repetir el texto para cubrir todo el ancho
 
   while (contenido.scrollWidth < window.innerWidth * 6) {
     contenido.innerHTML += textoOriginal;
@@ -338,7 +382,7 @@ function iniciarCinta() {
 }
 
 
-// ---------- 7. Iniciar todas las funciones ----------
+// ---------- 8. Iniciar todas las funciones ----------
 
 document.addEventListener("DOMContentLoaded", () => {
 
@@ -353,3 +397,4 @@ document.addEventListener("DOMContentLoaded", () => {
   iniciarCinta();
 
 });
+
