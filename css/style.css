@@ -2004,3 +2004,270 @@ main {
     justify-content: center;
   }
 }
+
+/* =====================================================
+   MEJORAS VISUALES KATDOG
+   Pulido estético sin cambiar la identidad original
+===================================================== */
+
+/* ---------- 1. MENÚ ---------- */
+
+.navbar {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.navbar .nav-link {
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.navbar .nav-link:hover {
+  transform: translateY(-2px);
+}
+
+.navbar .nav-link.active {
+  position: relative;
+  text-decoration: none;
+}
+
+.navbar .nav-link.active::after {
+  content: "";
+  position: absolute;
+  left: 15%;
+  bottom: 2px;
+  width: 70%;
+  height: 2px;
+  background: var(--rojo);
+  box-shadow: 0 0 9px var(--rojo);
+}
+
+/* ---------- 2. TÍTULOS ---------- */
+
+main h1 {
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 0 0 18px rgba(215, 6, 28, 0.20);
+}
+
+main h2 {
+  letter-spacing: 0.8px;
+}
+
+main h2::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 3px;
+  margin-top: 12px;
+  background: var(--rojo);
+  box-shadow: 0 0 8px rgba(215, 6, 28, 0.45);
+}
+
+/* ---------- 3. IMÁGENES Y TARJETAS ---------- */
+
+.tarjeta {
+  border: 1px solid rgba(215, 6, 28, 0.65);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.30);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.tarjeta:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(215, 6, 28, 0.18);
+}
+
+.tarjeta img {
+  transition: transform 0.5s ease;
+}
+
+.tarjeta:hover img {
+  transform: scale(1.035);
+}
+
+/* ---------- 4. SOBRE KATDOG ---------- */
+
+.box-nosotros {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.045),
+    rgba(215, 6, 28, 0.055)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-left: 3px solid var(--rojo);
+  border-radius: 14px;
+  padding: clamp(1.2rem, 3vw, 2.5rem);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+}
+
+.imagen-nosotros {
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(215, 6, 28, 0.18);
+  transition: transform 0.4s ease;
+}
+
+.imagen-nosotros:hover {
+  transform: scale(1.02);
+}
+
+/* ---------- 5. TRAYECTORIA ---------- */
+
+.encabezado-trayectoria img {
+  border-radius: 12px;
+  box-shadow: 0 12px 35px rgba(215, 6, 28, 0.18);
+}
+
+.recorrido,
+.estilo-musical,
+.presentaciones {
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.045),
+    rgba(0, 0, 0, 0.15)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 12px;
+}
+
+/* ---------- 6. MÚSICA Y EN VIVO ---------- */
+
+.bloque-musical {
+  padding: clamp(1rem, 3vw, 2rem);
+  margin-bottom: 2rem;
+  background: linear-gradient(
+    145deg,
+    #151515,
+    #080808
+  );
+  border: 1px solid rgba(215, 6, 28, 0.45);
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+}
+
+.bloque-musical iframe {
+  display: block;
+  width: 100%;
+  border-radius: 10px;
+}
+
+.pagina-en-vivo video {
+  border-radius: 12px;
+  border: 1px solid rgba(215, 6, 28, 0.55);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- 7. GALERÍA ---------- */
+
+.foto-galeria img {
+  border-radius: 8px;
+  border: 1px solid rgba(215, 6, 28, 0.55);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+  transition: filter 0.3s ease, box-shadow 0.3s ease;
+}
+
+.foto-galeria:hover img,
+.foto-galeria.activa img {
+  box-shadow:
+    0 0 10px rgba(215, 6, 28, 0.65),
+    0 0 25px rgba(215, 6, 28, 0.25);
+}
+
+/* ---------- 8. CONTACTO ---------- */
+
+.contacto-seccion {
+  background: linear-gradient(
+    145deg,
+    rgba(25, 25, 25, 0.96),
+    rgba(8, 8, 8, 0.96)
+  );
+  border: 1px solid rgba(215, 6, 28, 0.45);
+  border-radius: 16px;
+  padding: clamp(1.2rem, 4vw, 2.5rem);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+}
+
+.form-control,
+.form-select {
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.form-control:hover,
+.form-select:hover {
+  border-color: var(--rojo-claro);
+}
+
+/* ---------- 9. BOTONES ---------- */
+
+.btn-katdog,
+.btn-katdog-outline {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.btn-katdog:hover,
+.btn-katdog-outline:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(215, 6, 28, 0.28);
+}
+
+/* ---------- 10. FOOTER ---------- */
+
+footer {
+  background: linear-gradient(
+    to bottom,
+    rgba(20, 20, 20, 0.8),
+    #000
+  );
+}
+
+footer a {
+  transition: color 0.25s ease;
+}
+
+/* ---------- 11. CELULARES ---------- */
+
+@media (max-width: 767.98px) {
+
+  .box-nosotros {
+    padding: 1.2rem;
+  }
+
+  .recorrido,
+  .estilo-musical,
+  .presentaciones {
+    padding: 1rem;
+  }
+
+  .bloque-musical {
+    padding: 1rem;
+  }
+
+  main h1 {
+    letter-spacing: 1px;
+  }
+
+  .contacto-seccion {
+    padding: 1.2rem;
+  }
+
+}
+
+/* ---------- 12. REDUCIR ANIMACIONES ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .tarjeta,
+  .tarjeta img,
+  .imagen-nosotros,
+  .navbar .nav-link,
+  .btn-katdog,
+  .btn-katdog-outline,
+  .foto-galeria img {
+    transition: none;
+  }
+
+}
