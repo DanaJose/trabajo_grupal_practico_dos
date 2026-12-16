@@ -69,8 +69,8 @@ function controlarVideo() {
 
     if (!inicioAplicado) {
 
-      if (video.duration > 2) {
-        video.currentTime = 2;
+      if (video.duration > 5) {
+        video.currentTime = 5;
       }
 
       inicioAplicado = true;
