@@ -36,8 +36,7 @@ function marcarPaginaActiva() {
 }
 
 
-// ---------- 2. Video de fondo de la portada ----------
-
+// ---------- 2. Controlar video de fondo ----------
 
 function controlarVideo() {
 
@@ -51,7 +50,18 @@ function controlarVideo() {
   video.autoplay = true;
   video.playsInline = true;
 
+  video.setAttribute("muted", "");
+  video.setAttribute("autoplay", "");
+  video.setAttribute("loop", "");
+  video.setAttribute("playsinline", "");
+  video.setAttribute("webkit-playsinline", "");
+
   function reproducirVideo() {
+
+    if (document.visibilityState === "hidden") return;
+
+    if (!video.paused && !video.ended) return;
+
     const intento = video.play();
 
     if (intento !== undefined) {
@@ -61,14 +71,30 @@ function controlarVideo() {
     }
   }
 
-  video.addEventListener("loadeddata", reproducirVideo, { once: true });
+  video.addEventListener("loadeddata", reproducirVideo);
+  video.addEventListener("canplay", reproducirVideo);
 
   reproducirVideo();
+
+  document.addEventListener("visibilitychange", () => {
+
+    if (document.visibilityState === "visible") {
+      reproducirVideo();
+    }
+
+  });
+
+  window.addEventListener("pageshow", reproducirVideo);
+
+  document.addEventListener("touchstart", reproducirVideo, {
+    once: true,
+    passive: true
+  });
+
+  document.addEventListener("click", reproducirVideo, {
+    once: true
+  });
 }
-
-
-
-
 
 
 // ---------- 3. Cursor personalizado ----------
@@ -393,3 +419,4 @@ document.addEventListener("DOMContentLoaded", () => {
   iniciarCinta();
 
 });
+
