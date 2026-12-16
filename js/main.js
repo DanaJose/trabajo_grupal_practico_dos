@@ -39,40 +39,24 @@ function marcarPaginaActiva() {
 
 // ---------- 2. Video de fondo de la portada ----------
 
+
 function controlarVideo() {
 
   const video = document.querySelector(".video-fondo-global");
 
   if (!video) return;
 
-  const botonVideo = document.getElementById("btnVideo");
+  video.muted = true;
+  video.loop = true;
+  video.playsInline = true;
 
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-
-    video.pause();
-
-    if (botonVideo) {
-      botonVideo.textContent = "Reproducir video";
-    }
-  }
-
-  if (!botonVideo) return;
-
-  botonVideo.addEventListener("click", () => {
-
-    if (video.paused) {
-
-      video.play();
-      botonVideo.textContent = "Pausar video";
-
-    } else {
-
-      video.pause();
-      botonVideo.textContent = "Reproducir video";
-
-    }
+  video.play().catch(error => {
+    console.log("El navegador no permitió reproducir el video:", error);
   });
+
 }
+
+
 
 
 // ---------- 3. Cursor personalizado ----------
