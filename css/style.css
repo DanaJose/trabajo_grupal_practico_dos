@@ -1,22 +1,41 @@
-
 /* =========================================================
-   style.css: TP2 Informática General 2026 (KatDog)
+   style.css: TP2 InformÃ¡tica General 2026 (KatDog)
 
    Colores del logo: rojo #d7061c y negro #201e1f
+   Orden del archivo:
+    1. Variables            9. Formulario y avisos
+    2. Base                10. Footer
+    3. Cabecera            11. Inicio (video, logo y pie)
+    4. MenÃº                12. Box de KatDog
+    5. Desplegables        13. Movimiento reducido
+    6. Botones             14. Componentes compartidos
+    7. Portada general     15. Trayectoria, MÃºsica, En vivo,
+    8. Tarjetas y galerÃ­a      GalerÃ­a, Nosotros y Contacto
+                           16. Glitch, cursor y extras del inicio
+
+   Puntos de corte (los mismos que Bootstrap):
+   575.98px, 767.98px y 991.98px
    ========================================================= */
 
 
 /* ---------- 1. VARIABLES ---------- */
 
 :root {
+  /* Colores del logo */
   --rojo: #d7061c;
   --negro: #000000;
-  --rojo-oscuro: #a80416;
-  --rojo-claro: #ff5a6a;
-  --superficie: #111111;
-  --borde: #333333;
+
+  /* Derivados de los colores del logo */
+  --rojo-oscuro: #a80416;   /* hover de botones */
+  --rojo-claro: #ff5a6a;    /* rojo para texto chico, enlaces, errores y foco */
+  --superficie: #111111;    /* tarjetas, menÃºs y campos (mÃ¡s oscuro que el fondo) */
+  --borde: #333333;         /* lÃ­neas suaves */
+
+  /* Neutros */
   --tinta: #ffffff;
   --humo: #cccccc;
+
+  /* Nombres de uso general */
   --fondo: var(--negro);
   --papel: var(--superficie);
 
@@ -63,6 +82,8 @@ p, li {
   max-width: 70ch;
 }
 
+/* El rojo del logo sobre negro tiene poco contraste en texto chico,
+   por eso los enlaces usan su versiÃ³n clara */
 a {
   color: var(--rojo-claro);
 }
@@ -81,7 +102,6 @@ button:focus-visible,
 
 main {
   padding-block: 2rem 3rem;
-  position: relative;
 }
 
 
@@ -109,7 +129,8 @@ header {
 }
 
 
-/* ---------- 4. MENÚ ---------- */
+/* ---------- 4. MENÃš ---------- */
+
 
 .navbar-brand {
   display: flex;
@@ -175,6 +196,7 @@ header {
   background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23ffffff' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
 }
 
+/* Menú desplegable */
 .navbar .dropdown-menu {
   background-color: #000;
   border: none;
@@ -190,13 +212,12 @@ header {
   background-color: transparent;
   color: var(--rojo-claro);
 }
-
 .separador {
   border: 0;
   border-top: 1.5px solid var(--rojo);
   width: 100%;
   padding: 0;
-  margin: 1.7rem 0;
+  margin: 1.7rem 0 1.7rem;
   opacity: 1;
 }
 
@@ -285,7 +306,7 @@ header {
 }
 
 
-/* ---------- 7. PORTADA GENERAL ---------- */
+/* ---------- 7. PORTADA GENERAL (para pÃ¡ginas internas con foto de fondo) ---------- */
 
 .hero {
   min-height: 70vh;
@@ -307,7 +328,7 @@ header {
 }
 
 
-/* ---------- 8. TARJETAS Y GALERÍA SIMPLE ---------- */
+/* ---------- 8. TARJETAS Y GALERÃA SIMPLE ---------- */
 
 .tarjeta {
   background-color: var(--superficie);
@@ -369,6 +390,7 @@ header {
   box-shadow: 0 0 0 3px rgba(255, 90, 106, 0.3);
 }
 
+/* Campos con error */
 .form-control.is-invalid,
 .form-select.is-invalid {
   border-color: var(--rojo-claro);
@@ -380,6 +402,7 @@ header {
   box-shadow: 0 0 0 3px rgba(255, 90, 106, 0.3);
 }
 
+/* Mensaje de error debajo de cada campo (lo escribe formulario.js) */
 .mensaje-error {
   color: var(--rojo-claro);
   font-weight: 500;
@@ -391,6 +414,7 @@ header {
   display: none;
 }
 
+/* Contador de caracteres del mensaje */
 .contador {
   font-size: 0.9rem;
   color: var(--humo);
@@ -404,6 +428,7 @@ header {
   font-weight: 700;
 }
 
+/* Resultado del envÃ­o */
 .estado-envio:empty {
   display: none;
 }
@@ -427,6 +452,7 @@ header {
   color: #ffc2c8;
 }
 
+/* Datos de contacto */
 .lista-contacto {
   list-style: none;
   padding-left: 0;
@@ -470,65 +496,44 @@ footer .contenedor-footer {
   background-color: var(--fondo);
 }
 
-.pagina-inicio main.contenido-inicio {
-  padding: 0;
+.hero-inicio {
   position: relative;
+  z-index: 1000;
   isolation: isolate;
-}
-
-.pagina-inicio .hero-inicio {
-  position: relative;
-  isolation: isolate;
-  min-height: calc(100svh - 75px);
+  min-height: 110vh;
+  min-height: 110svh;
   display: flex;
   flex-direction: column;
   color: #fff;
   overflow: hidden;
-  background: transparent;
 }
 
-/* VIDEO DE FONDO: detrás de la capa oscura */
+.hero-inicio .navbar-collapse {
+  position: relative;
+  z-index: 1001;
+}
 
-.pagina-inicio .hero-inicio .video-fondo-global {
+.hero-video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top;
   z-index: -2;
-  opacity: 0.35;
-  pointer-events: none;
 }
 
-/* CAPA OSCURA SOBRE EL VIDEO */
-
-.pagina-inicio .hero-capa {
+.hero-capa {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(
-      to bottom,
-      rgba(0, 0, 0, 0.65),
-      rgba(0, 0, 0, 0.25) 40%,
-      rgba(0, 0, 0, 0.65)
-    );
+    linear-gradient(to bottom, rgba(0,0,0,.65), rgba(0,0,0,.25) 40%, rgba(0,0,0,.65));
   z-index: -1;
-  pointer-events: none;
 }
 
-/* MENÚ SOBRE EL VIDEO */
-
+/* MenÃº en blanco sobre el video */
 .pagina-inicio .navbar {
-  position: relative;
-  z-index: 5;
   background-color: rgba(0, 0, 0, 0.4);
   border-color: rgba(255, 255, 255, 0.7);
-}
-
-.pagina-inicio .navbar-collapse {
-  position: relative;
-  z-index: 1001;
 }
 
 .pagina-inicio .navbar-brand,
@@ -570,33 +575,28 @@ footer .contenedor-footer {
   outline-color: #fff;
 }
 
-/* CENTRO DE LA PORTADA */
-
-.pagina-inicio .hero-centro {
+/* ImÃ¡genes superpuestas */
+.hero-centro {
   flex: 1;
   display: flex;
   align-items: flex-end;
   justify-content: center;
   text-align: center;
-  padding: 1rem 10% 1.5rem;
+  padding: 1rem 10% 2rem;
   position: relative;
-  z-index: 2;
+  z-index: 1;
 }
 
-.pagina-inicio .imagenes-superpuestas {
+.imagenes-superpuestas {
   position: relative;
   display: flex;
   justify-content: center;
   align-items: flex-end;
   width: 100%;
-  min-height: 260px;
 }
 
-/* CARICATURA */
-
-.pagina-inicio .imagen-katdoog {
+.imagen-katdoog {
   position: relative;
-  top: -30px;
   right: 25px;
   width: 140px;
   max-width: 10vw;
@@ -608,13 +608,12 @@ footer .contenedor-footer {
   transform-origin: center;
 }
 
-.pagina-inicio .imagen-katdoog:hover {
+/* Efecto zoom al pasar el cursor */
+.imagen-katdoog:hover {
   transform: scale(1.07);
 }
 
-/* NOMBRE KATDOG */
-
-.pagina-inicio .imagen-nombre {
+.imagen-nombre {
   position: absolute;
   width: 80%;
   max-width: 555px;
@@ -625,73 +624,31 @@ footer .contenedor-footer {
   z-index: 1;
 }
 
-/* ENLACES DE LAS IMÁGENES */
-
+/* Enlaces de las imÃ¡genes de la portada: el aro de foco se dibuja sobre la imagen */
 .boton-katdog:focus-visible {
   outline: none;
 }
-
 .boton-katdog:focus-visible img {
   outline: 3px solid #fff;
   outline-offset: 6px;
   border-radius: 6px;
 }
 
-/* CINTA INFERIOR */
-
-.cinta-katdog {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  overflow: hidden;
-  border-top: 1px solid var(--rojo);
-  border-bottom: 1px solid var(--rojo);
-  padding: 10px 0;
-  background: rgba(0, 0, 0, 0.65);
-}
-
-.cinta-katdog-contenido {
-  display: flex;
-  width: max-content;
-  animation: moverCinta 25s linear infinite;
-}
-
-.cinta-katdog-contenido span {
-  flex-shrink: 0;
-  padding-right: 25px;
-  color: var(--rojo);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 4px;
-  white-space: nowrap;
-}
-
-/* PIE DE LA PORTADA */
-
-.pagina-inicio .hero-pie {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  min-height: 75px;
-  margin: 0;
-  padding: 1.25rem 0;
-  border-top: 1.5px solid var(--rojo);
-  display: flex;
-  align-items: center;
-  background: #000;
-  color: #fff;
-}
-
-.pagina-inicio .hero-pie a {
-  color: #fff;
-}
-
-.pagina-inicio .contenedor-footer {
+/* Pie dentro del video */
+.hero-pie {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 0.75rem;
+  padding-block: 1.25rem;
+  font-size: 0.95rem;
+  color: #fff;
+  border-top: 0;
+}
+
+.hero-pie a {
+  color: #fff;
 }
 
 .btn-video {
@@ -710,16 +667,22 @@ footer .contenedor-footer {
 }
 
 
-/* ---------- 12. BOX DE KATDOG / NOSOTROS ---------- */
+/* ---------- 12. BOX DE KATDOG ---------- */
 
 .box-nosotros {
   display: flex;
   align-items: center;
   gap: 2rem;
   border-radius: 0;
-  border: none;
   padding: 2.8rem;
-  box-shadow: none;
+}
+
+.separador {
+  border-top: 1.5px solid var(--rojo);
+  width: 100%;
+  padding: 0;
+  margin: 1.7rem 0;
+  opacity: 1;
 }
 
 .imagen-nosotros {
@@ -758,13 +721,13 @@ footer .contenedor-footer {
   margin-bottom: 0;
 }
 
+/* Adaptación para celulares */
 @media (max-width: 767.98px) {
   .box-nosotros {
     flex-direction: column;
     gap: 1.5rem;
     padding: 1.2rem;
-    border: none;
-    box-shadow: none;
+    border: 2px solid var(--rojo);
   }
 
   .imagen-nosotros {
@@ -782,8 +745,6 @@ footer .contenedor-footer {
     line-height: 1.5;
   }
 }
-
-
 /* ---------- 13. MOVIMIENTO REDUCIDO ---------- */
 
 @media (prefers-reduced-motion: reduce) {
@@ -793,6 +754,8 @@ footer .contenedor-footer {
     animation: none !important;
   }
 
+  /* Sin esto, las fotos de la galerÃ­a quedarÃ­an invisibles: la regla de arriba
+     apaga la animaciÃ³n que las hace aparecer */
   .foto-galeria {
     opacity: 1 !important;
   }
@@ -801,6 +764,7 @@ footer .contenedor-footer {
 
 /* ---------- 14. COMPONENTES COMPARTIDOS ---------- */
 
+/* Etiqueta pequeÃ±a sobre el tÃ­tulo de cada pÃ¡gina */
 .etiqueta,
 .etiqueta-musica,
 .etiqueta-galeria,
@@ -814,6 +778,7 @@ footer .contenedor-footer {
   margin-bottom: 0.75rem;
 }
 
+/* Encabezado de bloque numerado (MÃºsica y En vivo) */
 .encabezado-bloque,
 .titulo-video-en-vivo {
   display: flex;
@@ -846,6 +811,7 @@ footer .contenedor-footer {
   color: var(--humo);
 }
 
+/* Textos de apoyo bajo los videos y reproductores */
 .descripcion-musica,
 .frase-en-vivo {
   font-size: 0.95rem;
@@ -853,6 +819,7 @@ footer .contenedor-footer {
   margin-top: 1rem;
 }
 
+/* Frase de cierre (GalerÃ­a y En vivo) */
 .cierre-galeria,
 .cierre-en-vivo {
   text-align: center;
@@ -872,6 +839,7 @@ footer .contenedor-footer {
 
 /* ---------- 15A. TRAYECTORIA ---------- */
 
+/* AlineaciÃ³n de los textos */
 .encabezado-trayectoria h1,
 .trayectoria section:not(.encabezado-trayectoria) h2,
 .trayectoria section:not(.encabezado-trayectoria) p {
@@ -885,6 +853,7 @@ footer .contenedor-footer {
   padding-bottom: 4rem;
 }
 
+/* Encabezado */
 .encabezado-trayectoria img {
   width: 80%;
   height: 300px;
@@ -904,6 +873,7 @@ footer .contenedor-footer {
   letter-spacing: 2px;
 }
 
+/* Secciones */
 .trayectoria section:not(.encabezado-trayectoria) {
   padding: 2rem 0;
   border-bottom: 1px solid var(--borde);
@@ -917,6 +887,7 @@ footer .contenedor-footer {
   font-size: 1.6rem;
 }
 
+/* Detalle rojo en los tÃ­tulos */
 .trayectoria h2::after {
   content: "";
   display: block;
@@ -926,6 +897,7 @@ footer .contenedor-footer {
   margin-top: 0.8rem;
 }
 
+/* PÃ¡rrafos */
 .trayectoria section p {
   color: var(--humo);
   max-width: 700px;
@@ -933,6 +905,7 @@ footer .contenedor-footer {
   font-size: 1rem;
 }
 
+/* EstadÃ­sticas */
 .estadisticas {
   width: 40%;
   margin: 2rem auto;
@@ -994,13 +967,14 @@ footer .contenedor-footer {
 }
 
 
-/* ---------- 15B. MÚSICA ---------- */
+/* ---------- 15B. MÃšSICA ---------- */
 
 .pagina-musica {
   padding-top: 65px;
   padding-bottom: 80px;
 }
 
+/* IntroducciÃ³n */
 .introduccion-musica {
   max-width: 750px;
   margin-bottom: 65px;
@@ -1020,10 +994,12 @@ footer .contenedor-footer {
   line-height: 1.6;
 }
 
+/* Bloques musicales */
 .bloque-musical {
   margin-bottom: 75px;
 }
 
+/* Video de YouTube */
 .video-musica {
   position: relative;
   width: 100%;
@@ -1038,6 +1014,7 @@ footer .contenedor-footer {
   border: 0;
 }
 
+/* Reproductor SoundCloud */
 .soundcloud-musica {
   width: 100%;
   overflow: hidden;
@@ -1068,6 +1045,10 @@ footer .contenedor-footer {
 
 /* ---------- 15C. EN VIVO ---------- */
 
+
+/* ---------- 15C. EN VIVO ---------- */
+
+/* Contenedor general */
 .en-vivo {
   width: 90%;
   max-width: 1400px;
@@ -1075,16 +1056,16 @@ footer .contenedor-footer {
   padding: 4rem 0;
 }
 
+/* Video principal protagonista */
 .video-principal-en-vivo {
   width: 100%;
   max-width: 1100px;
   aspect-ratio: 16 / 9;
   margin: 2rem auto 5rem;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-top: 2px solid var(--rojo);
-  border-radius: 4px;
-  background: rgba(8, 8, 8, 0.82);
+  background: transparent;
+  border: none;
+  border-radius: 0;
   padding: 0;
 }
 
@@ -1092,104 +1073,71 @@ footer .contenedor-footer {
   display: block;
   width: 100%;
   height: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
+  object-fit: contain;
   background: transparent;
 }
 
+/* Sección de los otros sets */
 .seccion-sets {
-  margin-top: 55px;
-  margin-bottom: 60px;
+  margin: 4rem 0;
 }
 
 .titulo-sets-en-vivo {
-  margin-bottom: 22px;
+  margin-bottom: 2rem;
 }
 
 .titulo-sets-en-vivo h2 {
   margin-top: 0.5rem;
-  font-family: "Barlow Condensed", sans-serif;
-  font-size: clamp(25px, 3vw, 36px);
-  color: white;
-  text-transform: uppercase;
 }
 
+/* Grilla de videos secundarios */
 .grilla-sets {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: 25px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem;
 }
 
+/* Cada video */
 .tarjeta-set {
-  min-width: 0;
-  padding: 12px;
+  padding: 0;
   margin: 0;
-  background: rgba(8, 8, 8, 0.82);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-top: 2px solid var(--rojo);
-  border-radius: 4px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
   overflow: hidden;
-  transition: transform 0.3s ease,
-              border-color 0.3s ease,
-              background 0.3s ease;
 }
 
-.tarjeta-set:hover {
-  transform: translateY(-4px);
-  border-color: var(--rojo);
-  background: rgba(15, 15, 15, 0.95);
-}
-
-.encabezado-set {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 10px;
-}
-
-.encabezado-set h3 {
-  margin: 0;
-  color: white;
-  font-family: "Barlow Condensed", sans-serif;
-  font-size: 20px;
-  letter-spacing: 2px;
-}
-
-.encabezado-set h3 span {
+/* Títulos */
+.tarjeta-set h3 {
+  margin-bottom: 1rem;
+  font-family: var(--fuente-titulo);
+  font-size: 1.5rem;
   color: var(--rojo);
 }
 
-.set-indicador {
-  font-family: "Barlow", sans-serif;
-  font-size: 9px;
-  letter-spacing: 2px;
-  color: var(--rojo);
+.tarjeta-set h3 span {
+  color: #fff;
 }
 
+/* Videos secundarios */
 .tarjeta-set .video-en-vivo {
   width: 100%;
-  overflow: hidden;
-  border-radius: 3px;
-  background: #080808;
   aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: transparent;
 }
 
 .tarjeta-set .video-en-vivo video {
   display: block;
   width: 100%;
   height: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
+  object-fit: contain;
+  background: transparent;
 }
 
-@media (max-width: 900px) {
-  .grilla-sets {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
+/* Adaptación para celulares */
 @media (max-width: 767.98px) {
+
   .en-vivo {
     width: 94%;
     padding: 2rem 0;
@@ -1198,22 +1146,21 @@ footer .contenedor-footer {
   .video-principal-en-vivo {
     margin-bottom: 3rem;
   }
-}
 
-@media (max-width: 480px) {
   .grilla-sets {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 2rem;
   }
 
-  .seccion-sets {
-    margin-top: 40px;
-  }
 }
 
 
-/* ---------- 15D. GALERÍA: COLLAGE ---------- */
 
+/* ---------- 15D. GALERÃA: COLLAGE ---------- */
+
+
+
+/* Contenedor de galería y flechas */
 .contenedor-galeria {
   position: relative;
   width: 100%;
@@ -1221,6 +1168,7 @@ footer .contenedor-footer {
   margin: 60px auto;
 }
 
+/* Galería horizontal */
 .collage-galeria {
   display: flex;
   gap: 1.5rem;
@@ -1238,6 +1186,7 @@ footer .contenedor-footer {
   display: none;
 }
 
+/* Fotos */
 .foto-galeria {
   position: relative;
   flex: 0 0 420px;
@@ -1256,15 +1205,14 @@ footer .contenedor-footer {
   height: 100%;
   object-fit: cover;
   display: block;
-  filter: grayscale(100%);
-  transition: filter 0.4s ease, transform 0.3s ease;
+  transition: transform 0.4s ease;
 }
 
 .foto-galeria:hover img {
   transform: scale(1.04);
-  filter: grayscale(0%);
 }
 
+/* Flechas */
 .flecha-galeria {
   position: absolute;
   top: 50%;
@@ -1294,6 +1242,7 @@ footer .contenedor-footer {
   right: 5px;
 }
 
+/* Animación de aparición */
 @keyframes aparecerFoto {
   from {
     opacity: 0;
@@ -1306,36 +1255,16 @@ footer .contenedor-footer {
   }
 }
 
+/* Aparición escalonada */
 .foto-galeria:nth-child(1) { animation-delay: 0s; }
 .foto-galeria:nth-child(2) { animation-delay: 0.2s; }
 .foto-galeria:nth-child(3) { animation-delay: 0.4s; }
 .foto-galeria:nth-child(4) { animation-delay: 0.6s; }
 .foto-galeria:nth-child(5) { animation-delay: 0.8s; }
 
-.detalle-galeria {
-  position: absolute;
-  z-index: 5;
-  font-family: var(--fuente-titulo);
-  font-weight: 700;
-  color: var(--rojo);
-  pointer-events: none;
-}
-
-.detalle-1 {
-  top: -35px;
-  left: 5%;
-  font-size: 45px;
-}
-
-.detalle-2 {
-  bottom: -15px;
-  right: 8%;
-  font-size: 35px;
-  line-height: 0.8;
-  transform: rotate(-8deg);
-}
-
+/* Celulares */
 @media (max-width: 767.98px) {
+
   .intro-galeria h1 {
     font-size: 55px;
   }
@@ -1360,7 +1289,28 @@ footer .contenedor-footer {
     font-size: 17px;
   }
 }
+.detalle-galeria {
+  position: absolute;
+  z-index: 5;
+  font-family: var(--fuente-titulo);
+  font-weight: 700;
+  color: var(--rojo);
+  pointer-events: none;
+}
 
+.detalle-1 {
+  top: -35px;
+  left: 5%;
+  font-size: 45px;
+}
+
+.detalle-2 {
+  bottom: -15px;
+  right: 8%;
+  font-size: 35px;
+  line-height: 0.8;
+  transform: rotate(-8deg);
+}
 
 /* ---------- 15E. NOSOTROS ---------- */
 
@@ -1409,6 +1359,7 @@ footer .contenedor-footer {
   max-width: 500px;
 }
 
+/* Segunda persona: imagen a la derecha */
 .integrante-invertido {
   flex-direction: row-reverse;
 }
@@ -1488,24 +1439,6 @@ footer .contenedor-footer {
   text-decoration: underline;
 }
 
-.instagram-link {
-  color: var(--tinta);
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  transition: color 0.3s ease, transform 0.3s ease;
-}
-
-.instagram-link i {
-  font-size: 20px;
-}
-
-.instagram-link:hover {
-  color: var(--rojo-claro);
-  transform: scale(1.05);
-}
-
 @media (max-width: 575.98px) {
   .contacto {
     padding-top: 35px;
@@ -1522,10 +1455,20 @@ footer .contenedor-footer {
 }
 
 
-/* ---------- 16. GLITCH, CURSOR Y EXTRAS ---------- */
+/* ---------- 16A. GALERÃA: EFECTO GLITCH ---------- */
 
-/* GLITCH DE GALERÍA */
+/* Las fotos empiezan en blanco y negro */
+.foto-galeria img {
+  filter: grayscale(100%);
+  transition: filter 0.4s ease, transform 0.3s ease;
+}
 
+/* Al pasar el mouse recuperan el color */
+.foto-galeria:hover img {
+  filter: grayscale(0%);
+}
+
+/* Efecto de caos aleatorio */
 .foto-galeria.glitch-random img {
   filter:
     grayscale(0%)
@@ -1535,6 +1478,7 @@ footer .contenedor-footer {
   animation: glitchRandom 0.25s steps(2);
 }
 
+/* Movimiento del glitch */
 @keyframes glitchRandom {
   0% {
     transform: translate(0, 0);
@@ -1557,13 +1501,16 @@ footer .contenedor-footer {
   }
 }
 
+/* En celulares, al tocar una foto, aparece a color */
 .foto-galeria.activa img {
   filter: grayscale(0%);
 }
 
 
-/* CURSOR PERSONALIZADO */
+/* ---------- 16B. CURSOR PERSONALIZADO (el punto) ---------- */
 
+/* El cursor del sistema solo se oculta cuando main.js ya creÃ³ el punto
+   y le puso la clase cursor-activo al body */
 body.cursor-activo {
   cursor: none;
 }
@@ -1572,7 +1519,7 @@ body.cursor-activo {
   width: 10px;
   height: 10px;
   background-color: var(--rojo-claro);
-  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.85);   /* aro fino para que se vea sobre el rojo */
   border-radius: 50%;
   position: fixed;
   top: 0;
@@ -1582,6 +1529,7 @@ body.cursor-activo {
   transform: translate(-50%, -50%);
 }
 
+/* En celulares se deja el comportamiento tÃ¡ctil normal */
 @media (hover: none) {
   body.cursor-activo {
     cursor: auto;
@@ -1593,18 +1541,108 @@ body.cursor-activo {
 }
 
 
-/* MÚSICA Y SECCIONES DEL INICIO */
+/* ---------- 16C. EXTRAS DEL INICIO ---------- */
 
+/* Lugar donde aparece la mÃºsica cargada con JavaScript */
 #musica-contenido {
   width: 100%;
   min-height: 1px;
 }
 
+/* Instagram en la pÃ¡gina de contacto */
+.instagram-link {
+  color: var(--tinta);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.instagram-link i {
+  font-size: 20px;
+}
+
+.instagram-link:hover {
+  color: var(--rojo-claro);
+  transform: scale(1.05);
+}
+.logo-sitio {
+  width: 190px;
+  height: auto;
+  display: block;
+  margin: 0;
+}
+
+
+/* FONDO ANIMADO SOLO EN EL CONTENIDO */
+
+main {
+  position: relative;
+  isolation: isolate;
+}
+
+.fondo-contenido {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fondo-contenido video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fondo-contenido::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+}
+/* Contenedor general */
+.contenido-inicio {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Video compartido por todas las secciones */
+.video-fondo-global {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* Las secciones dejan ver el video */
 #musica-contenido,
 #galeria-contenido,
 #contacto-contenido {
   position: relative;
   background: transparent;
+}
+
+/* La portada ocupa toda la pantalla */
+.hero-inicio {
+  position: relative;
+  min-height: 100vh;
+  background: transparent;
+}
+/* Márgenes generales de las secciones de Inicio */
+#musica-contenido,
+#galeria-contenido,
+#contacto-contenido {
   width: 90%;
   max-width: 1400px;
   margin-left: auto;
@@ -1612,18 +1650,342 @@ body.cursor-activo {
   padding: 3rem 2rem;
   box-sizing: border-box;
 }
-
 @media (max-width: 768px) {
   #musica-contenido,
   #galeria-contenido,
   #contacto-contenido {
     width: 95%;
     padding: 2rem 1rem;
+  
   }
 }
 
 
-/* ---------- AJUSTES FINALES PARA CELULARES ---------- */
+/* SETS EN FILA HORIZONTAL */
+
+.grilla-sets {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 25px;
+}
+
+.tarjeta-set {
+  min-width: 0;
+}
+
+.tarjeta-set h3 {
+  margin-bottom: 10px;
+}
+
+.tarjeta-set .video-en-vivo video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+/* TABLET */
+@media (max-width: 768px) {
+  .grilla-sets {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* CELULAR */
+@media (max-width: 480px) {
+  .grilla-sets {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+   EN VIVO - DISEÑO EDITORIAL KATDOG
+========================================= */
+
+/* VIDEO PRINCIPAL */
+
+.video-principal-en-vivo {
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 5px;
+  background: #080808;
+}
+
+.video-principal-en-vivo video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+/* SECCIÓN DE SETS */
+
+.seccion-sets {
+  margin-top: 55px;
+  margin-bottom: 60px;
+}
+
+.titulo-sets-en-vivo {
+  margin-bottom: 22px;
+}
+
+.titulo-sets-en-vivo h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(25px, 3vw, 36px);
+  color: white;
+  text-transform: uppercase;
+}
+
+/* GRILLA HORIZONTAL */
+
+.grilla-sets {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* TARJETAS */
+
+.tarjeta-set {
+  min-width: 0;
+  padding: 12px;
+  background: rgba(8, 8, 8, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-top: 2px solid #d7061c;
+  border-radius: 4px;
+  transition: transform 0.3s ease,
+              border-color 0.3s ease,
+              background 0.3s ease;
+}
+
+.tarjeta-set:hover {
+  transform: translateY(-4px);
+  border-color: #d7061c;
+  background: rgba(15, 15, 15, 0.95);
+}
+
+/* ENCABEZADO DE CADA SET */
+
+.encabezado-set {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.encabezado-set h3 {
+  margin: 0;
+  color: white;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 20px;
+  letter-spacing: 2px;
+}
+
+.encabezado-set h3 span {
+  color: #d7061c;
+}
+
+.set-indicador {
+  font-family: 'Barlow', sans-serif;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #d7061c;
+}
+
+/* VIDEOS PEQUEÑOS */
+
+.tarjeta-set .video-en-vivo {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #080808;
+}
+
+.tarjeta-set .video-en-vivo video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .grilla-sets {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* CELULAR */
+
+@media (max-width: 480px) {
+  .grilla-sets {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .seccion-sets {
+    margin-top: 40px;
+  }
+}
+
+/* MARCO ROJO DEL VIDEO PRINCIPAL */
+
+.video-principal-en-vivo {
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-top: 2px solid #d7061c;
+  border-radius: 4px;
+  background: rgba(8, 8, 8, 0.82);
+}
+
+.video-principal-en-vivo video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+/* =========================================
+   AJUSTE FINAL DE LA PORTADA DE INICIO
+========================================= */
+
+/* PORTADA COMPLETA */
+
+.pagina-inicio main.contenido-inicio {
+  padding: 0;
+  position: relative;
+  isolation: isolate;
+}
+
+.pagina-inicio .hero-inicio {
+  position: relative;
+  min-height: calc(100svh - 75px);
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+  isolation: isolate;
+}
+
+/* CAPA DE FONDO */
+
+.pagina-inicio .hero-capa {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+/* CENTRO DE LA PORTADA */
+
+.pagina-inicio .hero-centro {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 1rem 10% 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.pagina-inicio .imagenes-superpuestas {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  width: 100%;
+  min-height: 260px;
+}
+
+/* CARICATURA */
+
+.pagina-inicio .imagen-katdoog {
+  position: relative;
+  top: -30px;
+  right: 25px;
+  width: 140px;
+  max-width: 10vw;
+  height: auto;
+}
+
+/* NOMBRE KATDOG */
+
+.pagina-inicio .imagen-nombre {
+  bottom: 40%;
+}
+
+/* VIDEO DE FONDO */
+
+.pagina-inicio .hero-inicio .video-fondo-global {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  opacity: 0.35;
+  pointer-events: none;
+  object-position: center top;
+}
+
+/* CINTA INFERIOR */
+
+.cinta-katdog {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-top: 1px solid var(--rojo);
+  border-bottom: 1px solid var(--rojo);
+  padding: 10px 0;
+  background: rgba(0, 0, 0, 0.65);
+}
+
+.cinta-katdog-contenido {
+  display: flex;
+  width: max-content;
+  animation: moverCinta 25s linear infinite;
+}
+
+.cinta-katdog-contenido span {
+  flex-shrink: 0;
+  padding-right: 25px;
+  color: var(--rojo);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  white-space: nowrap;
+}
+
+/* FOOTER DE INICIO */
+
+.pagina-inicio .hero-pie {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  min-height: 75px;
+  margin: 0;
+  padding: 1.25rem 0;
+  border-top: 1.5px solid var(--rojo);
+  display: flex;
+  align-items: center;
+  background: #000;
+  color: #fff;
+}
+
+.pagina-inicio .contenedor-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* =========================================
+   AJUSTES PARA CELULARES
+========================================= */
 
 @media (max-width: 575.98px) {
 
@@ -1635,6 +1997,7 @@ body.cursor-activo {
     padding: 1rem 3% 1.5rem;
   }
 
+  /* CARICATURA UN POCO MÁS ARRIBA */
   .pagina-inicio .imagen-katdoog {
     top: -45px;
     right: 25px;
@@ -1652,12 +2015,5 @@ body.cursor-activo {
 
   .pagina-inicio .contenedor-footer {
     justify-content: center;
-  }
-
-  /* Sin marco rojo en Quiénes somos */
-  .box-nosotros {
-    border: none !important;
-    outline: none !important;
-    box-shadow: none !important;
   }
 }
