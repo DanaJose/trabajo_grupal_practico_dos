@@ -1,5 +1,4 @@
 
-
 // =========================================================
 // main.js: funciones comunes a todas las páginas
 // =========================================================
@@ -51,18 +50,46 @@ function controlarVideo() {
   video.loop = true;
   video.autoplay = true;
   video.playsInline = true;
+  video.setAttribute("webkit-playsinline", "");
+  video.setAttribute("playsinline", "");
+
+  function mostrarFondoRespaldo() {
+    // Si el video no puede reproducirse (común en celular), se oculta
+    // y queda visible la imagen de fondo definida en CSS.
+    video.style.display = "none";
+    const hero = document.querySelector(".hero-inicio");
+    if (hero) {
+      hero.classList.add("sin-video");
+    }
+  }
 
   function reproducirVideo() {
     const intento = video.play();
 
     if (intento !== undefined) {
-      intento.catch(error => {
-        console.log("El navegador bloqueó la reproducción:", error);
-      });
+      intento
+        .then(() => {
+          // Reproducción exitosa: el video queda visible.
+          video.style.display = "";
+        })
+        .catch(error => {
+          console.log("El navegador bloqueó la reproducción:", error);
+          mostrarFondoRespaldo();
+        });
     }
   }
 
+  // Si el archivo de video falla al cargar, usar fondo de respaldo.
+  video.addEventListener("error", mostrarFondoRespaldo, { once: true });
+
   video.addEventListener("loadeddata", reproducirVideo, { once: true });
+
+  // Si el navegador no pudo iniciar la reproducción automática, usar respaldo.
+  window.addEventListener("load", () => {
+    if (video.paused) {
+      reproducirVideo();
+    }
+  });
 
   reproducirVideo();
 }
@@ -394,4 +421,3 @@ document.addEventListener("DOMContentLoaded", () => {
   iniciarCinta();
 
 });
-

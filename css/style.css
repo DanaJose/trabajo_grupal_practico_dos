@@ -1869,6 +1869,22 @@ main {
   flex-direction: column;
   overflow: visible;
   isolation: isolate;
+  /* Fondo de respaldo: se ve si el video no carga/reproduce en celular */
+  background-color: #000;
+  background-image: url("../img/fotogramaprinci.jpg");
+  background-position: center top;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+/* Cuando el video no puede reproducirse, ocultamos capa oscura extra
+   para que el fondo de respaldo se vea mejor */
+.pagina-inicio .hero-inicio.sin-video .hero-capa {
+  background: linear-gradient(to bottom, rgba(0,0,0,.35), rgba(0,0,0,.15) 40%, rgba(0,0,0,.45));
+}
+
+.pagina-inicio .hero-inicio.sin-video .video-fondo-global {
+  display: none !important;
 }
 
 /* Capa de fondo */
