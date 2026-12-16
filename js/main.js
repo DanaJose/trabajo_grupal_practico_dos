@@ -40,6 +40,7 @@ function marcarPaginaActiva() {
 // ---------- 2. Video de fondo de la portada ----------
 
 
+
 function controlarVideo() {
 
   const video = document.querySelector(".video-fondo-global");
@@ -50,11 +51,15 @@ function controlarVideo() {
   video.loop = true;
   video.playsInline = true;
 
-  video.play().catch(error => {
-    console.log("El navegador no permitió reproducir el video:", error);
-  });
+  video.addEventListener("canplay", () => {
+    video.play().catch(error => {
+      console.log("No se pudo reproducir el video:", error);
+    });
+  }, { once: true });
 
+  video.load();
 }
+
 
 
 
