@@ -1,4 +1,5 @@
 
+
 // =========================================================
 // main.js: funciones comunes a todas las páginas
 // =========================================================
@@ -421,3 +422,4 @@ document.addEventListener("DOMContentLoaded", () => {
   iniciarCinta();
 
 });
+
