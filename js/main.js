@@ -3,7 +3,9 @@
 // main.js: funciones comunes a todas las páginas
 // =========================================================
 
+
 // Guardar la ubicación de este archivo para encontrar galeria.js
+
 const rutaMain = document.currentScript ? document.currentScript.src : null;
 
 
@@ -56,9 +58,23 @@ function controlarVideo() {
   video.setAttribute("playsinline", "");
   video.setAttribute("webkit-playsinline", "");
 
+  let inicioAplicado = false;
+
   function reproducirVideo() {
 
     if (document.visibilityState === "hidden") return;
+
+    // Esperar a que el navegador conozca los datos del video
+    if (video.readyState < 1) return;
+
+    if (!inicioAplicado) {
+
+      if (video.duration > 2) {
+        video.currentTime = 2;
+      }
+
+      inicioAplicado = true;
+    }
 
     if (!video.paused && !video.ended) return;
 
@@ -71,6 +87,7 @@ function controlarVideo() {
     }
   }
 
+  video.addEventListener("loadedmetadata", reproducirVideo);
   video.addEventListener("loadeddata", reproducirVideo);
   video.addEventListener("canplay", reproducirVideo);
 
