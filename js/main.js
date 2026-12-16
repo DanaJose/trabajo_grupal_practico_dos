@@ -40,7 +40,6 @@ function marcarPaginaActiva() {
 // ---------- 2. Video de fondo de la portada ----------
 
 
-
 function controlarVideo() {
 
   const video = document.querySelector(".video-fondo-global");
@@ -48,17 +47,26 @@ function controlarVideo() {
   if (!video) return;
 
   video.muted = true;
+  video.defaultMuted = true;
   video.loop = true;
+  video.autoplay = true;
   video.playsInline = true;
 
-  video.addEventListener("canplay", () => {
-    video.play().catch(error => {
-      console.log("No se pudo reproducir el video:", error);
-    });
-  }, { once: true });
+  function reproducirVideo() {
+    const intento = video.play();
 
-  video.load();
+    if (intento !== undefined) {
+      intento.catch(error => {
+        console.log("El navegador bloqueó la reproducción:", error);
+      });
+    }
+  }
+
+  video.addEventListener("loadeddata", reproducirVideo, { once: true });
+
+  reproducirVideo();
 }
+
 
 
 
