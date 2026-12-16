@@ -1853,13 +1853,13 @@ main {
    AJUSTE FINAL DE LA PORTADA DE INICIO
 ========================================= */
 
-/* PORTADA COMPLETA */
-
 .pagina-inicio main.contenido-inicio {
   padding: 0;
   position: relative;
   isolation: isolate;
 }
+
+/* PORTADA COMPLETA */
 
 .pagina-inicio .hero-inicio {
   position: relative;
@@ -1871,7 +1871,7 @@ main {
   isolation: isolate;
 }
 
-/* CAPA DE FONDO */
+/* Capa de fondo */
 
 .pagina-inicio .hero-capa {
   position: absolute;
@@ -1900,24 +1900,16 @@ main {
   min-height: 260px;
 }
 
-/* CARICATURA */
-
 .pagina-inicio .imagen-katdoog {
-  position: relative;
   top: -30px;
   right: 25px;
-  width: 140px;
-  max-width: 10vw;
-  height: auto;
 }
-
-/* NOMBRE KATDOG */
 
 .pagina-inicio .imagen-nombre {
   bottom: 40%;
 }
 
-/* VIDEO DE FONDO */
+/* VIDEO DE FONDO: SOLO EN LA PORTADA */
 
 .pagina-inicio .hero-inicio .video-fondo-global {
   position: absolute;
@@ -1959,6 +1951,7 @@ main {
   white-space: nowrap;
 }
 
+
 /* FOOTER DE INICIO */
 
 .pagina-inicio .hero-pie {
@@ -1983,12 +1976,9 @@ main {
   gap: 0.75rem;
 }
 
-/* =========================================
-   AJUSTES PARA CELULARES
-========================================= */
+/* CELULARES */
 
 @media (max-width: 575.98px) {
-
   .pagina-inicio .hero-inicio {
     min-height: calc(100svh - 65px);
   }
@@ -1997,10 +1987,7 @@ main {
     padding: 1rem 3% 1.5rem;
   }
 
-  /* CARICATURA UN POCO MÁS ARRIBA */
   .pagina-inicio .imagen-katdoog {
-    top: -45px;
-    right: 25px;
     width: 110px;
     max-width: 25vw;
   }
@@ -2015,5 +2002,77 @@ main {
 
   .pagina-inicio .contenedor-footer {
     justify-content: center;
+  }
+}
+
+
+/* =================================
+   KATDOG - DETALLES VISUALES
+   Inspiración: DISHYPE
+================================= */
+
+/* Menú más fluido */
+.navbar .nav-link {
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.navbar .nav-link:hover {
+  transform: translateY(-2px);
+}
+
+/* Botones con más presencia */
+.btn-katdog,
+.btn-katdog-outline {
+  transition: transform 0.3s ease,
+              background-color 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.btn-katdog:hover,
+.btn-katdog-outline:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(176, 20, 25, 0.25);
+}
+
+/* Imágenes con movimiento sutil */
+.tarjeta img {
+  transition: transform 0.5s ease;
+}
+
+.tarjeta:hover img {
+  transform: scale(1.035);
+}
+
+/* Textos principales más impactantes */
+.introduccion-musica h1,
+.intro-galeria h1 {
+  text-shadow: 0 0 25px rgba(176, 20, 25, 0.18);
+}
+
+/* Reproductor musical */
+.video-musica iframe {
+  transition: opacity 0.3s ease;
+}
+
+/* Presentación de KatDog */
+.box-nosotros {
+  transition: transform 0.35s ease,
+              background-color 0.35s ease;
+}
+
+.box-nosotros:hover {
+  transform: translateY(-4px);
+  background-color: #151515;
+}
+
+/* Movimiento reducido para accesibilidad */
+@media (prefers-reduced-motion: reduce) {
+  .navbar .nav-link,
+  .btn-katdog,
+  .btn-katdog-outline,
+  .tarjeta img,
+  .box-nosotros {
+    transition: none;
+    transform: none;
   }
 }
