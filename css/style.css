@@ -2011,3 +2011,8 @@ main {
     justify-content: center;
   }
 }
+.video-fondo-global {
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
