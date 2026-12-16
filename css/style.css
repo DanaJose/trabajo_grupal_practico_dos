@@ -2010,9 +2010,18 @@ main {
   .pagina-inicio .contenedor-footer {
     justify-content: center;
   }
+
+/* ELIMINAR FLECHA DE REPRODUCCIÓN EN IPHONE */
+.video-fondo-global::-webkit-media-controls-start-playback-button {
+  display: none !important;
+  -webkit-appearance: none;
 }
+
+.video-fondo-global::-webkit-media-controls {
+  display: none !important;
+}
+
 .video-fondo-global {
   pointer-events: none;
-  user-select: none;
-  -webkit-user-select: none;
 }
+
