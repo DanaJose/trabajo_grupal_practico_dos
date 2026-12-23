@@ -1582,35 +1582,59 @@ main {
   isolation: isolate;
 }
 
-.fondo-contenido {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
+.contenido-inicio {
+  position: relative;
+  isolation: isolate;
 }
 
-.fondo-contenido video {
+/* Video compartido por todas las secciones (inicio) */
+.video-fondo-global {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  z-index: -1;
+  opacity: 0.35;
+  pointer-events: none;
 }
 
-.fondo-contenido::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.75);
-}
-/* Contenedor general */
-.contenido-inicio {
+/* Las secciones dejan ver el video */
+#musica-contenido,
+#galeria-contenido,
+#contacto-contenido {
   position: relative;
-  isolation: isolate;
+  background: transparent;
+}
+
+/* Márgenes generales de las secciones de Inicio */
+#musica-contenido,
+#galeria-contenido,
+#contacto-contenido {
+  width: 90%;
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 3rem 2rem;
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  #musica-contenido,
+  #galeria-contenido,
+  #contacto-contenido {
+    width: 95%;
+    padding: 2rem 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  #musica-contenido,
+  #galeria-contenido,
+  #contacto-contenido {
+    width: 95%;
+    padding: 2rem 1rem;
+  }
 }
 
 /* Video compartido por todas las secciones */
@@ -1975,41 +1999,10 @@ main {
   color: #fff;
 }
 
-.pagina-inicio .contenedor-footer {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-/* CELULARES */
-
-@media (max-width: 575.98px) {
-  .pagina-inicio .hero-inicio {
-    min-height: calc(100svh - 65px);
-  }
-
-  .pagina-inicio .hero-centro {
-    padding: 1rem 3% 1.5rem;
-  }
-
-  .pagina-inicio .imagen-katdoog {
-    width: 110px;
-    max-width: 25vw;
-  }
-
-  .pagina-inicio .imagen-nombre {
-    width: 90%;
-  }
-
-  .pagina-inicio .hero-pie {
-    text-align: center;
-  }
-
   .pagina-inicio .contenedor-footer {
     justify-content: center;
   }
+/* cierre que faltaba de @media (max-width: 575.98px) */
 
 /* ELIMINAR FLECHA DE REPRODUCCIÓN EN IPHONE */
 .video-fondo-global::-webkit-media-controls-start-playback-button {
@@ -2024,14 +2017,19 @@ main {
 .video-fondo-global {
   pointer-events: none;
 }
-/* ===== Fondo global con video + grilla (todas las páginas) ===== */
+
+/* ===== Fondo global con video (todas las páginas) ===== */
 .fondo-contenido {
   position: fixed;
   inset: 0;
   z-index: -1;
   overflow: hidden;
   background: #020304; /* color base mientras carga el video */
+  pointer-events: none;
 }
+
+
+
 
 .fondo-global {
   position: absolute;
@@ -2049,46 +2047,3 @@ main {
   pointer-events: none;
 }
 
-/* ===== Fondo global con video + grilla (todas las páginas) ===== */
-.fondo-contenido {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  background: #020304; /* color base mientras carga el video */
-}
-
-.fondo-global {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.fondo-oscuro {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: rgba(0, 0, 0, 0.45); /* oscurece el video para que se lea el texto */
-  pointer-events: none;
-}
-
-/* Grilla sutil tipo Dishype */
-.fondo-contenido::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 2; /* encima del video y del overlay, debajo del contenido */
-  pointer-events: none;
-  background-image:
-    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px);
-  background-size: 32px 32px; /* tamaño de cada cuadro */
-}
-
-@media (max-width: 719px) {
-  .fondo-contenido::after {
-    background-size: 24px 24px; /* cuadros un poco más chicos en móvil */
-  }
-}
