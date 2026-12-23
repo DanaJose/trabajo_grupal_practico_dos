@@ -727,8 +727,8 @@ footer .contenedor-footer {
     flex-direction: column;
     gap: 1.5rem;
     padding: 1.2rem;
-    border: 2px solid var(--rojo);
   }
+  
 
   .imagen-nosotros {
     width: 100%;
@@ -2025,3 +2025,40 @@ main {
   pointer-events: none;
 }
 
+/* =========================================
+   GRILLA TECNOLÓGICA KATDOG
+   Capa decorativa sobre el fondo animado
+========================================= */
+
+body {
+  position: relative;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+
+  pointer-events: none;
+  z-index: 999;
+
+  background-image:
+    radial-gradient(
+      rgba(180, 190, 200, 0.25) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      rgba(180, 190, 200, 0.10) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(180, 190, 200, 0.10) 1px,
+      transparent 1px
+    );
+
+  background-size:
+    6px 6px,
+    50px 50px,
+    50px 50px;
+}
