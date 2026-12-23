@@ -1,11 +1,11 @@
-HTML
+
 <!DOCTYPE html>
 <html lang="es">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-i18n="pageTitle">Trayectoria | KatDog</title>
+  <title>KatDog - Quiénes somos</title>
 
   <!-- Tipografía -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,17 +21,10 @@ HTML
 
 <body>
 
-  <!-- Fondo global -->
-  <div class="fondo-contenido" aria-hidden="true">
-    <video class="fondo-global" autoplay muted loop playsinline>
-      <source src="../video/fondo66.mp4" type="video/mp4">
-    </video>
-    <div class="fondo-oscuro"></div>
-  </div>
-
-  <!-- CABECERA -->
   <header class="container">
+
     <nav class="navbar navbar-expand-lg" aria-label="Principal">
+
       <div class="container-fluid">
 
         <a class="navbar-brand" href="../index.html">
@@ -42,68 +35,58 @@ HTML
           data-bs-toggle="collapse" data-bs-target="#menu"
           aria-controls="menu" aria-expanded="false"
           aria-label="Abrir menú">
+
           <span class="navbar-toggler-icon"></span>
         </button>
 
         <div class="collapse navbar-collapse" id="menu">
 
-          <ul class="navbar-nav ms-auto">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
 
             <li class="nav-item">
-              <a class="nav-link" href="../index.html"
-                data-i18n="inicio">Inicio</a>
+              <a class="nav-link" href="../index.html" data-i18n="inicio">Inicio</a>
             </li>
 
-            <!-- Menú KatDog -->
             <li class="nav-item dropdown">
+
               <a class="nav-link dropdown-toggle" href="#"
                 id="menuKatdog" role="button"
                 data-bs-toggle="dropdown" aria-expanded="false"
                 data-i18n="katdog">KatDog</a>
 
               <ul class="dropdown-menu" aria-labelledby="menuKatdog">
-                <li>
-                  <a class="dropdown-item" href="../katdog/"
-                    data-i18n="sobre">Sobre KatDog</a>
-                </li>
 
-                <li>
-                  <a class="dropdown-item active" href="../trayectoria/"
-                    aria-current="page"
-                    data-i18n="trayectoria">Trayectoria</a>
-                </li>
+                <li><a class="dropdown-item" href="../katdog/" data-i18n="sobre">Sobre KatDog</a></li>
 
-                <li>
-                  <a class="dropdown-item" href="../musica/"
-                    data-i18n="musica">Música</a>
-                </li>
+                <li><a class="dropdown-item" href="../trayectoria/" data-i18n="trayectoria">Trayectoria</a></li>
 
-                <li>
-                  <a class="dropdown-item" href="../en-vivo/"
-                    data-i18n="envivo">En vivo</a>
-                </li>
+                <li><a class="dropdown-item" href="../musica/" data-i18n="musica">Música</a></li>
 
-                <li>
-                  <a class="dropdown-item" href="../galeria/"
-                    data-i18n="galeria">Galería</a>
-                </li>
+                <li><a class="dropdown-item" href="../en-vivo/" data-i18n="envivo">En vivo</a></li>
+
+                <li><a class="dropdown-item" href="../galeria/" data-i18n="galeria">Galería</a></li>
+
               </ul>
             </li>
 
             <li class="nav-item">
-              <a class="nav-link" href="../contacto/"
-                data-i18n="contacto">Contacto</a>
+              <a class="nav-link" href="../contacto/" data-i18n="contacto">Contacto</a>
             </li>
 
-            <!-- CAMBIO DE IDIOMA -->
-            <li class="nav-item d-flex align-items-center gap-1 ms-lg-3">
+            <!-- CONTROLES -->
+            <li class="nav-item d-flex align-items-center gap-2 ms-lg-3">
 
-              <button class="control-idioma" data-language="es">
-                ES
-              </button>
+              <button type="button" class="btn btn-sm btn-outline-light"
+                data-language="es" aria-label="Español">ES</button>
 
-              <button class="control-idioma" data-language="en">
-                EN
+              <button type="button" class="btn btn-sm btn-outline-light"
+                data-language="en" aria-label="English">EN</button>
+
+              <button class="control-movimiento" id="toggleMovimiento"
+                aria-label="Activar o desactivar movimiento">
+
+                <span id="iconoMovimiento">Ⅱ</span>
+
               </button>
 
             </li>
@@ -116,106 +99,58 @@ HTML
 
   <hr class="separador">
 
-  <!-- CONTENIDO PRINCIPAL -->
-  <main class="container trayectoria">
+  <main class="container">
 
-    <!-- ENCABEZADO -->
-    <section class="encabezado-trayectoria">
+    <div class="fondo-contenido">
 
-      <p class="etiqueta" data-i18n="perfil">
-        KATDOG — ARTIST PROFILE
-      </p>
+      <video class="fondo-global" autoplay muted loop playsinline>
+        <source src="../video/fondo66.mp4" type="video/mp4">
+      </video>
 
-      <h1 data-i18n="tituloTrayectoria">
-        TRAYECTORIA
-      </h1>
+      <div class="fondo-oscuro"></div>
 
-      <img src="../img/tribilau1.jpeg" alt="KatDog">
+    </div>
 
-    </section>
+    <section class="box-nosotros">
 
-    <!-- RECORRIDO MUSICAL -->
-    <section class="recorrido">
+      <img src="../img/lautribi.JPG"
+        alt="Integrantes de KatDog"
+        class="imagen-nosotros">
 
-      <h2 data-i18n="recorrido">
-        Recorrido musical
-      </h2>
+      <div class="texto-nosotros">
 
-      <div class="estadisticas">
+        <h2 data-i18n="conoce">Conocé a KatDog</h2>
 
-        <div>
-          <span>10</span>
-          <p data-i18n="anosMusica">AÑOS EN LA MÚSICA</p>
-        </div>
+        <p data-i18n="presentacion">
+          KatDog es una dupla de DJs originaria de Salta,
+          formada por Tribi Bernel y Lautaro Latorre.
+          Su identidad nace de la combinación de dos personalidades opuestas,
+          representadas por el gato y el perro, y de una pasión compartida por
+          la música electrónica.
+        </p>
 
-        <div>
-          <span>7</span>
-          <p data-i18n="anosElectronica">
-            AÑOS EN LA ESCENA ELECTRÓNICA
-          </p>
-        </div>
+        <p data-i18n="historia">
+          Lo que comenzó como dos proyectos individuales se transformó en una
+          propuesta musical conjunta, donde sus diferentes gustos e
+          influencias encontraron un punto en común. Desde entonces,
+          construyeron un estilo propio que busca generar experiencias,
+          conectar personas y convertir cada presentación en un encuentro.
+        </p>
+
+        <p data-i18n="objetivo">
+          Con sus raíces en Salta y la mirada puesta en nuevos escenarios,
+          KatDog busca llevar su música a distintos lugares, compartir su
+          identidad y seguir construyendo una comunidad alrededor de la música.
+        </p>
 
       </div>
-
-      <p data-i18n="textoRecorrido">
-        KATDOG cuenta con aproximadamente diez años de experiencia
-        en la música y siete años dentro de la escena electrónica.
-        Sus integrantes comenzaron desarrollando sus propios recorridos
-        como DJs hasta consolidarse como dúo.
-      </p>
-
-    </section>
-
-    <!-- ESTILO MUSICAL -->
-    <section class="estilo-musical">
-
-      <h2 data-i18n="estilo">
-        Estilo y sonido
-      </h2>
-
-      <p data-i18n="textoEstilo1">
-        Su propuesta musical se centra en los géneros House
-        y Tech House, explorando diferentes sonidos y matices dentro
-        de la música electrónica. Su identidad sonora encuentra referencias
-        en artistas como Solomun y Loco Dice, cuyas influencias dialogan con una
-        búsqueda musical propia.
-      </p>
-
-      <p data-i18n="textoEstilo2">
-        Sus sets combinan selecciones individuales que se
-        complementan y evolucionan durante cada presentación, construyendo
-        una dinámica musical flexible y espontánea.
-      </p>
-
-    </section>
-
-    <!-- PRESENTACIONES -->
-    <section class="presentaciones">
-
-      <h2 data-i18n="presentaciones">
-        Trayectoria y proyección
-      </h2>
-
-      <p data-i18n="textoPresentaciones1">
-        Desde sus comienzos como dúo, el proyecto ha
-        desarrollado un recorrido en constante crecimiento.
-        Entre los momentos destacados de su trayectoria se encuentra
-        su primera presentación conjunta, ante un público de más de 3.000
-        personas.
-      </p>
-
-      <p data-i18n="textoPresentaciones2">
-        Actualmente, continúa consolidando su identidad artística
-        y proyectando su propuesta hacia nuevos escenarios,
-        con el objetivo de ampliar su presencia dentro de la escena electrónica.
-      </p>
 
     </section>
 
   </main>
 
-  <!-- FOOTER -->
   <footer>
+
     <div class="container contenedor-footer">
 
       <span data-i18n="derechos">
@@ -223,9 +158,10 @@ HTML
       </span>
 
     </div>
+
   </footer>
 
-  <!-- JAVASCRIPT -->
+  <!-- SCRIPTS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
   <script src="../js/idiomas.js"></script>
