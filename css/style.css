@@ -1906,8 +1906,8 @@ main {
 }
 
 .pagina-inicio .imagen-katdoog {
-  top: -30px;
-  right: 25px;
+  top: -45px;
+  right: 15px;
 }
 
 .pagina-inicio .imagen-nombre {
@@ -1992,7 +1992,6 @@ main {
   .pagina-inicio .hero-inicio {
     min-height: calc(100svh - 65px);
   }
-  }
 
   .pagina-inicio .hero-centro {
     padding: 1rem 3% 1.5rem;
@@ -2014,6 +2013,7 @@ main {
   .pagina-inicio .contenedor-footer {
     justify-content: center;
   }
+}
 
 /* ELIMINAR FLECHA DE REPRODUCCIÓN EN IPHONE */
 .video-fondo-global::-webkit-media-controls-start-playback-button {
@@ -2239,25 +2239,27 @@ main {
 
 .grupo-controles-navbar [data-language],
 .grupo-controles-navbar #toggleMovimiento {
-  width: 34px;
+  width: 32px;
   height: 32px;
+  min-width: 32px;
   padding: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  box-sizing: border-box;
 
   background: #111;
   color: #fff;
   border: 1px solid #d7061c;
-  border-radius: 7px;
+  border-radius: 6px;
 
   font-family: inherit;
   font-size: 12px;
   font-weight: 700;
   line-height: 1;
 
-  transition: background 0.2s ease, 
-              color 0.2s ease, 
+  transition: background 0.2s ease,
+              color 0.2s ease,
               border-color 0.2s ease;
 }
 
