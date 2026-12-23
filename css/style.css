@@ -2112,12 +2112,10 @@ main {
 .pagina-inicio .navbar-brand {
   display: none !important;
 }
+
 /* =========================================
    AVISO DE COOKIES - KATDOG
 ========================================= */
-
-
-/* AVISO DE COOKIES */
 
 .aviso-cookies[hidden] {
   display: none !important;
@@ -2125,17 +2123,21 @@ main {
 
 .aviso-cookies {
   position: fixed !important;
-  z-index: 99999 !important;
-  bottom: 20px;
-  left: 50%;
-  right: auto;
-  transform: translateX(-50%);
+  display: flex;
+  z-index: 999999 !important;
+
+  bottom: 20px !important;
+  top: auto !important;
+  left: 50% !important;
+  right: auto !important;
+
+  transform: translateX(-50%) !important;
 
   width: calc(100% - 40px);
   max-width: 950px;
+  margin: 0 !important;
   box-sizing: border-box;
 
-  display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 25px;
@@ -2148,16 +2150,79 @@ main {
   color: #ffffff;
 }
 
+/* Texto */
+.contenido-cookies {
+  flex: 1;
+  min-width: 0;
+}
+
+.contenido-cookies h3 {
+  margin: 0 0 8px;
+  color: #ff5a6a;
+  font-size: 1.4rem;
+}
+
+.contenido-cookies p {
+  margin: 0;
+  color: #cccccc;
+  font-size: 0.95rem;
+}
+
+/* Botones */
+.botones-cookies {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.botones-cookies button {
+  padding: 9px 18px;
+  border: 1px solid #333333;
+  border-radius: 5px;
+  background: #111111;
+  color: #ffffff;
+  font-family: var(--fuente-titulo);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#aceptarCookies {
+  background: #d7061c;
+}
+
+.botones-cookies button:hover {
+  background: #a80416;
+  border-color: #555555;
+}
+
+/* Celulares */
 @media (max-width: 575.98px) {
   .aviso-cookies {
-    bottom: 12px;
-    left: 50%;
-    right: auto;
-    transform: translateX(-50%);
+    bottom: 12px !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+
     width: calc(100% - 24px);
+    max-width: none;
+
     flex-direction: column;
     align-items: stretch;
     gap: 15px;
     padding: 18px;
+  }
+
+  .contenido-cookies h3 {
+    font-size: 1.25rem;
+  }
+
+  .botones-cookies {
+    width: 100%;
+  }
+
+  .botones-cookies button {
+    flex: 1;
+    padding: 10px 8px;
   }
 }
