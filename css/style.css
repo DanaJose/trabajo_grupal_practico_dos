@@ -2192,3 +2192,88 @@ main {
     font-size: 0.7rem;
   }
 }
+/* =========================================
+   PAUSAR TODO - KATDOG
+========================================= */
+
+.movimiento-pausado *,
+.movimiento-pausado *::before,
+.movimiento-pausado *::after {
+  animation-play-state: paused !important;
+}
+
+.control-movimiento {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 4px;
+  background: transparent;
+  color: white;
+  font-size: 19px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.control-movimiento:hover {
+  border-color: #d7061c;
+  color: #ff3548;
+}
+
+.control-movimiento:focus-visible {
+  outline: 2px solid #d7061c;
+  outline-offset: 3px;
+}
+/* =========================================
+   CONTROLES COMPACTOS DE LA NAVBAR
+========================================= */
+
+.grupo-controles-navbar > div {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.grupo-controles-navbar [data-language],
+.grupo-controles-navbar #toggleMovimiento {
+  width: 34px;
+  height: 32px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #111;
+  color: #fff;
+  border: 1px solid #d7061c;
+  border-radius: 7px;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+
+  transition: background 0.2s ease, 
+              color 0.2s ease, 
+              border-color 0.2s ease;
+}
+
+.grupo-controles-navbar [data-language]:hover,
+.grupo-controles-navbar #toggleMovimiento:hover {
+  background: #d7061c;
+  color: #fff;
+  border-color: #ff5a6a;
+}
+
+.grupo-controles-navbar #toggleMovimiento span {
+  font-size: 15px;
+}
+
+.grupo-controles-navbar [data-language]:focus-visible,
+.grupo-controles-navbar #toggleMovimiento:focus-visible {
+  outline: 2px solid #ff5a6a;
+  outline-offset: 2px;
+}

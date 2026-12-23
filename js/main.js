@@ -3,10 +3,12 @@
 // main.js: funciones comunes a todas las páginas
 // =========================================================
 
-
 // Guardar la ubicación de este archivo para encontrar galeria.js
 
 const rutaMain = document.currentScript ? document.currentScript.src : null;
+
+// Estado general del movimiento
+let movimientoPausado = false;
 
 
 // ---------- 1. Marcar la página activa en el menú ----------
@@ -62,9 +64,8 @@ function controlarVideo() {
 
   function reproducirVideo() {
 
+    if (movimientoPausado) return;
     if (document.visibilityState === "hidden") return;
-
-    // Esperar a que el navegador conozca los datos del video
     if (video.readyState < 1) return;
 
     if (!inicioAplicado) {
@@ -172,7 +173,6 @@ function cargarJavaScriptGaleria() {
     const script = document.createElement("script");
 
     script.src = rutaGaleriaJS;
-
     script.onload = resolve;
 
     script.onerror = () => {
@@ -404,15 +404,18 @@ function iniciarCinta() {
 
   function moverCinta() {
 
-    posicion -= velocidad;
+    if (!movimientoPausado) {
 
-    const mitad = contenido.scrollWidth / 2;
+      posicion -= velocidad;
 
-    if (Math.abs(posicion) >= mitad) {
-      posicion = 0;
+      const mitad = contenido.scrollWidth / 2;
+
+      if (Math.abs(posicion) >= mitad) {
+        posicion = 0;
+      }
+
+      contenido.style.transform = `translateX(${posicion}px)`;
     }
-
-    contenido.style.transform = `translateX(${posicion}px)`;
 
     requestAnimationFrame(moverCinta);
   }
@@ -431,8 +434,6 @@ function iniciarAvisoCookies() {
 
   if (!aviso || !aceptar || !rechazar) return;
 
-  // Consultar si la persona ya eligió
-
   const eleccion = localStorage.getItem("katdogCookies");
 
   if (eleccion) {
@@ -440,11 +441,7 @@ function iniciarAvisoCookies() {
     return;
   }
 
-  // Mostrar aviso de cookies
-
   aviso.hidden = false;
-
-  // Aceptar cookies
 
   aceptar.addEventListener("click", () => {
 
@@ -453,8 +450,6 @@ function iniciarAvisoCookies() {
     aviso.hidden = true;
 
   });
-
-  // Rechazar cookies
 
   rechazar.addEventListener("click", () => {
 
@@ -467,7 +462,62 @@ function iniciarAvisoCookies() {
 }
 
 
-// ---------- 9. Iniciar funciones al cargar la página ----------
+// ---------- 9. Control de movimiento ----------
+
+function iniciarControlMovimiento() {
+
+  const boton = document.getElementById("toggleMovimiento");
+  const icono = document.getElementById("iconoMovimiento");
+  const video = document.querySelector(".video-fondo-global");
+
+  if (!boton || !icono) return;
+
+  icono.textContent = "Ⅱ";
+
+  boton.setAttribute("aria-pressed", "false");
+  boton.setAttribute("aria-label", "Pausar todo");
+
+  boton.addEventListener("click", () => {
+
+    movimientoPausado = !movimientoPausado;
+
+    document.body.classList.toggle(
+      "movimiento-pausado",
+      movimientoPausado
+    );
+
+    if (movimientoPausado) {
+
+      icono.textContent = "⏻";
+
+      boton.setAttribute("aria-pressed", "true");
+      boton.setAttribute("aria-label", "Reanudar movimiento");
+
+      if (video) {
+        video.pause();
+      }
+
+    } else {
+
+      icono.textContent = "Ⅱ";
+
+      boton.setAttribute("aria-pressed", "false");
+      boton.setAttribute("aria-label", "Pausar todo");
+
+      if (video) {
+        video.play().catch(error => {
+          console.log("No se pudo reanudar el video:", error);
+        });
+      }
+
+    }
+
+  });
+
+}
+
+
+// ---------- 10. Iniciar funciones al cargar la página ----------
 
 document.addEventListener("DOMContentLoaded", () => {
 
@@ -481,13 +531,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   iniciarCinta();
 
- // Control de movimiento
-if (typeof iniciarControlMovimiento === "function") {
   iniciarControlMovimiento();
-}
 
-// Aviso de cookies
-iniciarAvisoCookies();
+  iniciarAvisoCookies();
 
 });
 
