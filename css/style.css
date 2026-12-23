@@ -2030,31 +2030,52 @@ main {
   pointer-events: none;
 }
 
-
+```css
 /* =========================================
-   ALINEAR CONTROLES A LA DERECHA
+   BOTONES NAVBAR - DISEÑO UNIFICADO KATDOG
 ========================================= */
 
-@media (min-width: 992px) {
-  .navbar .container-fluid {
-    display: flex;
-    align-items: center;
-  }
-
-  .grupo-controles-navbar {
-    margin-left: auto !important;
-    justify-content: flex-end;
-  }
+.grupo-controles-navbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-left: 18px;
+  flex-shrink: 0;
 }
 
-@media (max-width: 991.98px) {
-  .navbar .container-fluid {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-  }
+.grupo-controles-navbar [data-language],
+.grupo-controles-navbar #toggleMovimiento {
+  width: 30px !important;
+  height: 30px !important;
+  min-width: 30px !important;
+  min-height: 30px !important;
+  padding: 0 !important;
 
-  .grupo-controles-navbar {
-    margin-left: auto !important;
-  }
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  box-sizing: border-box;
+  background: #111111;
+  color: #ffffff;
+  border: 1px solid #d7061c;
+  border-radius: 4px;
+
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
 }
+
+.grupo-controles-navbar #toggleMovimiento span {
+  font-size: 14px;
+}
+
+.grupo-controles-navbar [data-language]:hover,
+.grupo-controles-navbar #toggleMovimiento:hover {
+  background: #d7061c;
+  color: #ffffff;
+  border-color: #ff5a6a;
+}
+```

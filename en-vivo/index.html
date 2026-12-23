@@ -1,11 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="es">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>En vivo | KatDog</title>
+  <title data-i18n="pageTitle">En vivo | KatDog</title>
 
   <!-- Tipografía -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,20 +24,23 @@
 
       <div class="container-fluid">
 
+        <!-- LOGO A LA IZQUIERDA -->
         <a class="navbar-brand" href="../index.html">
           <img src="../img/nombre.PNG" alt="KatDog" class="logo-sitio">
         </a>
 
+        <!-- HAMBURGUESA -->
         <button class="navbar-toggler" type="button"
           data-bs-toggle="collapse" data-bs-target="#menu"
-          aria-controls="menu" aria-expanded="false" aria-label="Abrir menú"
-          data-i18n-aria-label="abrirMenu">
+          aria-controls="menu" aria-expanded="false"
+          aria-label="Abrir menú" data-i18n-aria-label="abrirMenu">
           <span class="navbar-toggler-icon"></span>
         </button>
 
+        <!-- NAVEGACIÓN CENTRAL -->
         <div class="collapse navbar-collapse" id="menu">
 
-          <ul class="navbar-nav ms-auto">
+          <ul class="navbar-nav align-items-lg-center">
 
             <li class="nav-item">
               <a class="nav-link" href="../index.html" data-i18n="inicio">Inicio</a>
@@ -55,7 +57,7 @@
                 <li><a class="dropdown-item" href="../katdog/" data-i18n="sobre">Sobre KatDog</a></li>
                 <li><a class="dropdown-item" href="../trayectoria/" data-i18n="trayectoria">Trayectoria</a></li>
                 <li><a class="dropdown-item" href="../musica/" data-i18n="musica">Música</a></li>
-                <li><a class="dropdown-item" href="../en-vivo/" data-i18n="envivo">En vivo</a></li>
+                <li><a class="dropdown-item active" href="../en-vivo/" aria-current="page" data-i18n="envivo">En vivo</a></li>
                 <li><a class="dropdown-item" href="../galeria/" data-i18n="galeria">Galería</a></li>
               </ul>
             </li>
@@ -64,15 +66,25 @@
               <a class="nav-link" href="../contacto/" data-i18n="contacto">Contacto</a>
             </li>
 
-            <!-- IDIOMAS -->
-            <li class="nav-item d-flex align-items-center gap-2 ms-lg-3">
-              <button type="button" class="btn btn-sm btn-outline-light"
-                data-language="es" aria-label="Español">ES</button>
-              <button type="button" class="btn btn-sm btn-outline-light"
-                data-language="en" aria-label="English">EN</button>
-            </li>
-
           </ul>
+        </div>
+
+        <!-- CONTROLES A LA DERECHA -->
+        <div class="grupo-controles-navbar">
+
+          <button type="button" class="btn btn-sm btn-outline-light"
+            data-language="es" aria-label="Español">ES</button>
+
+          <button type="button" class="btn btn-sm btn-outline-light"
+            data-language="en" aria-label="English">EN</button>
+
+          <button class="control-movimiento" id="toggleMovimiento"
+            type="button"
+            aria-label="Activar o desactivar movimiento"
+            aria-pressed="false">
+            <span id="iconoMovimiento">Ⅱ</span>
+          </button>
+
         </div>
 
       </div>

@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="es">
 
@@ -32,48 +31,25 @@
   <!-- CABECERA -->
   <header class="container">
     <nav class="navbar navbar-expand-lg" aria-label="Principal">
-
       <div class="container-fluid">
 
+        <!-- LOGO A LA IZQUIERDA -->
         <a class="navbar-brand" href="../index.html">
           <img src="../img/nombre.PNG" alt="KatDog" class="logo-sitio">
         </a>
 
-        <div class="grupo-controles-navbar">
+        <!-- HAMBURGUESA EN CELULAR -->
+        <button class="navbar-toggler" type="button"
+          data-bs-toggle="collapse" data-bs-target="#menu"
+          aria-controls="menu" aria-expanded="false"
+          aria-label="Abrir menú"
+          data-i18n-aria-label="abrirMenu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
 
-          <button class="navbar-toggler" type="button"
-            data-bs-toggle="collapse" data-bs-target="#menu"
-            aria-controls="menu" aria-expanded="false"
-            aria-label="Abrir menú"
-            data-i18n-aria-label="abrirMenu">
-            <span class="navbar-toggler-icon"></span>
-          </button>
-
-          <div class="d-flex align-items-center gap-2">
-
-            <button type="button" class="btn btn-sm btn-outline-light"
-              data-language="es" aria-label="Español">
-              ES
-            </button>
-
-            <button type="button" class="btn btn-sm btn-outline-light"
-              data-language="en" aria-label="English">
-              EN
-            </button>
-
-            <button class="control-movimiento" id="toggleMovimiento"
-              type="button"
-              aria-label="Pausar todo"
-              aria-pressed="false">
-              <span id="iconoMovimiento">Ⅱ</span>
-            </button>
-
-          </div>
-        </div>
-
+        <!-- MENÚ CENTRAL -->
         <div class="collapse navbar-collapse" id="menu">
-
-          <ul class="navbar-nav ms-auto">
+          <ul class="navbar-nav align-items-lg-center">
 
             <li class="nav-item">
               <a class="nav-link" href="../index.html"
@@ -81,40 +57,33 @@
             </li>
 
             <li class="nav-item dropdown">
-
               <a class="nav-link dropdown-toggle" href="#"
                 id="menuKatdog" role="button"
                 data-bs-toggle="dropdown" aria-expanded="false"
                 data-i18n="katdog">KatDog</a>
 
               <ul class="dropdown-menu" aria-labelledby="menuKatdog">
-
                 <li>
                   <a class="dropdown-item" href="../katdog/"
                     data-i18n="sobre">Sobre KatDog</a>
                 </li>
-
                 <li>
                   <a class="dropdown-item active" href="../trayectoria/"
                     aria-current="page"
                     data-i18n="trayectoria">Trayectoria</a>
                 </li>
-
                 <li>
                   <a class="dropdown-item" href="../musica/"
                     data-i18n="musica">Música</a>
                 </li>
-
                 <li>
                   <a class="dropdown-item" href="../en-vivo/"
                     data-i18n="envivo">En vivo</a>
                 </li>
-
                 <li>
                   <a class="dropdown-item" href="../galeria/"
                     data-i18n="galeria">Galería</a>
                 </li>
-
               </ul>
             </li>
 
@@ -124,6 +93,28 @@
             </li>
 
           </ul>
+        </div>
+
+        <!-- CONTROLES A LA DERECHA -->
+        <div class="grupo-controles-navbar">
+
+          <button type="button" class="btn btn-sm btn-outline-light"
+            data-language="es" aria-label="Español">
+            ES
+          </button>
+
+          <button type="button" class="btn btn-sm btn-outline-light"
+            data-language="en" aria-label="English">
+            EN
+          </button>
+
+          <button class="control-movimiento" id="toggleMovimiento"
+            type="button"
+            aria-label="Pausar todo"
+            aria-pressed="false">
+            <span id="iconoMovimiento">Ⅱ</span>
+          </button>
+
         </div>
 
       </div>
@@ -248,4 +239,3 @@
 
 </body>
 </html>
-```

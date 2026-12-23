@@ -1,10 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Galería | KatDog</title>
+  <title data-i18n="pageTitle">Galería | KatDog</title>
 
   <!-- Tipografía -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,52 +24,70 @@
     <nav class="navbar navbar-expand-lg" aria-label="Principal">
       <div class="container-fluid">
 
+        <!-- LOGO A LA IZQUIERDA -->
         <a class="navbar-brand" href="../index.html">
           <img src="../img/nombre.PNG" alt="KatDog" class="logo-sitio">
         </a>
 
+        <!-- HAMBURGUESA -->
         <button class="navbar-toggler" type="button"
-                data-bs-toggle="collapse" data-bs-target="#menu"
-                aria-controls="menu" aria-expanded="false"
-                aria-label="Abrir menú" data-i18n-aria-label="abrirMenu">
+          data-bs-toggle="collapse" data-bs-target="#menu"
+          aria-controls="menu" aria-expanded="false"
+          aria-label="Abrir menú" data-i18n-aria-label="abrirMenu">
           <span class="navbar-toggler-icon"></span>
         </button>
 
+        <!-- NAVEGACIÓN CENTRAL -->
         <div class="collapse navbar-collapse" id="menu">
-          <ul class="navbar-nav ms-auto">
+
+          <ul class="navbar-nav align-items-lg-center">
 
             <li class="nav-item">
-              <a class="nav-link" href="../index.html" data-i18n="inicio">Inicio</a>
+              <a class="nav-link" href="../index.html"
+                data-i18n="inicio">Inicio</a>
             </li>
 
             <li class="nav-item dropdown">
-              <a class="nav-link dropdown-toggle" href="#" id="menuKatdog"
-                 role="button" data-bs-toggle="dropdown" aria-expanded="false"
-                 data-i18n="katdog">KatDog</a>
+              <a class="nav-link dropdown-toggle" href="#"
+                id="menuKatdog" role="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                data-i18n="katdog">KatDog</a>
 
               <ul class="dropdown-menu" aria-labelledby="menuKatdog">
                 <li><a class="dropdown-item" href="../katdog/" data-i18n="sobre">Sobre KatDog</a></li>
                 <li><a class="dropdown-item" href="../trayectoria/" data-i18n="trayectoria">Trayectoria</a></li>
                 <li><a class="dropdown-item" href="../musica/" data-i18n="musica">Música</a></li>
                 <li><a class="dropdown-item" href="../en-vivo/" data-i18n="envivo">En vivo</a></li>
-                <li><a class="dropdown-item" href="../galeria/" data-i18n="galeria">Galería</a></li>
+                <li><a class="dropdown-item active" href="../galeria/" aria-current="page" data-i18n="galeria">Galería</a></li>
               </ul>
             </li>
 
             <li class="nav-item">
-              <a class="nav-link" href="../contacto/" data-i18n="contacto">Contacto</a>
-            </li>
-
-            <!-- IDIOMAS -->
-            <li class="nav-item d-flex align-items-center gap-2 ms-lg-3">
-              <button type="button" class="btn btn-sm btn-outline-light"
-                      data-language="es" aria-label="Español">ES</button>
-              <button type="button" class="btn btn-sm btn-outline-light"
-                      data-language="en" aria-label="English">EN</button>
+              <a class="nav-link" href="../contacto/"
+                data-i18n="contacto">Contacto</a>
             </li>
 
           </ul>
         </div>
+
+        <!-- CONTROLES A LA DERECHA -->
+        <div class="grupo-controles-navbar">
+
+          <button type="button" class="btn btn-sm btn-outline-light"
+            data-language="es" aria-label="Español">ES</button>
+
+          <button type="button" class="btn btn-sm btn-outline-light"
+            data-language="en" aria-label="English">EN</button>
+
+          <button class="control-movimiento" id="toggleMovimiento"
+            type="button"
+            aria-label="Activar o desactivar movimiento"
+            aria-pressed="false">
+            <span id="iconoMovimiento">Ⅱ</span>
+          </button>
+
+        </div>
+
       </div>
     </nav>
   </header>
@@ -96,15 +114,15 @@
 
     <!-- GALERÍA HORIZONTAL -->
     <section class="contenedor-galeria" aria-label="Fotos de KatDog"
-             data-i18n-aria-label="fotosKatdog">
+      data-i18n-aria-label="fotosKatdog">
 
       <p class="detalle-galeria detalle-1">★</p>
       <p class="detalle-galeria detalle-2">KAT<br>DOG</p>
 
       <!-- FLECHA ANTERIOR -->
       <button class="flecha-galeria anterior" type="button"
-              aria-label="Fotos anteriores"
-              data-i18n-aria-label="fotosAnteriores">
+        aria-label="Fotos anteriores"
+        data-i18n-aria-label="fotosAnteriores">
         &#10094;
       </button>
 
@@ -113,40 +131,40 @@
 
         <div class="foto-galeria">
           <img src="../img/foto-1.jpeg"
-               alt="KatDog en una presentación"
-               data-i18n-alt="fotoPresentacion">
+            alt="KatDog en una presentación"
+            data-i18n-alt="fotoPresentacion">
         </div>
 
         <div class="foto-galeria">
           <img src="../img/foto-2.JPG"
-               alt="KatDog compartiendo un momento"
-               data-i18n-alt="fotoMomento">
+            alt="KatDog compartiendo un momento"
+            data-i18n-alt="fotoMomento">
         </div>
 
         <div class="foto-galeria">
           <img src="../img/foto-3.jpeg"
-               alt="KatDog detrás de la cabina"
-               data-i18n-alt="fotoCabina">
+            alt="KatDog detrás de la cabina"
+            data-i18n-alt="fotoCabina">
         </div>
 
         <div class="foto-galeria">
           <img src="../img/foto-4.jpeg"
-               alt="KatDog en acción"
-               data-i18n-alt="fotoAccion">
+            alt="KatDog en acción"
+            data-i18n-alt="fotoAccion">
         </div>
 
         <div class="foto-galeria">
           <img src="../img/foto-5.JPG"
-               alt="Integrantes de KatDog"
-               data-i18n-alt="fotoIntegrantes">
+            alt="Integrantes de KatDog"
+            data-i18n-alt="fotoIntegrantes">
         </div>
 
       </div>
 
       <!-- FLECHA SIGUIENTE -->
       <button class="flecha-galeria siguiente" type="button"
-              aria-label="Fotos siguientes"
-              data-i18n-aria-label="fotosSiguientes">
+        aria-label="Fotos siguientes"
+        data-i18n-aria-label="fotosSiguientes">
       </button>
 
     </section>
