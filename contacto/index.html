@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="es">
 
@@ -22,6 +22,7 @@
 
 <body>
 
+  <!-- CABECERA -->
   <header class="container">
 
     <nav class="navbar navbar-expand-lg" aria-label="Principal">
@@ -33,7 +34,8 @@
 
         <button class="navbar-toggler" type="button"
           data-bs-toggle="collapse" data-bs-target="#menu"
-          aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+          aria-controls="menu" aria-expanded="false"
+          aria-label="Abrir menú" data-i18n-aria-label="abrirMenu">
           <span class="navbar-toggler-icon"></span>
         </button>
 
@@ -42,29 +44,40 @@
           <ul class="navbar-nav ms-auto">
 
             <li class="nav-item">
-              <a class="nav-link" href="../index.html">Inicio</a>
+              <a class="nav-link" href="../index.html" data-i18n="inicio">Inicio</a>
             </li>
 
             <!-- Menú KatDog -->
             <li class="nav-item dropdown">
 
               <a class="nav-link dropdown-toggle" href="#" id="menuKatdog"
-                role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                role="button" data-bs-toggle="dropdown" aria-expanded="false"
+                data-i18n="katdog">
                 KatDog
               </a>
 
               <ul class="dropdown-menu" aria-labelledby="menuKatdog">
-                <li><a class="dropdown-item" href="../katdog/">Sobre KatDog</a></li>
-                <li><a class="dropdown-item" href="../trayectoria/">Trayectoria</a></li>
-                <li><a class="dropdown-item" href="../musica/">Música</a></li>
-                <li><a class="dropdown-item" href="../en-vivo/">En vivo</a></li>
-                <li><a class="dropdown-item" href="../galeria/">Galería</a></li>
+                <li><a class="dropdown-item" href="../katdog/" data-i18n="sobre">Sobre KatDog</a></li>
+                <li><a class="dropdown-item" href="../trayectoria/" data-i18n="trayectoria">Trayectoria</a></li>
+                <li><a class="dropdown-item" href="../musica/" data-i18n="musica">Música</a></li>
+                <li><a class="dropdown-item" href="../en-vivo/" data-i18n="envivo">En vivo</a></li>
+                <li><a class="dropdown-item" href="../galeria/" data-i18n="galeria">Galería</a></li>
               </ul>
 
             </li>
 
             <li class="nav-item">
-              <a class="nav-link active" href="../contacto/" aria-current="page">Contacto</a>
+              <a class="nav-link active" href="../contacto/"
+                aria-current="page" data-i18n="contacto">Contacto</a>
+            </li>
+
+            <!-- IDIOMAS -->
+            <li class="nav-item d-flex align-items-center gap-2 ms-lg-3">
+              <button type="button" class="btn btn-sm btn-outline-light"
+                data-language="es" aria-label="Español">ES</button>
+
+              <button type="button" class="btn btn-sm btn-outline-light"
+                data-language="en" aria-label="English">EN</button>
             </li>
 
           </ul>
@@ -77,10 +90,10 @@
 
   <div class="separador"></div>
 
-  <!-- Contenido principal -->
+  <!-- CONTENIDO PRINCIPAL -->
   <main class="container contacto">
 
-    <!-- Fondo animado -->
+    <!-- FONDO ANIMADO -->
     <div class="fondo-contenido">
 
       <video class="fondo-global" autoplay muted loop playsinline>
@@ -93,31 +106,34 @@
 
     <section class="contacto-seccion">
 
-      <h1>Contacto</h1>
+      <h1 data-i18n="contacto">Contacto</h1>
 
       <div class="row g-5">
 
-        <!-- Datos de contacto -->
+        <!-- DATOS DE CONTACTO -->
         <section class="col-lg-5" aria-labelledby="titulo-datos">
 
-          <h2 id="titulo-datos">Booking y consultas</h2>
+          <h2 id="titulo-datos" data-i18n="bookingConsultas">Booking y consultas</h2>
 
-          <p>¿Querés que toquemos en tu fiesta o tenés una propuesta? </p>
+          <p data-i18n="preguntaContacto">
+            ¿Querés que toquemos en tu fiesta o tenés una propuesta?
+          </p>
 
           <ul class="lista-contacto">
 
             <li>
-              <strong>Mail:</strong>
+              <strong data-i18n="mail">Mail:</strong>
               <a href="mailto:katdog.booking@gmail.com">katdog.booking@gmail.com</a>
             </li>
 
             <li>
-              <strong>Instagram:</strong>
+              <strong data-i18n="instagram">Instagram:</strong>
               <a href="https://www.instagram.com/katdog.ok/"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="instagram-link"
-                aria-label="Visitar Instagram de KatDog">
+                aria-label="Visitar Instagram de KatDog"
+                data-i18n-aria-label="visitarInstagram">
                 <i class="bi bi-instagram"></i> @Katdog.ok
               </a>
             </li>
@@ -126,17 +142,17 @@
 
         </section>
 
-        <!-- Formulario de contacto -->
+        <!-- FORMULARIO DE CONTACTO -->
         <section class="col-lg-7" aria-labelledby="titulo-form">
 
-          <h2 id="titulo-form">Escribinos</h2>
+          <h2 id="titulo-form" data-i18n="escribinos">Escribinos</h2>
 
           <form id="formContacto" novalidate>
 
-            <!-- Nombre -->
+            <!-- NOMBRE -->
             <div class="mb-3">
 
-              <label for="nombre" class="form-label">Nombre</label>
+              <label for="nombre" class="form-label" data-i18n="nombre">Nombre</label>
 
               <input type="text" class="form-control" id="nombre" name="nombre" required
                 autocomplete="name" aria-describedby="error-nombre" aria-invalid="false">
@@ -145,10 +161,10 @@
 
             </div>
 
-            <!-- Email -->
+            <!-- EMAIL -->
             <div class="mb-3">
 
-              <label for="email" class="form-label">Email</label>
+              <label for="email" class="form-label" data-i18n="email">Email</label>
 
               <input type="email" class="form-control" id="email" name="email" required
                 autocomplete="email" aria-describedby="error-email" aria-invalid="false">
@@ -157,19 +173,19 @@
 
             </div>
 
-            <!-- Motivo -->
+            <!-- MOTIVO -->
             <div class="mb-3">
 
-              <label for="motivo" class="form-label">Motivo</label>
+              <label for="motivo" class="form-label" data-i18n="motivo">Motivo</label>
 
               <select class="form-select" id="motivo" name="motivo" required
                 aria-describedby="error-motivo" aria-invalid="false">
 
-                <option value="">Elegí una opción</option>
+                <option value="" data-i18n="elegirOpcion">Elegí una opción</option>
                 <option value="Booking">Booking</option>
-                <option value="Prensa">Prensa</option>
-                <option value="Colaboración">Colaboración</option>
-                <option value="Otro">Otro</option>
+                <option value="Prensa" data-i18n="prensa">Prensa</option>
+                <option value="Colaboración" data-i18n="colaboracion">Colaboración</option>
+                <option value="Otro" data-i18n="otro">Otro</option>
 
               </select>
 
@@ -177,10 +193,10 @@
 
             </div>
 
-            <!-- Fecha del evento -->
+            <!-- FECHA DEL EVENTO -->
             <div class="mb-3" id="grupoFecha" hidden>
 
-              <label for="fecha" class="form-label">Fecha del evento</label>
+              <label for="fecha" class="form-label" data-i18n="fechaEvento">Fecha del evento</label>
 
               <input type="date" class="form-control" id="fecha" name="fecha" required
                 aria-describedby="error-fecha" aria-invalid="false" disabled>
@@ -189,10 +205,10 @@
 
             </div>
 
-            <!-- Mensaje -->
+            <!-- MENSAJE -->
             <div class="mb-3">
 
-              <label for="mensaje" class="form-label">Mensaje</label>
+              <label for="mensaje" class="form-label" data-i18n="mensaje">Mensaje</label>
 
               <textarea class="form-control" id="mensaje" name="mensaje" rows="5" required
                 aria-describedby="error-mensaje contador" aria-invalid="false"></textarea>
@@ -207,13 +223,15 @@
 
             </div>
 
-            <!-- Botón de envío -->
-            <button type="submit" class="btn btn-katdog" id="botonEnviar">
+            <!-- BOTÓN DE ENVÍO -->
+            <button type="submit" class="btn btn-katdog" id="botonEnviar"
+              data-i18n="enviarMensaje">
               Enviar mensaje
             </button>
 
-            <!-- Estado del envío -->
-            <div id="estadoEnvio" class="estado-envio" role="status" aria-live="polite"></div>
+            <!-- ESTADO DEL ENVÍO -->
+            <div id="estadoEnvio" class="estado-envio"
+              role="status" aria-live="polite"></div>
 
           </form>
 
@@ -225,17 +243,19 @@
 
   </main>
 
-  <!-- Pie de página -->
+  <!-- PIE DE PÁGINA -->
   <footer>
     <div class="container contenedor-footer">
-      <span>© 2026 KatDog. Todos los derechos reservados.</span>
+      <span data-i18n="derechos">© 2026 KatDog. Todos los derechos reservados.</span>
     </div>
   </footer>
 
-  <!-- JavaScript -->
+  <!-- JAVASCRIPT -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/idiomas.js"></script>
   <script src="../js/main.js"></script>
   <script src="../js/formulario.js"></script>
 
 </body>
 </html>
+```

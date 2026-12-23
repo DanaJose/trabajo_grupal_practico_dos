@@ -1,9 +1,11 @@
-// ---------- Formulario----------
+
+// ---------- Formulario ----------
 const formulario = document.getElementById("formContacto");
 
 if (formulario) {
   const campos = ["nombre", "email", "motivo", "fecha", "mensaje"]
     .map(id => document.getElementById(id));
+
   const motivo = document.getElementById("motivo");
   const fecha = document.getElementById("fecha");
   const grupoFecha = document.getElementById("grupoFecha");
@@ -14,11 +16,81 @@ if (formulario) {
 
   const MAX_MENSAJE = 500;
 
-  // ---------- Fecha de hoy (formato AAAA-MM-DD, como el input date) ----------
+  // ---------- Traducciones ----------
+  const mensajes = {
+    es: {
+      nombreVacio: "Escribí tu nombre.",
+      nombreCorto: "El nombre tiene que tener al menos 2 caracteres.",
+      nombreLargo: "El nombre no puede superar los 60 caracteres.",
+      nombreInvalido: "El nombre solo puede tener letras y espacios.",
+
+      emailVacio: "Escribí tu email.",
+      emailInvalido: "El email no es válido. Tiene que ser algo como nombre@dominio.com.",
+
+      motivoVacio: "Elegí el motivo de tu mensaje.",
+
+      fechaVacia: "Indicá la fecha del evento.",
+      fechaAnterior: "La fecha no puede ser anterior a hoy.",
+
+      mensajeVacio: "Escribí tu mensaje.",
+      mensajeCorto: faltan => `El mensaje es muy corto: faltan ${faltan} caracteres para llegar al mínimo de 20.`,
+      mensajeLargo: sobran => `El mensaje supera los ${MAX_MENSAJE} caracteres: sobran ${sobran}.`,
+
+      enviando: "Enviando...",
+      prueba: "Modo de prueba: los datos son válidos, pero todavía no se envían.",
+      exito: "¡Gracias! Recibimos tu mensaje y te vamos a responder pronto.",
+      errorEnvio: mail => `No pudimos enviar el mensaje. Probá de nuevo o escribinos a ${mail}.`,
+      revisar: "Revisá los campos marcados antes de enviar."
+    },
+
+    en: {
+      nombreVacio: "Please enter your name.",
+      nombreCorto: "Your name must contain at least 2 characters.",
+      nombreLargo: "Your name cannot exceed 60 characters.",
+      nombreInvalido: "Your name can only contain letters and spaces.",
+
+      emailVacio: "Please enter your email address.",
+      emailInvalido: "The email address is invalid. It must look like name@domain.com.",
+
+      motivoVacio: "Please choose the reason for your message.",
+
+      fechaVacia: "Please enter the event date.",
+      fechaAnterior: "The date cannot be earlier than today.",
+
+      mensajeVacio: "Please enter your message.",
+      mensajeCorto: faltan => `Your message is too short: ${faltan} more characters are needed to reach the 20-character minimum.`,
+      mensajeLargo: sobran => `Your message exceeds the ${MAX_MENSAJE}-character limit by ${sobran} characters.`,
+
+      enviando: "Sending...",
+      prueba: "Test mode: your information is valid, but it has not been sent yet.",
+      exito: "Thank you! We received your message and will get back to you soon.",
+      errorEnvio: mail => `We couldn't send your message. Please try again or email us at ${mail}.`,
+      revisar: "Please review the highlighted fields before submitting."
+    }
+  };
+
+  function idiomaActual() {
+    return window.idiomaActual === "en" ||
+      document.documentElement.lang === "en"
+      ? "en"
+      : "es";
+  }
+
+  function traducir(clave, ...parametros) {
+    const idioma = idiomaActual();
+    const texto = mensajes[idioma][clave];
+
+    return typeof texto === "function"
+      ? texto(...parametros)
+      : texto;
+  }
+
+  // ---------- Fecha de hoy (formato AAAA-MM-DD) ----------
   function hoy() {
     const d = new Date();
     const mes = String(d.getMonth() + 1).padStart(2, "0");
     const dia = String(d.getDate()).padStart(2, "0");
+
     return `${d.getFullYear()}-${mes}-${dia}`;
   }
 
@@ -26,42 +98,51 @@ if (formulario) {
   fecha.min = hoy();
 
   // ---------- Reglas de validación ----------
-  // Cada regla recibe el valor y devuelve un texto de error, o "" si está bien.
-  // El nombre de cada regla coincide con el id del campo.
   const reglas = {
     nombre(valor) {
-      if (valor === "") return "Escribí tu nombre.";
-      if (valor.length < 2) return "El nombre tiene que tener al menos 2 caracteres.";
-      if (valor.length > 60) return "El nombre no puede superar los 60 caracteres.";
-      if (!/^[\p{L}\s'.-]+$/u.test(valor)) return "El nombre solo puede tener letras y espacios.";
+      if (valor === "") return traducir("nombreVacio");
+      if (valor.length < 2) return traducir("nombreCorto");
+      if (valor.length > 60) return traducir("nombreLargo");
+      if (!/^[\p{L}\s'.-]+$/u.test(valor)) {
+        return traducir("nombreInvalido");
+      }
+
       return "";
     },
 
     email(valor) {
-      if (valor === "") return "Escribí tu email.";
-      // algo + @ + algo + punto + al menos 2 letras, sin espacios
+      if (valor === "") return traducir("emailVacio");
+
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(valor)) {
-        return "El email no es válido. Tiene que ser algo como nombre@dominio.com.";
+        return traducir("emailInvalido");
       }
+
       return "";
     },
 
     motivo(valor) {
-      if (valor === "") return "Elegí el motivo de tu mensaje.";
+      if (valor === "") return traducir("motivoVacio");
       return "";
     },
 
     fecha(valor) {
-      if (valor === "") return "Indicá la fecha del evento.";
-      // Al estar en formato AAAA-MM-DD, se pueden comparar como texto
-      if (valor < hoy()) return "La fecha no puede ser anterior a hoy.";
+      if (valor === "") return traducir("fechaVacia");
+      if (valor < hoy()) return traducir("fechaAnterior");
+
       return "";
     },
 
     mensaje(valor) {
-      if (valor === "") return "Escribí tu mensaje.";
-      if (valor.length < 20) return `El mensaje es muy corto: faltan ${20 - valor.length} caracteres para llegar al mínimo de 20.`;
-      if (valor.length > MAX_MENSAJE) return `El mensaje supera los ${MAX_MENSAJE} caracteres: sobran ${valor.length - MAX_MENSAJE}.`;
+      if (valor === "") return traducir("mensajeVacio");
+
+      if (valor.length < 20) {
+        return traducir("mensajeCorto", 20 - valor.length);
+      }
+
+      if (valor.length > MAX_MENSAJE) {
+        return traducir("mensajeLargo", valor.length - MAX_MENSAJE);
+      }
+
       return "";
     }
   };
@@ -71,14 +152,22 @@ if (formulario) {
     const zonaError = document.getElementById("error-" + campo.id);
     const hayError = texto !== "";
 
-    zonaError.textContent = texto;
+    if (zonaError) {
+      zonaError.textContent = texto;
+    }
+
     campo.classList.toggle("is-invalid", hayError);
     campo.classList.toggle("is-valid", !hayError);
     campo.setAttribute("aria-invalid", hayError ? "true" : "false");
   }
 
   function limpiarCampo(campo) {
-    document.getElementById("error-" + campo.id).textContent = "";
+    const zonaError = document.getElementById("error-" + campo.id);
+
+    if (zonaError) {
+      zonaError.textContent = "";
+    }
+
     campo.classList.remove("is-invalid", "is-valid");
     campo.setAttribute("aria-invalid", "false");
   }
@@ -87,74 +176,105 @@ if (formulario) {
   function validarCampo(campo) {
     const valor = campo.value.trim();
     const texto = reglas[campo.id](valor);
+
     mostrarError(campo, texto);
+
     return texto === "";
   }
 
   // ---------- Validación mientras la persona escribe ----------
   campos.forEach(campo => {
-    // Al salir del campo, se valida
     campo.addEventListener("blur", () => {
-      if (!campo.disabled) validarCampo(campo);
+      if (!campo.disabled) {
+        validarCampo(campo);
+      }
     });
-    // Si ya tenía un error, se revalida en cada tecla para que desaparezca apenas se corrige
+
     campo.addEventListener("input", () => {
-      if (campo.classList.contains("is-invalid")) validarCampo(campo);
+      if (campo.classList.contains("is-invalid")) {
+        validarCampo(campo);
+      }
     });
   });
 
   // ---------- El campo "Fecha" solo aparece con Booking ----------
   motivo.addEventListener("change", () => {
     const esBooking = motivo.value === "Booking";
+
     grupoFecha.hidden = !esBooking;
-    fecha.disabled = !esBooking;   // un campo deshabilitado no se valida ni se envía
+    fecha.disabled = !esBooking;
+
     if (!esBooking) {
       fecha.value = "";
       limpiarCampo(fecha);
     }
+
     validarCampo(motivo);
   });
 
   // ---------- Contador de caracteres ----------
-  mensaje.addEventListener("input", () => {
+  function actualizarContador() {
     const cantidad = mensaje.value.length;
-    contador.textContent = `${cantidad} / ${MAX_MENSAJE}`;
-    contador.classList.toggle("contador-excedido", cantidad > MAX_MENSAJE);
-  });
 
-  // ---------- Mensaje de estado (éxito o error de envío) ----------
-  function mostrarEstado(texto, tipo) {
-    estado.textContent = texto;
-    estado.className = "estado-envio " + (tipo === "ok" ? "estado-ok" : "estado-error");
+    contador.textContent = `${cantidad} / ${MAX_MENSAJE}`;
+    contador.classList.toggle(
+      "contador-excedido",
+      cantidad > MAX_MENSAJE
+    );
+  }
+
+  mensaje.addEventListener("input", actualizarContador);
+
+  // ---------- Mensaje de estado ----------
+  let estadoActual = null;
+
+  function mostrarEstado(clave, tipo, ...parametros) {
+    estadoActual = { clave, tipo, parametros };
+
+    estado.textContent = traducir(clave, ...parametros);
+    estado.className = "estado-envio " +
+      (tipo === "ok" ? "estado-ok" : "estado-error");
+  }
+
+  function limpiarEstado() {
+    estadoActual = null;
+    estado.textContent = "";
+    estado.className = "estado-envio";
   }
 
   // ---------- Volver el formulario a cero ----------
   function reiniciarFormulario() {
     formulario.reset();
+
     campos.forEach(limpiarCampo);
+
     grupoFecha.hidden = true;
     fecha.disabled = true;
-    contador.textContent = `0 / ${MAX_MENSAJE}`;
-    contador.classList.remove("contador-excedido");
+
+    actualizarContador();
   }
 
   // ---------- Envío ----------
   async function enviar() {
     const textoBoton = boton.textContent;
+
     boton.disabled = true;
-    boton.textContent = "Enviando...";
+    boton.textContent = traducir("enviando");
 
     try {
       // Modo de prueba: todavía no hay clave de Web3Forms
       if (WEB3FORMS_KEY === "") {
         await new Promise(resolver => setTimeout(resolver, 600));
-        mostrarEstado("Modo de prueba: los datos son válidos, pero todavía no se envían.", "ok");
+
+        mostrarEstado("prueba", "ok");
         reiniciarFormulario();
+
         return;
       }
 
-      // Envío real: se juntan los campos y se suma la clave
+      // Envío real
       const datos = new FormData(formulario);
+
       datos.append("access_key", WEB3FORMS_KEY);
       datos.append("subject", "Nuevo mensaje desde el sitio de KatDog");
       datos.append("from_name", "Sitio web KatDog");
@@ -164,10 +284,11 @@ if (formulario) {
         headers: { Accept: "application/json" },
         body: datos
       });
+
       const resultado = await respuesta.json();
 
       if (resultado.success) {
-        mostrarEstado("¡Gracias! Recibimos tu mensaje y te vamos a responder pronto.", "ok");
+        mostrarEstado("exito", "ok");
         reiniciarFormulario();
       } else {
         throw new Error(resultado.message || "Respuesta sin éxito");
@@ -175,7 +296,8 @@ if (formulario) {
 
     } catch (error) {
       console.error("Error al enviar el formulario:", error);
-      mostrarEstado(`No pudimos enviar el mensaje. Probá de nuevo o escribinos a ${MAIL_CONTACTO}.`, "error");
+
+      mostrarEstado("errorEnvio", "error", MAIL_CONTACTO);
 
     } finally {
       boton.disabled = false;
@@ -183,26 +305,56 @@ if (formulario) {
     }
   }
 
-  // ----------  Al apretar "Enviar" ----------
+  // ---------- Al apretar "Enviar" ----------
   formulario.addEventListener("submit", async evento => {
-    evento.preventDefault();   // evita que el navegador envíe y recargue la página
+    evento.preventDefault();
 
-    estado.textContent = "";
-    estado.className = "estado-envio";
+    limpiarEstado();
 
     let primerError = null;
+
     campos.forEach(campo => {
-      if (campo.disabled) return;            // salta la fecha si no es Booking
+      if (campo.disabled) return;
+
       const esValido = validarCampo(campo);
-      if (!esValido && !primerError) primerError = campo;
+
+      if (!esValido && !primerError) {
+        primerError = campo;
+      }
     });
 
     if (primerError) {
-      primerError.focus();                   // lleva el cursor al primer error
-      mostrarEstado("Revisá los campos marcados antes de enviar.", "error");
+      primerError.focus();
+      mostrarEstado("revisar", "error");
       return;
     }
 
     await enviar();
   });
+
+  // ---------- Actualizar los mensajes si cambia el idioma ----------
+  const observadorIdioma = new MutationObserver(() => {
+    campos.forEach(campo => {
+      if (campo.classList.contains("is-invalid")) {
+        validarCampo(campo);
+      }
+    });
+
+    if (estadoActual) {
+      estado.textContent = traducir(
+        estadoActual.clave,
+        ...estadoActual.parametros
+      );
+    }
+
+    actualizarContador();
+  });
+
+  observadorIdioma.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["lang"]
+  });
+
+  // Estado inicial del contador
+  actualizarContador();
 }

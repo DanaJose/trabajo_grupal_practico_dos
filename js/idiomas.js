@@ -1,7 +1,12 @@
-
+```javascript
 /* =========================================================
    idiomas.js — KatDog
    Sistema de traducción Español / Inglés
+   ========================================================= */
+
+
+/* =========================================================
+   DICCIONARIO PRINCIPAL
    ========================================================= */
 
 const traducciones = {
@@ -40,75 +45,268 @@ const traducciones = {
     en: "Contact"
   },
 
-  // TRAYECTORIA
-  perfil: {
-    es: "Perfil",
-    en: "Profile"
-  },
-  tituloTrayectoria: {
-    es: "Trayectoria",
-    en: "Career"
-  },
-  recorrido: {
-    es: "Recorrido",
-    en: "Journey"
-  },
-  anosMusica: {
-    es: "Años de música",
-    en: "Years of music"
-  },
-  anosElectronica: {
-    es: "Años de música electrónica",
-    en: "Years of electronic music"
-  },
-  textoRecorrido: {
-    es: "Un recorrido por la historia musical de KatDog.",
-    en: "A journey through KatDog's musical history."
-  },
-  estilo: {
-    es: "Estilo",
-    en: "Style"
-  },
-  textoEstilo1: {
-    es: "Una identidad musical propia.",
-    en: "A distinctive musical identity."
-  },
-  textoEstilo2: {
-    es: "Una propuesta que combina sonidos y experiencias.",
-    en: "A proposal that combines sounds and experiences."
-  },
-  presentaciones: {
-    es: "Presentaciones",
-    en: "Performances"
-  },
-  textoPresentaciones1: {
-    es: "KatDog comparte su música en distintos escenarios.",
-    en: "KatDog shares its music on different stages."
-  },
-  textoPresentaciones2: {
-    es: "Cada presentación es una experiencia diferente.",
-    en: "Every performance is a different experience."
+  abrirMenu: {
+    es: "Abrir menú",
+    en: "Open menu"
   },
 
-  // PÁGINA SOBRE KATDOG
+  // INICIO
+  tituloPortada: {
+    es: "KatDog, dúo de DJs de Salta",
+    en: "KatDog, DJ duo from Salta"
+  },
+
+  // TRAYECTORIA
+  pageTitle: {
+    es: "Trayectoria | KatDog",
+    en: "Career | KatDog"
+  },
+  perfil: {
+    es: "KATDOG — ARTIST PROFILE",
+    en: "KATDOG — ARTIST PROFILE"
+  },
+  tituloTrayectoria: {
+    es: "TRAYECTORIA",
+    en: "CAREER"
+  },
+  recorrido: {
+    es: "Recorrido musical",
+    en: "Musical journey"
+  },
+  anosMusica: {
+    es: "AÑOS EN LA MÚSICA",
+    en: "YEARS IN MUSIC"
+  },
+  anosElectronica: {
+    es: "AÑOS EN LA ESCENA ELECTRÓNICA",
+    en: "YEARS IN THE ELECTRONIC MUSIC SCENE"
+  },
+  textoRecorrido: {
+    es: "KATDOG cuenta con aproximadamente diez años de experiencia en la música y siete años dentro de la escena electrónica. Sus integrantes comenzaron desarrollando sus propios recorridos como DJs hasta consolidarse como dúo.",
+    en: "KATDOG has approximately ten years of experience in music and seven years within the electronic music scene. Its members began by developing their own careers as DJs before establishing themselves as a duo."
+  },
+  estilo: {
+    es: "Estilo y sonido",
+    en: "Style and sound"
+  },
+  textoEstilo1: {
+    es: "Su propuesta musical se centra en los géneros House y Tech House, explorando diferentes sonidos y matices dentro de la música electrónica. Su identidad sonora encuentra referencias en artistas como Solomun y Loco Dice, cuyas influencias dialogan con una búsqueda musical propia.",
+    en: "Their musical approach focuses on House and Tech House, exploring different sounds and nuances within electronic music. Their sonic identity draws inspiration from artists such as Solomun and Loco Dice, whose influences interact with their own musical exploration."
+  },
+  textoEstilo2: {
+    es: "Sus sets combinan selecciones individuales que se complementan y evolucionan durante cada presentación, construyendo una dinámica musical flexible y espontánea.",
+    en: "Their sets combine individual selections that complement one another and evolve throughout each performance, creating a flexible and spontaneous musical dynamic."
+  },
+  presentaciones: {
+    es: "Trayectoria y proyección",
+    en: "Career and future direction"
+  },
+  textoPresentaciones1: {
+    es: "Desde sus comienzos como dúo, el proyecto ha desarrollado un recorrido en constante crecimiento. Entre los momentos destacados de su trayectoria se encuentra su primera presentación conjunta, ante un público de más de 3.000 personas.",
+    en: "Since its beginnings as a duo, the project has followed a path of continuous growth. One of the highlights of their career was their first performance together, in front of an audience of more than 3,000 people."
+  },
+  textoPresentaciones2: {
+    es: "Actualmente, continúa consolidando su identidad artística y proyectando su propuesta hacia nuevos escenarios, con el objetivo de ampliar su presencia dentro de la escena electrónica.",
+    en: "Today, the project continues to strengthen its artistic identity and bring its sound to new stages, with the goal of expanding its presence within the electronic music scene."
+  },
+
+  // SOBRE KATDOG
   conoce: {
     es: "Conocé a KatDog",
     en: "Meet KatDog"
   },
   presentacion: {
-    es: "Presentación",
-    en: "Introduction"
+    es: "KatDog es una dupla de DJs originaria de Salta, formada por Tribi Bernel y Lautaro Latorre. Su identidad nace de la combinación de dos personalidades opuestas, representadas por el gato y el perro, y de una pasión compartida por la música electrónica.",
+    en: "KatDog is a DJ duo from Salta, formed by Tribi Bernel and Lautaro Latorre. Their identity comes from the combination of two opposite personalities, represented by the cat and the dog, and their shared passion for electronic music."
   },
   historia: {
-    es: "Historia",
-    en: "History"
+    es: "Lo que comenzó como dos proyectos individuales se transformó en una propuesta musical conjunta, donde sus diferentes gustos e influencias encontraron un punto en común. Desde entonces, construyeron un estilo propio que busca generar experiencias, conectar personas y convertir cada presentación en un encuentro.",
+    en: "What began as two individual projects became a joint musical project, where their different tastes and influences found common ground. Since then, they have developed their own style, aiming to create experiences, connect people, and turn every performance into a shared encounter."
   },
   objetivo: {
-    es: "Objetivo",
-    en: "Purpose"
+    es: "Con sus raíces en Salta y la mirada puesta en nuevos escenarios, KatDog busca llevar su música a distintos lugares, compartir su identidad y seguir construyendo una comunidad alrededor de la música.",
+    en: "With their roots in Salta and their sights set on new stages, KatDog aims to take their music to different places, share their identity, and continue building a community around music."
   },
 
-  // DERECHOS
+  // MÚSICA
+  etiquetaMusica: {
+    es: "KATDOG / SOUND ARCHIVE",
+    en: "KATDOG / SOUND ARCHIVE"
+  },
+  tituloMusica: {
+    es: "Música",
+    en: "Music"
+  },
+  introMusica: {
+    es: "Sets, mezclas y sonidos de KatDog. Un espacio para escuchar y explorar su universo musical.",
+    en: "Sets, mixes and sounds by KatDog. A space to listen and explore its musical universe."
+  },
+  liveSet: {
+    es: "Live Set",
+    en: "Live Set"
+  },
+  videoYoutube: {
+    es: "VIDEO / YOUTUBE",
+    en: "VIDEO / YOUTUBE"
+  },
+  descripcionLive: {
+    es: "Una selección musical para escuchar y disfrutar.",
+    en: "A musical selection to listen to and enjoy."
+  },
+  soundtrack: {
+    es: "Soundtrack",
+    en: "Soundtrack"
+  },
+  soundcloud: {
+    es: "SOUND / SOUNDCLOUD",
+    en: "SOUND / SOUNDCLOUD"
+  },
+  descripcionSoundtrack: {
+    es: "KatDog — Roll & Go 22-02-26",
+    en: "KatDog — Roll & Go 22-02-26"
+  },
+
+  // EN VIVO
+  tituloEnVivo: {
+    es: "En vivo",
+    en: "Live"
+  },
+  katdogEnAccion: {
+    es: "KATDOG EN ACCIÓN",
+    en: "KATDOG IN ACTION"
+  },
+  errorVideo: {
+    es: "Tu navegador no puede reproducir este video.",
+    en: "Your browser cannot play this video."
+  },
+
+  // GALERÍA
+  tituloGaleria: {
+    es: "GALERÍA",
+    en: "GALLERY"
+  },
+  fraseGaleria: {
+    es: "EL PERRO Y EL GATO NO SE QUEDAN QUIETOS",
+    en: "THE DOG AND THE CAT NEVER STAY STILL"
+  },
+  fotosKatdog: {
+    es: "Fotos de KatDog",
+    en: "Photos of KatDog"
+  },
+  fotosAnteriores: {
+    es: "Fotos anteriores",
+    en: "Previous photos"
+  },
+  fotosSiguientes: {
+    es: "Fotos siguientes",
+    en: "Next photos"
+  },
+  fotoPresentacion: {
+    es: "KatDog en una presentación",
+    en: "KatDog performing"
+  },
+  fotoMomento: {
+    es: "KatDog compartiendo un momento",
+    en: "KatDog sharing a moment"
+  },
+  fotoCabina: {
+    es: "KatDog detrás de la cabina",
+    en: "KatDog behind the DJ booth"
+  },
+  fotoAccion: {
+    es: "KatDog en acción",
+    en: "KatDog in action"
+  },
+  fotoIntegrantes: {
+    es: "Integrantes de KatDog",
+    en: "KatDog members"
+  },
+
+  // CONTACTO Y FORMULARIO
+  bookingConsultas: {
+    es: "Booking y consultas",
+    en: "Booking and inquiries"
+  },
+  preguntaContacto: {
+    es: "¿Querés que toquemos en tu fiesta o tenés una propuesta?",
+    en: "Would you like us to play at your event, or do you have a proposal?"
+  },
+  mail: {
+    es: "Mail:",
+    en: "Email:"
+  },
+  instagram: {
+    es: "Instagram:",
+    en: "Instagram:"
+  },
+  visitarInstagram: {
+    es: "Visitar Instagram de KatDog",
+    en: "Visit KatDog on Instagram"
+  },
+  escribinos: {
+    es: "Escribinos",
+    en: "Get in touch"
+  },
+  nombre: {
+    es: "Nombre",
+    en: "Name"
+  },
+  email: {
+    es: "Email",
+    en: "Email"
+  },
+  motivo: {
+    es: "Motivo",
+    en: "Subject"
+  },
+  elegirOpcion: {
+    es: "Elegí una opción",
+    en: "Choose an option"
+  },
+  prensa: {
+    es: "Prensa",
+    en: "Press"
+  },
+  colaboracion: {
+    es: "Colaboración",
+    en: "Collaboration"
+  },
+  otro: {
+    es: "Otro",
+    en: "Other"
+  },
+  fechaEvento: {
+    es: "Fecha del evento",
+    en: "Event date"
+  },
+  mensaje: {
+    es: "Mensaje",
+    en: "Message"
+  },
+  enviarMensaje: {
+    es: "Enviar mensaje",
+    en: "Send message"
+  },
+
+  // COOKIES
+  cookiesTitulo: {
+    es: "Usamos cookies",
+    en: "We use cookies"
+  },
+  cookiesTexto: {
+    es: "Utilizamos cookies para recordar tus preferencias y mejorar tu experiencia.",
+    en: "We use cookies to remember your preferences and improve your experience."
+  },
+  rechazar: {
+    es: "Rechazar",
+    en: "Reject"
+  },
+  aceptar: {
+    es: "Aceptar",
+    en: "Accept"
+  },
+
+  // FOOTER
   derechos: {
     es: "© 2026 KatDog. Todos los derechos reservados.",
     en: "© 2026 KatDog. All rights reserved."
@@ -117,36 +315,10 @@ const traducciones = {
 
 
 /* =========================================================
-   TRADUCCIÓN DE TEXTOS
-   Para frases que no utilizan data-i18n.
+   TRADUCCIÓN DE FRASES COMPLETAS
    ========================================================= */
 
 const textos = {
-
-  // MÚSICA
-  "KATDOG / SOUND ARCHIVE":
-    "KATDOG / SOUND ARCHIVE",
-
-  "Sets, mezclas y sonidos de KatDog. Un espacio para escuchar y explorar su universo musical.":
-    "Sets, mixes and sounds by KatDog. A space to listen and explore its musical universe.",
-
-  "Live Set":
-    "Live Set",
-
-  "VIDEO / YOUTUBE":
-    "VIDEO / YOUTUBE",
-
-  "Una selección musical para escuchar y disfrutar.":
-    "A musical selection to listen to and enjoy.",
-
-  "Soundtrack":
-    "Soundtrack",
-
-  "SOUND / SOUNDCLOUD":
-    "SOUND / SOUNDCLOUD",
-
-  "KatDog — Roll & Go 22-02-26":
-    "KatDog — Roll & Go 22-02-26",
 
   // GALERÍA
   "KATDOG / DETRÁS DEL SONIDO":
@@ -184,20 +356,8 @@ const textos = {
   "Escribinos":
     "Get in touch",
 
-  "Nombre":
-    "Name",
-
-  "Email":
-    "Email",
-
-  "Motivo":
-    "Subject",
-
   "Elegí una opción":
     "Choose an option",
-
-  "Booking":
-    "Booking",
 
   "Prensa":
     "Press",
@@ -206,22 +366,12 @@ const textos = {
     "Collaboration",
 
   "Otro":
-    "Other",
-
-  "Fecha del evento":
-    "Event date",
-
-  "Mensaje":
-    "Message",
-
-  "Enviar mensaje":
-    "Send message"
+    "Other"
 };
 
 
 /* =========================================================
-   ATRIBUTOS HTML
-   Traducción de textos alternativos y accesibilidad.
+   TRADUCCIÓN DE ATRIBUTOS HTML
    ========================================================= */
 
 const atributos = {
@@ -229,14 +379,8 @@ const atributos = {
   "Fotos de KatDog":
     "Photos of KatDog",
 
-  "Fotos anteriores":
-    "Previous photos",
-
-  "Fotos siguientes":
-    "Next photos",
-
-  "Visitar Instagram de KatDog":
-    "Visit KatDog on Instagram",
+  "El gato y el perro de KatDog":
+    "The KatDog cat and dog",
 
   "KatDog en una presentación":
     "KatDog performing",
@@ -251,7 +395,25 @@ const atributos = {
     "KatDog in action",
 
   "Integrantes de KatDog":
-    "KatDog members"
+    "KatDog members",
+
+  "Fotos anteriores":
+    "Previous photos",
+
+  "Fotos siguientes":
+    "Next photos",
+
+  "Visitar Instagram de KatDog":
+    "Visit KatDog on Instagram",
+
+  "Abrir menú":
+    "Open menu",
+
+  "Principal":
+    "Main navigation",
+
+  "Activar o desactivar movimiento":
+    "Enable or disable motion"
 };
 
 
@@ -260,6 +422,7 @@ const atributos = {
    ========================================================= */
 
 const titulos = {
+
   es: {
     inicio: "Inicio | KatDog",
     katdog: "Sobre KatDog | KatDog",
@@ -279,6 +442,7 @@ const titulos = {
     envivo: "Live | KatDog",
     contacto: "Contact | KatDog"
   }
+
 };
 
 
@@ -294,7 +458,14 @@ function obtenerPaginaActual() {
   if (ruta.includes("katdog")) return "katdog";
   if (ruta.includes("musica")) return "musica";
   if (ruta.includes("galeria")) return "galeria";
-  if (ruta.includes("en-vivo") || ruta.includes("envivo")) return "envivo";
+
+  if (
+    ruta.includes("en-vivo") ||
+    ruta.includes("envivo")
+  ) {
+    return "envivo";
+  }
+
   if (ruta.includes("contacto")) return "contacto";
 
   return "inicio";
@@ -302,17 +473,17 @@ function obtenerPaginaActual() {
 
 
 /* =========================================================
-   TRADUCIR TÍTULO
+   ACTUALIZAR TÍTULO
    ========================================================= */
 
 function actualizarTitulo(idioma) {
 
   const pagina = obtenerPaginaActual();
-  const titulo = titulos[idioma][pagina];
 
-  if (titulo) {
-    document.title = titulo;
+  if (titulos[idioma] && titulos[idioma][pagina]) {
+    document.title = titulos[idioma][pagina];
   }
+
 }
 
 
@@ -322,37 +493,40 @@ function actualizarTitulo(idioma) {
 
 function traducirElementos(contenedor, idioma) {
 
-  const elementos = contenedor.querySelectorAll
-    ? contenedor.querySelectorAll("[data-i18n]")
-    : [];
+  const elementos = [];
+
+  if (
+    contenedor.nodeType === Node.ELEMENT_NODE &&
+    contenedor.hasAttribute("data-i18n")
+  ) {
+    elementos.push(contenedor);
+  }
+
+  if (contenedor.querySelectorAll) {
+    elementos.push(
+      ...contenedor.querySelectorAll("[data-i18n]")
+    );
+  }
 
   elementos.forEach(elemento => {
 
     const clave = elemento.dataset.i18n;
     const traduccion = traducciones[clave];
 
-    if (traduccion && traduccion[idioma]) {
-      elemento.textContent = traduccion[idioma];
-    }
+    if (!traduccion || !traduccion[idioma]) return;
+
+    // No reemplazar elementos que contienen HTML interno.
+    if (elemento.children.length > 0) return;
+
+    elemento.textContent = traduccion[idioma];
 
   });
 
-  // También contempla el propio contenedor.
-  if (contenedor.nodeType === Node.ELEMENT_NODE &&
-      contenedor.hasAttribute("data-i18n")) {
-
-    const clave = contenedor.dataset.i18n;
-    const traduccion = traducciones[clave];
-
-    if (traduccion && traduccion[idioma]) {
-      contenedor.textContent = traduccion[idioma];
-    }
-  }
 }
 
 
 /* =========================================================
-   TRADUCIR NODOS DE TEXTO
+   TRADUCIR TEXTOS NORMALES
    ========================================================= */
 
 function traducirTextos(contenedor, idioma) {
@@ -360,7 +534,9 @@ function traducirTextos(contenedor, idioma) {
   const mapa = idioma === "en"
     ? textos
     : Object.fromEntries(
-        Object.entries(textos).map(([es, en]) => [en, es])
+        Object.entries(textos).map(
+          ([es, en]) => [en, es]
+        )
       );
 
   const walker = document.createTreeWalker(
@@ -381,31 +557,34 @@ function traducirTextos(contenedor, idioma) {
 
     if (!texto) return;
 
-    if (nodo.parentElement &&
-        ["SCRIPT", "STYLE", "NOSCRIPT"].includes(
-          nodo.parentElement.tagName
-        )) {
+    const padre = nodo.parentElement;
+
+    if (
+      !padre ||
+      ["SCRIPT", "STYLE", "NOSCRIPT"].includes(padre.tagName)
+    ) {
       return;
     }
 
-    if (mapa[texto]) {
-
-      const inicio = original.indexOf(texto);
-      const final = inicio + texto.length;
-
-      nodo.nodeValue =
-        original.slice(0, inicio) +
-        mapa[texto] +
-        original.slice(final);
+    if (!Object.prototype.hasOwnProperty.call(mapa, texto)) {
+      return;
     }
 
+    const inicio = original.indexOf(texto);
+    const final = inicio + texto.length;
+
+    nodo.nodeValue =
+      original.slice(0, inicio) +
+      mapa[texto] +
+      original.slice(final);
+
   });
+
 }
 
 
 /* =========================================================
    TRADUCIR ATRIBUTOS
-   alt, aria-label, placeholder y title.
    ========================================================= */
 
 function traducirAtributos(contenedor, idioma) {
@@ -413,7 +592,9 @@ function traducirAtributos(contenedor, idioma) {
   const mapa = idioma === "en"
     ? atributos
     : Object.fromEntries(
-        Object.entries(atributos).map(([es, en]) => [en, es])
+        Object.entries(atributos).map(
+          ([es, en]) => [en, es]
+        )
       );
 
   const elementos = [];
@@ -432,19 +613,67 @@ function traducirAtributos(contenedor, idioma) {
 
   elementos.forEach(elemento => {
 
-    ["alt", "aria-label", "placeholder", "title"].forEach(atributo => {
+    ["alt", "aria-label", "placeholder", "title"].forEach(nombre => {
 
-      if (!elemento.hasAttribute(atributo)) return;
+      if (!elemento.hasAttribute(nombre)) return;
 
-      const valor = elemento.getAttribute(atributo);
+      const valor = elemento.getAttribute(nombre);
 
-      if (mapa[valor]) {
-        elemento.setAttribute(atributo, mapa[valor]);
+      if (Object.prototype.hasOwnProperty.call(mapa, valor)) {
+        elemento.setAttribute(nombre, mapa[valor]);
       }
 
     });
 
   });
+
+}
+
+
+/* =========================================================
+   TRADUCIR ATRIBUTOS PERSONALIZADOS
+   ========================================================= */
+
+function traducirAtributosPersonalizados(contenedor, idioma) {
+
+  const elementos = [];
+
+  if (contenedor.nodeType === Node.ELEMENT_NODE) {
+    elementos.push(contenedor);
+  }
+
+  if (contenedor.querySelectorAll) {
+    elementos.push(
+      ...contenedor.querySelectorAll(
+        "[data-i18n-alt], [data-i18n-aria-label]"
+      )
+    );
+  }
+
+  elementos.forEach(elemento => {
+
+    // ALT DE IMÁGENES
+    const claveAlt = elemento.dataset.i18nAlt;
+
+    if (claveAlt && traducciones[claveAlt]) {
+      elemento.setAttribute(
+        "alt",
+        traducciones[claveAlt][idioma]
+      );
+    }
+
+    // ARIA-LABEL
+    const claveAria = elemento.dataset.i18nAriaLabel;
+
+    if (claveAria && traducciones[claveAria]) {
+      elemento.setAttribute(
+        "aria-label",
+        traducciones[claveAria][idioma]
+      );
+    }
+
+  });
+
 }
 
 
@@ -466,6 +695,7 @@ function actualizarBotonesIdioma(idioma) {
     );
 
   });
+
 }
 
 
@@ -480,6 +710,7 @@ function aplicarTraducciones(contenedor = document) {
   traducirElementos(contenedor, idioma);
   traducirTextos(contenedor, idioma);
   traducirAtributos(contenedor, idioma);
+  traducirAtributosPersonalizados(contenedor, idioma);
 
 }
 
@@ -511,53 +742,7 @@ function cambiarIdioma(idioma) {
 
 
 /* =========================================================
-   CREAR BOTONES ES / EN SI NO EXISTEN
-   ========================================================= */
-
-function crearBotonesIdioma() {
-
-  const navbar = document.querySelector(".navbar-nav");
-
-  if (!navbar) return;
-
-  // Si ya existen los botones, no crear otros.
-  if (document.querySelector("[data-language='es']") &&
-      document.querySelector("[data-language='en']")) {
-    return;
-  }
-
-  const contenedor = document.createElement("li");
-
-  contenedor.className =
-    "nav-item d-flex align-items-center gap-2 ms-lg-3";
-
-  contenedor.innerHTML = `
-    <button
-      type="button"
-      class="btn btn-sm"
-      data-language="es"
-      aria-label="Cambiar idioma a español">
-      ES
-    </button>
-
-    <span aria-hidden="true">/</span>
-
-    <button
-      type="button"
-      class="btn btn-sm"
-      data-language="en"
-      aria-label="Change language to English">
-      EN
-    </button>
-  `;
-
-  navbar.appendChild(contenedor);
-
-}
-
-
-/* =========================================================
-   EVENTO DE LOS BOTONES DE IDIOMA
+   EVENTO DE LOS BOTONES ES / EN
    ========================================================= */
 
 document.addEventListener("click", evento => {
@@ -573,7 +758,6 @@ document.addEventListener("click", evento => {
 
 /* =========================================================
    OBSERVAR CONTENIDO DINÁMICO
-   Permite traducir secciones que carga main.js.
    ========================================================= */
 
 function observarContenidoDinamico() {
@@ -581,8 +765,6 @@ function observarContenidoDinamico() {
   if (!document.body) return;
 
   const observador = new MutationObserver(cambios => {
-
-    const idioma = window.idiomaActual || "es";
 
     cambios.forEach(cambio => {
 
@@ -607,12 +789,10 @@ function observarContenidoDinamico() {
 
 
 /* =========================================================
-   INICIO DEL SISTEMA
+   INICIAR SISTEMA DE IDIOMAS
    ========================================================= */
 
 function iniciarIdiomas() {
-
-  crearBotonesIdioma();
 
   let idiomaGuardado = "es";
 
@@ -623,7 +803,10 @@ function iniciarIdiomas() {
     console.warn("No se pudo recuperar el idioma:", error);
   }
 
-  if (idiomaGuardado !== "es" && idiomaGuardado !== "en") {
+  if (
+    idiomaGuardado !== "es" &&
+    idiomaGuardado !== "en"
+  ) {
     idiomaGuardado = "es";
   }
 
@@ -634,10 +817,16 @@ function iniciarIdiomas() {
 }
 
 
-// Ejecutar cuando el HTML esté disponible.
+/* =========================================================
+   EJECUTAR CUANDO EL DOCUMENTO ESTÉ DISPONIBLE
+   ========================================================= */
+
 if (document.readyState === "loading") {
 
-  document.addEventListener("DOMContentLoaded", iniciarIdiomas);
+  document.addEventListener(
+    "DOMContentLoaded",
+    iniciarIdiomas
+  );
 
 } else {
 
@@ -646,9 +835,14 @@ if (document.readyState === "loading") {
 }
 
 
-// Función disponible para main.js si necesita traducir
-// manualmente una sección recién cargada.
+/* =========================================================
+   FUNCIONES DISPONIBLES PARA OTROS ARCHIVOS
+   ========================================================= */
+
 window.aplicarTraducciones = aplicarTraducciones;
 window.cambiarIdioma = cambiarIdioma;
+```
+
+
 
 
