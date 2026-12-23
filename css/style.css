@@ -2030,252 +2030,31 @@ main {
   pointer-events: none;
 }
 
+
 /* =========================================
-   CONTROLES SIEMPRE VISIBLES EN CELULAR
+   ALINEAR CONTROLES A LA DERECHA
 ========================================= */
 
-.grupo-controles-navbar {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-left: auto;
-  flex-shrink: 0;
-}
-
-.grupo-controles-navbar > div {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-@media (max-width: 991.98px) {
-
+@media (min-width: 992px) {
   .navbar .container-fluid {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
   }
 
-  .navbar .navbar-brand {
-    margin-right: auto;
+  .grupo-controles-navbar {
+    margin-left: auto !important;
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .navbar .container-fluid {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
   }
 
   .grupo-controles-navbar {
-    margin-left: auto;
+    margin-left: auto !important;
   }
-
-  .grupo-controles-navbar .navbar-toggler {
-    margin: 0;
-  }
-
-  .navbar .navbar-collapse {
-    flex-basis: 100%;
-    width: 100%;
-  }
-
-}
-
-```css
-/* =========================================
-   AVISO DE COOKIES - KATDOG
-========================================= */
-
-.aviso-cookies[hidden] {
-  display: none !important;
-}
-
-.aviso-cookies {
-  position: fixed;
-  z-index: 99999;
-  bottom: 18px;
-  left: 50%;
-  transform: translateX(-50%);
-
-  width: calc(100% - 40px);
-  max-width: 850px;
-
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 22px;
-
-  padding: 13px 19px;
-
-  background: rgba(15, 15, 15, 0.94);
-  border: 1px solid rgba(255, 255, 255, 0.13);
-  border-left: 3px solid #d7061c;
-  border-radius: 6px;
-
-  color: #fff;
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.3);
-  backdrop-filter: blur(10px);
-}
-
-.contenido-cookies {
-  flex: 1;
-}
-
-.contenido-cookies h3 {
-  font-family: var(--fuente-titulo);
-  font-size: 0.78rem;
-  letter-spacing: 1.2px;
-  margin: 0 0 4px;
-  color: #ff3548;
-}
-
-.contenido-cookies p {
-  font-family: var(--fuente-texto);
-  font-size: 0.78rem;
-  color: #c8c8c8;
-  margin: 0;
-  line-height: 1.4;
-}
-
-.botones-cookies {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  flex-shrink: 0;
-}
-
-.botones-cookies button {
-  padding: 7px 13px;
-  border-radius: 4px;
-  font-family: var(--fuente-texto);
-  font-size: 0.75rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: 0.2s ease;
-}
-
-#rechazarCookies {
-  color: #ccc;
-  background: transparent;
-  border: 1px solid #444;
-}
-
-#rechazarCookies:hover {
-  color: #fff;
-  border-color: #888;
-}
-
-#aceptarCookies {
-  color: #fff;
-  background: #d7061c;
-  border: 1px solid #d7061c;
-}
-
-#aceptarCookies:hover {
-  background: #a80416;
-}
-
-/* CELULARES */
-@media (max-width: 600px) {
-
-  .aviso-cookies {
-    bottom: 10px;
-    width: calc(100% - 20px);
-    padding: 12px;
-    gap: 10px;
-  }
-
-  .contenido-cookies p {
-    font-size: 0.72rem;
-  }
-
-  .botones-cookies {
-    gap: 5px;
-  }
-
-  .botones-cookies button {
-    padding: 7px 9px;
-    font-size: 0.7rem;
-  }
-}
-/* =========================================
-   PAUSAR TODO - KATDOG
-========================================= */
-
-.movimiento-pausado *,
-.movimiento-pausado *::before,
-.movimiento-pausado *::after {
-  animation-play-state: paused !important;
-}
-
-.control-movimiento {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  padding: 0;
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  border-radius: 4px;
-  background: transparent;
-  color: white;
-  font-size: 19px;
-  cursor: pointer;
-  transition: 0.2s ease;
-}
-
-.control-movimiento:hover {
-  border-color: #d7061c;
-  color: #ff3548;
-}
-
-.control-movimiento:focus-visible {
-  outline: 2px solid #d7061c;
-  outline-offset: 3px;
-}
-/* =========================================
-   CONTROLES COMPACTOS DE LA NAVBAR
-========================================= */
-
-.grupo-controles-navbar > div {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.grupo-controles-navbar [data-language],
-.grupo-controles-navbar #toggleMovimiento {
-  width: 32px;
-  height: 32px;
-  min-width: 32px;
-  padding: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-
-  background: #111;
-  color: #fff;
-  border: 1px solid #d7061c;
-  border-radius: 6px;
-
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1;
-
-  transition: background 0.2s ease,
-              color 0.2s ease,
-              border-color 0.2s ease;
-}
-
-.grupo-controles-navbar [data-language]:hover,
-.grupo-controles-navbar #toggleMovimiento:hover {
-  background: #d7061c;
-  color: #fff;
-  border-color: #ff5a6a;
-}
-
-.grupo-controles-navbar #toggleMovimiento span {
-  font-size: 15px;
-}
-
-.grupo-controles-navbar [data-language]:focus-visible,
-.grupo-controles-navbar #toggleMovimiento:focus-visible {
-  outline: 2px solid #ff5a6a;
-  outline-offset: 2px;
 }
