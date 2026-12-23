@@ -481,11 +481,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
   iniciarCinta();
 
-  // Control de movimiento
+ // Control de movimiento
+if (typeof iniciarControlMovimiento === "function") {
   iniciarControlMovimiento();
+}
 
-  // Aviso de cookies
-  iniciarAvisoCookies();
+// Aviso de cookies
+iniciarAvisoCookies();
 
 });
 
