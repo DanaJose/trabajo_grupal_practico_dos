@@ -2030,7 +2030,6 @@ main {
   pointer-events: none;
 }
 
-```css
 /* =========================================
    BOTONES NAVBAR - DISEÑO UNIFICADO KATDOG
 ========================================= */
@@ -2078,4 +2077,17 @@ main {
   color: #ffffff;
   border-color: #ff5a6a;
 }
-```
+@media (max-width: 991.98px) {
+  .grupo-controles-navbar {
+    gap: 5px;
+    margin-left: 8px;
+  }
+
+  .grupo-controles-navbar [data-language],
+  .grupo-controles-navbar #toggleMovimiento {
+    width: 28px !important;
+    height: 28px !important;
+    min-width: 28px !important;
+    min-height: 28px !important;
+  }
+}
