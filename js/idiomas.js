@@ -1,4 +1,3 @@
-```javascript
 /* =========================================================
    idiomas.js — KatDog
    Sistema de traducción Español / Inglés
@@ -841,7 +840,7 @@ if (document.readyState === "loading") {
 
 window.aplicarTraducciones = aplicarTraducciones;
 window.cambiarIdioma = cambiarIdioma;
-```
+
 
 
 
