@@ -421,8 +421,6 @@ function iniciarCinta() {
 }
 
 
-// ---------- 8. Iniciar todas las funciones ----------
-
 document.addEventListener("DOMContentLoaded", () => {
 
   marcarPaginaActiva();
@@ -434,6 +432,9 @@ document.addEventListener("DOMContentLoaded", () => {
   cargarSeccionesAlScroll();
 
   iniciarCinta();
+
+  // Nuevas funciones de accesibilidad
+  iniciarControlMovimiento();
 
 });
 

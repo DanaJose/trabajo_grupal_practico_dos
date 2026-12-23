@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,7 +12,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
 
+  <!-- Bootstrap -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- CSS propio -->
   <link rel="stylesheet" href="../css/style.css">
 </head>
 
@@ -19,43 +23,70 @@
 
   <header class="container">
 
-  <nav class="navbar navbar-expand-lg" aria-label="Principal">
-    <div class="container-fluid">
+    <nav class="navbar navbar-expand-lg" aria-label="Principal">
 
-      <a class="navbar-brand" href="../index.html">
-        <img src="../img/nombre.PNG" alt="KatDog" class="logo-sitio">
-      </a>
+      <div class="container-fluid">
 
-        <!-- BOTÓN PARA CELULARES -->
+        <a class="navbar-brand" href="../index.html">
+          <img src="../img/nombre.PNG" alt="KatDog" class="logo-sitio">
+        </a>
+
         <button class="navbar-toggler" type="button"
-                data-bs-toggle="collapse" data-bs-target="#menu"
-                aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+          data-bs-toggle="collapse" data-bs-target="#menu"
+          aria-controls="menu" aria-expanded="false"
+          aria-label="Abrir menú">
+
           <span class="navbar-toggler-icon"></span>
         </button>
 
-        <!-- MENÚ DE NAVEGACIÓN -->
         <div class="collapse navbar-collapse" id="menu">
-          <ul class="navbar-nav ms-auto">
+
+          <ul class="navbar-nav ms-auto align-items-lg-center">
 
             <li class="nav-item">
-              <a class="nav-link" href="../index.html">Inicio</a>
+              <a class="nav-link" href="../index.html" data-i18n="inicio">Inicio</a>
             </li>
 
             <li class="nav-item dropdown">
-              <a class="nav-link dropdown-toggle" href="#" id="menuKatdog" role="button"
-                 data-bs-toggle="dropdown" aria-expanded="false">KatDog</a>
+
+              <a class="nav-link dropdown-toggle" href="#"
+                id="menuKatdog" role="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                data-i18n="katdog">KatDog</a>
 
               <ul class="dropdown-menu" aria-labelledby="menuKatdog">
-                <li><a class="dropdown-item" href="../katdog/">Sobre KatDog</a></li>
-                <li><a class="dropdown-item" href="../trayectoria/">Trayectoria</a></li>
-                <li><a class="dropdown-item" href="../musica/">Música</a></li>
-                <li><a class="dropdown-item" href="../en-vivo/">En vivo</a></li>
-                <li><a class="dropdown-item" href="../galeria/">Galería</a></li>
+
+                <li><a class="dropdown-item" href="../katdog/" data-i18n="sobre">Sobre KatDog</a></li>
+
+                <li><a class="dropdown-item" href="../trayectoria/" data-i18n="trayectoria">Trayectoria</a></li>
+
+                <li><a class="dropdown-item" href="../musica/" data-i18n="musica">Música</a></li>
+
+                <li><a class="dropdown-item" href="../en-vivo/" data-i18n="envivo">En vivo</a></li>
+
+                <li><a class="dropdown-item" href="../galeria/" data-i18n="galeria">Galería</a></li>
+
               </ul>
             </li>
 
             <li class="nav-item">
-              <a class="nav-link" href="../contacto/">Contacto</a>
+              <a class="nav-link" href="../contacto/" data-i18n="contacto">Contacto</a>
+            </li>
+
+            <!-- CONTROLES -->
+            <li class="nav-item d-flex align-items-center gap-1 ms-lg-3">
+
+              <button class="control-idioma" data-language="es">ES</button>
+
+              <button class="control-idioma" data-language="en">EN</button>
+
+              <button class="control-movimiento" id="toggleMovimiento"
+                aria-label="Activar o desactivar movimiento">
+
+                <span id="iconoMovimiento">Ⅱ</span>
+
+              </button>
+
             </li>
 
           </ul>
@@ -63,47 +94,51 @@
       </div>
     </nav>
   </header>
-  <hr class="separador">
 
+  <hr class="separador">
 
   <main class="container">
 
+    <div class="fondo-contenido">
 
-<div class="fondo-contenido">
-  <video class="fondo-global" autoplay muted loop playsinline>
-    <source src="../video/fondo66.mp4" type="video/mp4">
-  </video>
-  <div class="fondo-oscuro"></div>
-</div>
+      <video class="fondo-global" autoplay muted loop playsinline>
+        <source src="../video/fondo66.mp4" type="video/mp4">
+      </video>
+
+      <div class="fondo-oscuro"></div>
+
+    </div>
 
     <section class="box-nosotros">
-  
-    <section class="box-nosotros">
-
 
       <img src="../img/lautribi.JPG"
-           alt="Integrantes de KatDog"
-           class="imagen-nosotros">
+        alt="Integrantes de KatDog"
+        class="imagen-nosotros">
 
       <div class="texto-nosotros">
-      
-        <h2>Conocé a KatDog</h2>
 
-        <p>KatDog es una dupla de DJs originaria de Salta,
-           formada por Tribi Bernel y Lautaro Latorre.
-            Su identidad nace de la combinación de dos personalidades opuestas,
-            representadas por el gato y el perro, y de una pasión compartida por 
-            la música electrónica. </p>
+        <h2 data-i18n="conoce">Conocé a KatDog</h2>
 
-        <p> Lo que comenzó como dos proyectos individuales se transformó en una 
-             propuesta musical conjunta, donde sus diferentes gustos e 
-             influencias encontraron un punto en común. Desde entonces, 
-             construyeron un estilo propio que busca generar experiencias, 
-             conectar personas y convertir cada presentación en un encuentro. </p>
-             
-        <p>Con sus raíces en Salta y la mirada puesta en nuevos escenarios,
-              KatDog busca llevar su música a distintos lugares, compartir su 
-              identidad y seguir construyendo una comunidad alrededor de la música.
+        <p data-i18n="presentacion">
+          KatDog es una dupla de DJs originaria de Salta,
+          formada por Tribi Bernel y Lautaro Latorre.
+          Su identidad nace de la combinación de dos personalidades opuestas,
+          representadas por el gato y el perro, y de una pasión compartida por
+          la música electrónica.
+        </p>
+
+        <p data-i18n="historia">
+          Lo que comenzó como dos proyectos individuales se transformó en una
+          propuesta musical conjunta, donde sus diferentes gustos e
+          influencias encontraron un punto en común. Desde entonces,
+          construyeron un estilo propio que busca generar experiencias,
+          conectar personas y convertir cada presentación en un encuentro.
+        </p>
+
+        <p data-i18n="objetivo">
+          Con sus raíces en Salta y la mirada puesta en nuevos escenarios,
+          KatDog busca llevar su música a distintos lugares, compartir su
+          identidad y seguir construyendo una comunidad alrededor de la música.
         </p>
 
       </div>
@@ -112,16 +147,25 @@
 
   </main>
 
-  <!-- PIE DE PÁGINA -->
   <footer>
+
     <div class="container contenedor-footer">
-      <span>© 2026 KatDog. Todos los derechos reservados.</span>
+
+      <span data-i18n="derechos">
+        © 2026 KatDog. Todos los derechos reservados.
+      </span>
+
     </div>
+
   </footer>
 
+  <!-- SCRIPTS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script src="../js/idiomas.js"></script>
   <script src="../js/main.js"></script>
 
 </body>
 </html>
+
 

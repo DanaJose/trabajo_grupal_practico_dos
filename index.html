@@ -22,76 +22,67 @@
 <body class="pagina-inicio">
 
   <!-- MENÚ PRINCIPAL -->
-  <header class="container">
+  
+<!-- MENÚ PRINCIPAL -->
+<header class="container">
+  <nav class="navbar navbar-expand-lg" aria-label="Principal">
+    <div class="container-fluid">
 
-    <nav class="navbar navbar-expand-lg" aria-label="Principal">
+      <a class="navbar-brand d-lg-none" href="index.html">
+        KatDog
+      </a>
 
-      <div class="container-fluid">
+      <button class="navbar-toggler" type="button"
+        data-bs-toggle="collapse" data-bs-target="#menu"
+        aria-controls="menu" aria-expanded="false"
+        aria-label="Abrir menú">
 
-        <a class="navbar-brand d-lg-none" href="index.html">
-          KatDog
-        </a>
+        <span class="navbar-toggler-icon"></span>
+      </button>
 
-        <button class="navbar-toggler" type="button"
-                data-bs-toggle="collapse" data-bs-target="#menu"
-                aria-controls="menu" aria-expanded="false"
-                aria-label="Abrir menú">
+      <div class="collapse navbar-collapse" id="menu">
 
-          <span class="navbar-toggler-icon"></span>
+        <ul class="navbar-nav ms-auto align-items-lg-center">
 
-        </button>
+          <li class="nav-item">
+            <a class="nav-link" href="index.html"
+               data-i18n="inicio">Inicio</a>
+          </li>
 
-        <div class="collapse navbar-collapse" id="menu">
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#"
+              id="menuKatdog" role="button"
+              data-bs-toggle="dropdown" aria-expanded="false"
+              data-i18n="katdog">KatDog</a>
 
-          <ul class="navbar-nav ms-auto">
+            <ul class="dropdown-menu" aria-labelledby="menuKatdog">
+              <li><a class="dropdown-item" href="katdog/" data-i18n="sobre">Sobre KatDog</a></li>
+              <li><a class="dropdown-item" href="trayectoria/" data-i18n="trayectoria">Trayectoria</a></li>
+              <li><a class="dropdown-item" href="musica/" data-i18n="musica">Música</a></li>
+              <li><a class="dropdown-item" href="en-vivo/" data-i18n="envivo">En vivo</a></li>
+              <li><a class="dropdown-item" href="galeria/" data-i18n="galeria">Galería</a></li>
+            </ul>
+          </li>
 
-            <li class="nav-item">
-              <a class="nav-link" href="index.html">Inicio</a>
-            </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contacto/" data-i18n="contacto">Contacto</a>
+          </li>
 
-            <li class="nav-item dropdown">
+          <li class="nav-item d-flex align-items-center gap-1 ms-lg-3">
+            <button class="control-idioma" data-language="es">ES</button>
+            <button class="control-idioma" data-language="en">EN</button>
+            <button class="control-movimiento" id="toggleMovimiento"
+              aria-label="Activar o desactivar movimiento">
+              <span id="iconoMovimiento">Ⅱ</span>
+            </button>
+          </li>
 
-              <a class="nav-link dropdown-toggle" href="#" id="menuKatdog"
-                 role="button" data-bs-toggle="dropdown"
-                 aria-expanded="false">
-                KatDog
-              </a>
-
-              <ul class="dropdown-menu" aria-labelledby="menuKatdog">
-
-                <li>
-                  <a class="dropdown-item" href="katdog/">Sobre KatDog</a>
-                </li>
-
-                <li>
-                  <a class="dropdown-item" href="trayectoria/">Trayectoria</a>
-                </li>
-
-                <li>
-                  <a class="dropdown-item" href="musica/">Música</a>
-                </li>
-
-                <li>
-                  <a class="dropdown-item" href="en-vivo/">En vivo</a>
-                </li>
-
-                <li>
-                  <a class="dropdown-item" href="galeria/">Galería</a>
-                </li>
-
-              </ul>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link" href="contacto/">Contacto</a>
-            </li>
-
-          </ul>
-
-        </div>
+        </ul>
       </div>
-    </nav>
-  </header>
+    </div>
+  </nav>
+</header>
+
 
 
   <!-- CONTENIDO PRINCIPAL -->
@@ -197,7 +188,28 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-  <script src="js/main.js"></script>
+<script src="js/idiomas.js"></script>
+<script src="js/main.js"></script>
+
+<!-- AVISO DE COOKIES -->
+<div id="avisoCookies" class="aviso-cookies" hidden>
+  <div>
+    <h3 data-i18n="cookiesTitulo">Usamos cookies</h3>
+    <p data-i18n="cookiesTexto">
+      Utilizamos cookies para recordar tus preferencias y mejorar tu experiencia.
+    </p>
+  </div>
+
+  <div class="botones-cookies">
+    <button id="rechazarCookies" data-i18n="rechazar">
+      Rechazar
+    </button>
+
+    <button id="aceptarCookies" data-i18n="aceptar">
+      Aceptar
+    </button>
+  </div>
+</div>
 
 </body>
 </html>
