@@ -2025,40 +2025,49 @@ main {
   pointer-events: none;
 }
 
-/* =========================================
-   GRILLA TECNOLÓGICA KATDOG
-   Capa decorativa sobre el fondo animado
-========================================= */
+/* =====================================
+   DISEÑO MODULAR TIPO DISHYPE
+   EXCEPTO PÁGINA DE INICIO
+===================================== */
 
-body {
+body:not(.pagina-inicio) main.container {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  outline: 1px solid rgba(255, 255, 255, 0.04);
   position: relative;
 }
 
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
+/* Panel principal de cada página */
+body:not(.pagina-inicio) .contacto-seccion {
+  max-width: 1100px;
+  padding: 45px 35px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(0, 0, 0, 0.18);
+}
 
-  pointer-events: none;
-  z-index: 999;
+/* Separación de los bloques de información */
+body:not(.pagina-inicio) .contacto-seccion .row > section {
+  padding: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
 
-  background-image:
-    radial-gradient(
-      rgba(180, 190, 200, 0.25) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      rgba(180, 190, 200, 0.10) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      90deg,
-      rgba(180, 190, 200, 0.10) 1px,
-      transparent 1px
-    );
+/* Separación del título */
+body:not(.pagina-inicio) .contacto-seccion h1 {
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
 
-  background-size:
-    6px 6px,
-    50px 50px,
-    50px 50px;
+/* Líneas de los subtítulos */
+body:not(.pagina-inicio) .contacto-seccion h2 {
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+@media (max-width: 767.98px) {
+  body:not(.pagina-inicio) .contacto-seccion {
+    padding: 25px 15px;
+  }
+
+  body:not(.pagina-inicio) .contacto-seccion .row > section {
+    padding: 18px;
+  }
 }
