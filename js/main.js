@@ -421,6 +421,54 @@ function iniciarCinta() {
 }
 
 
+// ---------- 8. Aviso de cookies ----------
+
+function iniciarAvisoCookies() {
+
+  const aviso = document.getElementById("avisoCookies");
+  const aceptar = document.getElementById("aceptarCookies");
+  const rechazar = document.getElementById("rechazarCookies");
+
+  if (!aviso || !aceptar || !rechazar) return;
+
+  // Consultar si la persona ya eligió
+
+  const eleccion = localStorage.getItem("katdogCookies");
+
+  if (eleccion) {
+    aviso.hidden = true;
+    return;
+  }
+
+  // Mostrar aviso de cookies
+
+  aviso.hidden = false;
+
+  // Aceptar cookies
+
+  aceptar.addEventListener("click", () => {
+
+    localStorage.setItem("katdogCookies", "aceptadas");
+
+    aviso.hidden = true;
+
+  });
+
+  // Rechazar cookies
+
+  rechazar.addEventListener("click", () => {
+
+    localStorage.setItem("katdogCookies", "rechazadas");
+
+    aviso.hidden = true;
+
+  });
+
+}
+
+
+// ---------- 9. Iniciar funciones al cargar la página ----------
+
 document.addEventListener("DOMContentLoaded", () => {
 
   marcarPaginaActiva();
@@ -433,8 +481,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   iniciarCinta();
 
-  // Nuevas funciones de accesibilidad
+  // Control de movimiento
   iniciarControlMovimiento();
+
+  // Aviso de cookies
+  iniciarAvisoCookies();
 
 });
 

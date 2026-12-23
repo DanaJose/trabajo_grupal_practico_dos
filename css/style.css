@@ -2029,3 +2029,155 @@ main {
 .video-fondo-global {
   pointer-events: none;
 }
+
+/* =========================================
+   CONTROLES SIEMPRE VISIBLES EN CELULAR
+========================================= */
+
+.grupo-controles-navbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.grupo-controles-navbar > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+@media (max-width: 991.98px) {
+
+  .navbar .container-fluid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .navbar .navbar-brand {
+    margin-right: auto;
+  }
+
+  .grupo-controles-navbar {
+    margin-left: auto;
+  }
+
+  .grupo-controles-navbar .navbar-toggler {
+    margin: 0;
+  }
+
+  .navbar .navbar-collapse {
+    flex-basis: 100%;
+    width: 100%;
+  }
+
+}
+
+/* =========================================
+   AVISO DE COOKIES - KATDOG
+========================================= */
+
+.aviso-cookies[hidden] {
+  display: none !important;
+}
+
+.aviso-cookies {
+  position: fixed;
+  z-index: 99999;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: calc(100% - 40px);
+  max-width: 950px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+
+  padding: 22px 26px;
+
+  background: rgba(15, 15, 15, 0.97);
+  border: 1px solid #d7061c;
+  border-left: 5px solid #d7061c;
+  border-radius: 12px;
+
+  color: #fff;
+  box-shadow: 0 8px 35px rgba(0, 0, 0, 0.6);
+}
+
+.contenido-cookies h3 {
+  font-family: var(--fuente-titulo);
+  font-size: 1.4rem;
+  margin-bottom: 6px;
+  color: #ff3548;
+}
+
+.contenido-cookies p {
+  font-size: 0.95rem;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.botones-cookies {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.botones-cookies button {
+  padding: 10px 18px;
+  border-radius: 6px;
+  border: 1px solid #d7061c;
+
+  font-family: var(--fuente-texto);
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+#rechazarCookies {
+  color: #fff;
+  background: transparent;
+}
+
+#rechazarCookies:hover {
+  background: #333;
+}
+
+#aceptarCookies {
+  color: #fff;
+  background: #d7061c;
+}
+
+#aceptarCookies:hover {
+  background: #a80416;
+}
+
+/* Adaptación para celulares */
+@media (max-width: 600px) {
+
+  .aviso-cookies {
+    bottom: 12px;
+    width: calc(100% - 24px);
+    padding: 18px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 15px;
+  }
+
+  .botones-cookies {
+    width: 100%;
+  }
+
+  .botones-cookies button {
+    flex: 1;
+    padding: 11px 8px;
+  }
+
+}
