@@ -1306,12 +1306,6 @@ footer .contenedor-footer {
     flex-basis: 85%;
     height: 430px;
   }
-
-  .flecha-galeria {
-    width: 38px;
-    height: 38px;
-    font-size: 17px;
-  }
 }
 .detalle-galeria {
   position: absolute;
