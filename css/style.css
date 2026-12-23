@@ -2117,12 +2117,12 @@ main {
 ========================================= */
 
 
-/* Ocultar correctamente cuando tiene hidden */
+/* AVISO DE COOKIES */
+
 .aviso-cookies[hidden] {
   display: none !important;
 }
 
-/* Aviso de cookies */
 .aviso-cookies {
   position: fixed !important;
   z-index: 99999 !important;
@@ -2130,83 +2130,34 @@ main {
   left: 50%;
   right: auto;
   transform: translateX(-50%);
+
   width: calc(100% - 40px);
   max-width: 950px;
+  box-sizing: border-box;
 
-  /* Diseño */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+
+  padding: 22px 25px;
   background: #111111;
   border: 1px solid #333333;
   border-radius: 10px;
   box-shadow: 0 8px 35px rgba(0, 0, 0, 0.65);
-  box-sizing: border-box;
-}
-
-.contenido-cookies {
-  flex: 1;
-  min-width: 0;
-}
-
-.contenido-cookies h3 {
-  margin: 0 0 8px;
-  color: #ff5a6a;
-  font-size: 1.4rem;
-}
-
-.contenido-cookies p {
-  margin: 0;
-  color: #cccccc;
-  font-size: 0.95rem;
-}
-
-.botones-cookies {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-shrink: 0;
-}
-
-.botones-cookies button {
-  padding: 9px 18px;
-  border: 1px solid #d7061c;
-  border-radius: 5px;
-  background: #111111;
   color: #ffffff;
-  font-family: var(--fuente-titulo);
-  font-weight: 700;
-  cursor: pointer;
 }
 
-#aceptarCookies {
-  background: #d7061c;
-}
-
-.botones-cookies button:hover {
-  background: #a80416;
-  border-color: #ff5a6a;
-}
-
-/* Adaptación para celulares */
-.aviso-cookies {
-  left: 50%;
-  right: auto;
-  bottom: 12px;
-  width: calc(100% - 24px);
-  transform: translateX(-50%);
+@media (max-width: 575.98px) {
+  .aviso-cookies {
+    bottom: 12px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: calc(100% - 24px);
     flex-direction: column;
     align-items: stretch;
     gap: 15px;
     padding: 18px;
   }
-
-  .contenido-cookies h3 {
-    font-size: 1.25rem;
-  }
-
-  .botones-cookies {
-    width: 100%;
-  }
-
-  .botones-cookies button {
-    flex: 1;
-    padding: 10px 8px;
-  }
+}
