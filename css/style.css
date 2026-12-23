@@ -1213,8 +1213,10 @@ footer .contenedor-footer {
 .foto-galeria:hover img {
   transform: scale(1.04);
 }
+/* =========================================
+   FLECHAS DE LA GALERÍA
+========================================= */
 
-/* Flechas */
 .flecha-galeria {
   position: absolute;
   top: 50%;
@@ -1226,9 +1228,30 @@ footer .contenedor-footer {
   border-radius: 50%;
   background-color: var(--rojo);
   color: white;
-  font-size: 22px;
   cursor: pointer;
   transition: background-color 0.3s, transform 0.3s;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flecha-galeria::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-top: 3px solid white;
+  border-right: 3px solid white;
+}
+
+.flecha-galeria.anterior::before {
+  transform: rotate(-135deg);
+  margin-left: 5px;
+}
+
+.flecha-galeria.siguiente::before {
+  transform: rotate(45deg);
+  margin-right: 5px;
 }
 
 .flecha-galeria:hover {
@@ -1243,7 +1266,6 @@ footer .contenedor-footer {
 .flecha-galeria.siguiente {
   right: 5px;
 }
-
 /* Animación de aparición */
 @keyframes aparecerFoto {
   from {
@@ -2092,3 +2114,7 @@ main {
   }
 }
 
+/* Ocultar logo KatDog solamente en Inicio */
+.pagina-inicio .navbar-brand {
+  display: none !important;
+}
