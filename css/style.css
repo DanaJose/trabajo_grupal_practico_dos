@@ -2024,47 +2024,72 @@ main {
 .video-fondo-global {
   pointer-events: none;
 }
+/* ==========================================
+   KATDOG - SISTEMA VISUAL TIPO DISHYPE
+   SOLO PÁGINAS INTERNAS - NO MODIFICA INICIO
+========================================== */
 
-/* =====================================
-   DISEÑO MODULAR TIPO DISHYPE
-   EXCEPTO PÁGINA DE INICIO
-===================================== */
-
-body:not(.pagina-inicio) main.container {
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  outline: 1px solid rgba(255, 255, 255, 0.04);
+body:not(.pagina-inicio) main:not(.hero-inicio) {
   position: relative;
+  isolation: isolate;
 }
 
-/* Panel principal de cada página */
+/* Panel general */
+body:not(.pagina-inicio) main:not(.hero-inicio) > section {
+  position: relative;
+  border: 1px solid rgba(255,255,255,.28);
+  background-color: rgba(0,0,0,.12);
+}
+
+/* Cuadrícula de puntos y líneas */
+body:not(.pagina-inicio) main:not(.hero-inicio) > section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(rgba(255,255,255,.22) 1px, transparent 1px),
+    linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px);
+  background-size: 7px 7px, 48px 48px, 48px 48px;
+}
+
+/* Títulos como encabezados de módulos */
+body:not(.pagina-inicio) main:not(.hero-inicio) > section > h1 {
+  border-bottom: 1px solid rgba(255,255,255,.3);
+  padding: 0 0 22px;
+}
+
+/* Contacto: paneles de información */
 body:not(.pagina-inicio) .contacto-seccion {
   max-width: 1100px;
-  padding: 45px 35px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(0, 0, 0, 0.18);
+  padding: 35px;
+  background: transparent;
 }
 
-/* Separación de los bloques de información */
+body:not(.pagina-inicio) .contacto-seccion .row {
+  --bs-gutter-x: 0;
+  --bs-gutter-y: 0;
+}
+
 body:not(.pagina-inicio) .contacto-seccion .row > section {
   padding: 25px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255,255,255,.25);
+  background: rgba(0,0,0,.22);
 }
 
-/* Separación del título */
-body:not(.pagina-inicio) .contacto-seccion h1 {
-  padding-bottom: 20px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-/* Líneas de los subtítulos */
+/* Separadores de encabezados */
 body:not(.pagina-inicio) .contacto-seccion h2 {
-  padding-bottom: 15px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  margin-top: 0;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255,255,255,.25);
 }
 
+/* Cuadrícula adaptada a celular */
 @media (max-width: 767.98px) {
   body:not(.pagina-inicio) .contacto-seccion {
-    padding: 25px 15px;
+    padding: 18px;
   }
 
   body:not(.pagina-inicio) .contacto-seccion .row > section {
