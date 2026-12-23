@@ -30,21 +30,43 @@
           KatDog
         </a>
 
-        <button class="navbar-toggler" type="button"
-          data-bs-toggle="collapse" data-bs-target="#menu"
-          aria-controls="menu" aria-expanded="false"
-          aria-label="Abrir menú">
+        <!-- BOTÓN HAMBURGUESA + IDIOMAS + MOVIMIENTO -->
+        <div class="d-flex align-items-center gap-2 ms-auto">
 
-          <span class="navbar-toggler-icon"></span>
-        </button>
+          <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#menu"
+            aria-controls="menu" aria-expanded="false"
+            aria-label="Abrir menú">
 
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <!-- BOTONES SIEMPRE VISIBLES -->
+          <div class="d-flex align-items-center gap-2">
+
+            <button type="button" class="btn btn-sm btn-outline-light"
+              data-language="es" aria-label="Español">ES</button>
+
+            <button type="button" class="btn btn-sm btn-outline-light"
+              data-language="en" aria-label="English">EN</button>
+
+            <button class="control-movimiento" id="toggleMovimiento"
+              type="button"
+              aria-label="Activar o desactivar movimiento">
+              <span id="iconoMovimiento">Ⅱ</span>
+            </button>
+
+          </div>
+        </div>
+
+        <!-- MENÚ DESPLEGABLE -->
         <div class="collapse navbar-collapse" id="menu">
 
           <ul class="navbar-nav ms-auto align-items-lg-center">
 
             <li class="nav-item">
               <a class="nav-link" href="index.html"
-                 data-i18n="inicio">Inicio</a>
+                data-i18n="inicio">Inicio</a>
             </li>
 
             <li class="nav-item dropdown">
@@ -66,25 +88,9 @@
               <a class="nav-link" href="contacto/" data-i18n="contacto">Contacto</a>
             </li>
 
-            <!-- IDIOMAS Y MOVIMIENTO -->
-            <li class="nav-item d-flex align-items-center gap-2 ms-lg-3">
-
-              <button type="button" class="btn btn-sm btn-outline-light"
-                data-language="es" aria-label="Español">ES</button>
-
-              <button type="button" class="btn btn-sm btn-outline-light"
-                data-language="en" aria-label="English">EN</button>
-
-              <button class="control-movimiento" id="toggleMovimiento"
-                type="button"
-                aria-label="Activar o desactivar movimiento">
-                <span id="iconoMovimiento">Ⅱ</span>
-              </button>
-
-            </li>
-
           </ul>
         </div>
+
       </div>
     </nav>
   </header>
@@ -218,5 +224,6 @@
 
 </body>
 </html>
+
 
 
