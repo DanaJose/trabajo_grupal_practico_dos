@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 
@@ -20,14 +19,22 @@
 </head>
 
 <body>
-<header class="container">
 
-  <nav class="navbar navbar-expand-lg" aria-label="Principal">
-    <div class="container-fluid">
+  <!-- Fondo global (video + overlay + grilla) -->
+  <div class="fondo-contenido" aria-hidden="true">
+    <video class="fondo-global" autoplay muted loop playsinline>
+      <source src="../video/fondo66.mp4" type="video/mp4">
+    </video>
+    <div class="fondo-oscuro"></div>
+  </div>
 
-      <a class="navbar-brand" href="../index.html">
-        <img src="../img/nombre.PNG" alt="KatDog" class="logo-sitio">
-      </a>
+  <header class="container">
+    <nav class="navbar navbar-expand-lg" aria-label="Principal">
+      <div class="container-fluid">
+
+        <a class="navbar-brand" href="../index.html">
+          <img src="../img/nombre.PNG" alt="KatDog" class="logo-sitio">
+        </a>
 
         <button class="navbar-toggler" type="button"
           data-bs-toggle="collapse" data-bs-target="#menu"
@@ -37,7 +44,6 @@
         </button>
 
         <div class="collapse navbar-collapse" id="menu">
-
           <ul class="navbar-nav ms-auto">
 
             <li class="nav-item">
@@ -46,7 +52,6 @@
 
             <!-- Menú KatDog -->
             <li class="nav-item dropdown">
-
               <a class="nav-link dropdown-toggle" href="#"
                 id="menuKatdog" role="button"
                 data-bs-toggle="dropdown" aria-expanded="false">
@@ -60,7 +65,6 @@
                 <li><a class="dropdown-item" href="../en-vivo/">En vivo</a></li>
                 <li><a class="dropdown-item" href="../galeria/">Galería</a></li>
               </ul>
-
             </li>
 
             <li class="nav-item">
@@ -68,56 +72,35 @@
             </li>
 
           </ul>
-
         </div>
       </div>
     </nav>
-
   </header>
 
-<hr class="separador">
+  <hr class="separador">
 
-
-<main class="container trayectoria">
-<div class="fondo-contenido">
-  <video class="fondo-global" autoplay muted loop playsinline>
-    <source src="../video/fondo66.mp4" type="video/mp4">
-  </video>
-  <div class="fondo-oscuro"></div>
-</div>
-<main class="container trayectoria">
-
-
+  <main class="container trayectoria">
 
     <!-- Encabezado -->
     <section class="encabezado-trayectoria">
-
       <p class="etiqueta">KATDOG — ARTIST PROFILE</p>
-
       <h1>TRAYECTORIA</h1>
-
       <img src="../img/tribilau1.jpeg" alt="KatDog">
-
     </section>
-
 
     <!-- Recorrido musical -->
     <section class="recorrido">
-
       <h2>Recorrido musical</h2>
 
       <div class="estadisticas">
-
         <div>
           <span>10</span>
           <p>AÑOS EN LA MÚSICA</p>
         </div>
-
         <div>
           <span>7</span>
           <p>AÑOS EN LA ESCENA ELECTRÓNICA</p>
         </div>
-
       </div>
 
       <p>
@@ -126,60 +109,54 @@
         Sus integrantes comenzaron desarrollando sus propios recorridos
         como DJs hasta consolidarse como dúo.
       </p>
-
     </section>
-
 
     <!-- Estilo musical -->
     <section class="estilo-musical">
-
       <h2>Estilo y sonido</h2>
 
       <p>
-        Su propuesta musical se centra en los géneros House 
-        y Tech House, explorando diferentes sonidos y matices dentro 
-        de la música electrónica. Su identidad sonora encuentra referencias 
-        en artistas como Solomun y Loco Dice, cuyas influencias dialogan con una 
-        búsqueda musical propia.</p>
+        Su propuesta musical se centra en los géneros House
+        y Tech House, explorando diferentes sonidos y matices dentro
+        de la música electrónica. Su identidad sonora encuentra referencias
+        en artistas como Solomun y Loco Dice, cuyas influencias dialogan con una
+        búsqueda musical propia.
+      </p>
 
-      <p>Sus sets combinan selecciones individuales que se 
-      complementan y evolucionan durante cada presentación, construyendo 
-      una dinámica musical flexible y espontánea.</p>
-
+      <p>
+        Sus sets combinan selecciones individuales que se
+        complementan y evolucionan durante cada presentación, construyendo
+        una dinámica musical flexible y espontánea.
+      </p>
     </section>
-
 
     <!-- Presentaciones -->
     <section class="presentaciones">
-
       <h2>Trayectoria y proyeccion</h2>
 
       <p>
-        Desde sus comienzos como dúo, el proyecto ha 
-        desarrollado un recorrido en constante crecimiento. 
+        Desde sus comienzos como dúo, el proyecto ha
+        desarrollado un recorrido en constante crecimiento.
         Entre los momentos destacados de su trayectoria se encuentra
-         su primera presentación conjunta, ante un público de más de 3.000
-          personas
+        su primera presentación conjunta, ante un público de más de 3.000
+        personas
       </p>
 
       <p>
-       Actualmente, continúa consolidando su identidad artística 
-       y proyectando su propuesta hacia nuevos escenarios, 
-       con el objetivo de ampliar su presencia dentro de la escena electrónica.
+        Actualmente, continúa consolidando su identidad artística
+        y proyectando su propuesta hacia nuevos escenarios,
+        con el objetivo de ampliar su presencia dentro de la escena electrónica.
       </p>
-
     </section>
 
   </main>
 
-
-<!-- PIE DE PÁGINA -->
-<footer>
-  <div class="container contenedor-footer">
-    <span>© 2026 KatDog. Todos los derechos reservados.</span>
-  </div>
-</footer>
-
+  <!-- PIE DE PÁGINA -->
+  <footer>
+    <div class="container contenedor-footer">
+      <span>© 2026 KatDog. Todos los derechos reservados.</span>
+    </div>
+  </footer>
 
   <!-- JavaScript de Bootstrap -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
@@ -189,4 +166,3 @@
 
 </body>
 </html>
-

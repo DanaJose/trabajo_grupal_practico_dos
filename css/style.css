@@ -2024,75 +2024,82 @@ main {
 .video-fondo-global {
   pointer-events: none;
 }
-/* ==========================================
-   KATDOG - SISTEMA VISUAL TIPO DISHYPE
-   SOLO PÁGINAS INTERNAS - NO MODIFICA INICIO
-========================================== */
-
-body:not(.pagina-inicio) main:not(.hero-inicio) {
-  position: relative;
-  isolation: isolate;
+/* ===== Fondo global con video + grilla (todas las páginas) ===== */
+.fondo-contenido {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: #020304; /* color base mientras carga el video */
 }
 
-/* Panel general */
-body:not(.pagina-inicio) main:not(.hero-inicio) > section {
-  position: relative;
-  border: 1px solid rgba(255,255,255,.28);
-  background-color: rgba(0,0,0,.12);
+.fondo-global {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-/* Cuadrícula de puntos y líneas */
-body:not(.pagina-inicio) main:not(.hero-inicio) > section::before {
+.fondo-oscuro {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(0, 0, 0, 0.45); /* oscurece el video para que se lea el texto */
+  pointer-events: none;
+}
+
+/* ===== Fondo global con video + grilla (todas las páginas) ===== */
+.fondo-contenido {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: #020304; /* color base mientras carga el video */
+}
+
+.fondo-global {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fondo-oscuro {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(0, 0, 0, 0.45); /* oscurece el video para que se lea el texto */
+  pointer-events: none;
+}
+
+/* Grilla sutil tipo Dishype */
+.fondo-contenido::after {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 2; /* encima del video y del overlay, debajo del contenido */
   pointer-events: none;
   background-image:
-    radial-gradient(rgba(255,255,255,.22) 1px, transparent 1px),
-    linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px);
-  background-size: 7px 7px, 48px 48px, 48px 48px;
+    /* textura de puntos (opcional, como Dishype; borrá esta línea y el "4px 4px," de background-size si no la querés) */
+    radial-gradient(circle at 50% 50%, transparent 0 1.05px, rgba(2, 3, 4, 0.7) 1.8px),
+    /* líneas verticales */
+    linear-gradient(90deg, rgba(169, 198, 214, 0.07) 0 1px, transparent 1px),
+    /* líneas horizontales */
+    linear-gradient(180deg, rgba(169, 198, 214, 0.07) 0 1px, transparent 1px);
+  background-size:
+    4px 4px,
+    calc(100% / 12) 100%,
+    100% calc(100vw / 12); /* celdas cuadradas, 12 columnas */
 }
 
-/* Títulos como encabezados de módulos */
-body:not(.pagina-inicio) main:not(.hero-inicio) > section > h1 {
-  border-bottom: 1px solid rgba(255,255,255,.3);
-  padding: 0 0 22px;
-}
-
-/* Contacto: paneles de información */
-body:not(.pagina-inicio) .contacto-seccion {
-  max-width: 1100px;
-  padding: 35px;
-  background: transparent;
-}
-
-body:not(.pagina-inicio) .contacto-seccion .row {
-  --bs-gutter-x: 0;
-  --bs-gutter-y: 0;
-}
-
-body:not(.pagina-inicio) .contacto-seccion .row > section {
-  padding: 25px;
-  border: 1px solid rgba(255,255,255,.25);
-  background: rgba(0,0,0,.22);
-}
-
-/* Separadores de encabezados */
-body:not(.pagina-inicio) .contacto-seccion h2 {
-  margin-top: 0;
-  padding-bottom: 16px;
-  border-bottom: 1px solid rgba(255,255,255,.25);
-}
-
-/* Cuadrícula adaptada a celular */
-@media (max-width: 767.98px) {
-  body:not(.pagina-inicio) .contacto-seccion {
-    padding: 18px;
-  }
-
-  body:not(.pagina-inicio) .contacto-seccion .row > section {
-    padding: 18px;
+@media (max-width: 719px) {
+  .fondo-contenido::after {
+    /* celdas más grandes en móvil (4 columnas, como Dishype) */
+    background-size:
+      3px 3px,
+      calc(100% / 4) 100%,
+      100% calc(100vw / 4);
   }
 }
