@@ -1,41 +1,21 @@
 /* =========================================================
-   style.css: TP2 InformÃ¡tica General 2026 (KatDog)
-
-   Colores del logo: rojo #d7061c y negro #201e1f
-   Orden del archivo:
-    1. Variables            9. Formulario y avisos
-    2. Base                10. Footer
-    3. Cabecera            11. Inicio (video, logo y pie)
-    4. MenÃº                12. Box de KatDog
-    5. Desplegables        13. Movimiento reducido
-    6. Botones             14. Componentes compartidos
-    7. Portada general     15. Trayectoria, MÃºsica, En vivo,
-    8. Tarjetas y galerÃ­a      GalerÃ­a, Nosotros y Contacto
-                           16. Glitch, cursor y extras del inicio
-
-   Puntos de corte (los mismos que Bootstrap):
-   575.98px, 767.98px y 991.98px
+   style.css: TP2 Informática General 2026 (KatDog)
+   Colores: rojo #d7061c y negro #201e1f
    ========================================================= */
 
 
 /* ---------- 1. VARIABLES ---------- */
 
 :root {
-  /* Colores del logo */
   --rojo: #d7061c;
   --negro: #000000;
-
-  /* Derivados de los colores del logo */
-  --rojo-oscuro: #a80416;   /* hover de botones */
-  --rojo-claro: #ff5a6a;    /* rojo para texto chico, enlaces, errores y foco */
-  --superficie: #111111;    /* tarjetas, menÃºs y campos (mÃ¡s oscuro que el fondo) */
-  --borde: #333333;         /* lÃ­neas suaves */
-
-  /* Neutros */
+  --rojo-oscuro: #a80416;
+  --rojo-claro: #ff5a6a;
+  --superficie: #111111;
+  --borde: #333333;
   --tinta: #ffffff;
   --humo: #cccccc;
 
-  /* Nombres de uso general */
   --fondo: var(--negro);
   --papel: var(--superficie);
 
@@ -82,8 +62,6 @@ p, li {
   max-width: 70ch;
 }
 
-/* El rojo del logo sobre negro tiene poco contraste en texto chico,
-   por eso los enlaces usan su versiÃ³n clara */
 a {
   color: var(--rojo-claro);
 }
@@ -129,8 +107,7 @@ header {
 }
 
 
-/* ---------- 4. MENÃš ---------- */
-
+/* ---------- 4. MENÚ ---------- */
 
 .navbar-brand {
   display: flex;
@@ -196,7 +173,6 @@ header {
   background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23ffffff' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
 }
 
-/* Menú desplegable */
 .navbar .dropdown-menu {
   background-color: #000;
   border: none;
@@ -212,12 +188,13 @@ header {
   background-color: transparent;
   color: var(--rojo-claro);
 }
+
 .separador {
   border: 0;
   border-top: 1.5px solid var(--rojo);
   width: 100%;
   padding: 0;
-  margin: 1.7rem 0 1.7rem;
+  margin: 1.7rem 0;
   opacity: 1;
 }
 
@@ -242,11 +219,7 @@ header {
 }
 
 .dropdown-item:hover,
-.dropdown-item:focus {
-  background-color: var(--rojo);
-  color: #fff;
-}
-
+.dropdown-item:focus,
 .dropdown-item.active,
 .dropdown-item:active {
   background-color: var(--rojo);
@@ -306,7 +279,7 @@ header {
 }
 
 
-/* ---------- 7. PORTADA GENERAL (para pÃ¡ginas internas con foto de fondo) ---------- */
+/* ---------- 7. PORTADA GENERAL ---------- */
 
 .hero {
   min-height: 70vh;
@@ -328,7 +301,7 @@ header {
 }
 
 
-/* ---------- 8. TARJETAS Y GALERÃA SIMPLE ---------- */
+/* ---------- 8. TARJETAS Y GALERÍA SIMPLE ---------- */
 
 .tarjeta {
   background-color: var(--superficie);
@@ -390,7 +363,6 @@ header {
   box-shadow: 0 0 0 3px rgba(255, 90, 106, 0.3);
 }
 
-/* Campos con error */
 .form-control.is-invalid,
 .form-select.is-invalid {
   border-color: var(--rojo-claro);
@@ -402,7 +374,6 @@ header {
   box-shadow: 0 0 0 3px rgba(255, 90, 106, 0.3);
 }
 
-/* Mensaje de error debajo de cada campo (lo escribe formulario.js) */
 .mensaje-error {
   color: var(--rojo-claro);
   font-weight: 500;
@@ -414,7 +385,6 @@ header {
   display: none;
 }
 
-/* Contador de caracteres del mensaje */
 .contador {
   font-size: 0.9rem;
   color: var(--humo);
@@ -428,7 +398,6 @@ header {
   font-weight: 700;
 }
 
-/* Resultado del envÃ­o */
 .estado-envio:empty {
   display: none;
 }
@@ -452,7 +421,6 @@ header {
   color: #ffc2c8;
 }
 
-/* Datos de contacto */
 .lista-contacto {
   list-style: none;
   padding-left: 0;
@@ -525,12 +493,15 @@ footer .contenedor-footer {
 .hero-capa {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(to bottom, rgba(0,0,0,.65), rgba(0,0,0,.25) 40%, rgba(0,0,0,.65));
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, .65),
+    rgba(0, 0, 0, .25) 40%,
+    rgba(0, 0, 0, .65)
+  );
   z-index: -1;
 }
 
-/* MenÃº en blanco sobre el video */
 .pagina-inicio .navbar {
   background-color: rgba(0, 0, 0, 0.4);
   border-color: rgba(255, 255, 255, 0.7);
@@ -575,7 +546,8 @@ footer .contenedor-footer {
   outline-color: #fff;
 }
 
-/* ImÃ¡genes superpuestas */
+/* Imágenes superpuestas */
+
 .hero-centro {
   flex: 1;
   display: flex;
@@ -608,7 +580,6 @@ footer .contenedor-footer {
   transform-origin: center;
 }
 
-/* Efecto zoom al pasar el cursor */
 .imagen-katdoog:hover {
   transform: scale(1.07);
 }
@@ -624,10 +595,10 @@ footer .contenedor-footer {
   z-index: 1;
 }
 
-/* Enlaces de las imÃ¡genes de la portada: el aro de foco se dibuja sobre la imagen */
 .boton-katdog:focus-visible {
   outline: none;
 }
+
 .boton-katdog:focus-visible img {
   outline: 3px solid #fff;
   outline-offset: 6px;
@@ -635,6 +606,7 @@ footer .contenedor-footer {
 }
 
 /* Pie dentro del video */
+
 .hero-pie {
   display: flex;
   flex-wrap: wrap;
@@ -677,14 +649,6 @@ footer .contenedor-footer {
   padding: 2.8rem;
 }
 
-.separador {
-  border-top: 1.5px solid var(--rojo);
-  width: 100%;
-  padding: 0;
-  margin: 1.7rem 0;
-  opacity: 1;
-}
-
 .imagen-nosotros {
   width: 35%;
   flex-shrink: 0;
@@ -721,31 +685,7 @@ footer .contenedor-footer {
   margin-bottom: 0;
 }
 
-/* Adaptación para celulares */
-@media (max-width: 767.98px) {
-  .box-nosotros {
-    flex-direction: column;
-    gap: 1.5rem;
-    padding: 1.2rem;
-  
-  }
-  
 
-  .imagen-nosotros {
-    width: 100%;
-    height: 280px;
-    order: 2;
-  }
-
-  .texto-nosotros {
-    order: 1;
-  }
-
-  .texto-nosotros p {
-    font-size: 17px;
-    line-height: 1.5;
-  }
-}
 /* ---------- 13. MOVIMIENTO REDUCIDO ---------- */
 
 @media (prefers-reduced-motion: reduce) {
@@ -755,8 +695,6 @@ footer .contenedor-footer {
     animation: none !important;
   }
 
-  /* Sin esto, las fotos de la galerÃ­a quedarÃ­an invisibles: la regla de arriba
-     apaga la animaciÃ³n que las hace aparecer */
   .foto-galeria {
     opacity: 1 !important;
   }
@@ -765,7 +703,6 @@ footer .contenedor-footer {
 
 /* ---------- 14. COMPONENTES COMPARTIDOS ---------- */
 
-/* Etiqueta pequeÃ±a sobre el tÃ­tulo de cada pÃ¡gina */
 .etiqueta,
 .etiqueta-musica,
 .etiqueta-galeria,
@@ -779,7 +716,6 @@ footer .contenedor-footer {
   margin-bottom: 0.75rem;
 }
 
-/* Encabezado de bloque numerado (MÃºsica y En vivo) */
 .encabezado-bloque,
 .titulo-video-en-vivo {
   display: flex;
@@ -812,7 +748,6 @@ footer .contenedor-footer {
   color: var(--humo);
 }
 
-/* Textos de apoyo bajo los videos y reproductores */
 .descripcion-musica,
 .frase-en-vivo {
   font-size: 0.95rem;
@@ -820,7 +755,6 @@ footer .contenedor-footer {
   margin-top: 1rem;
 }
 
-/* Frase de cierre (GalerÃ­a y En vivo) */
 .cierre-galeria,
 .cierre-en-vivo {
   text-align: center;
@@ -840,7 +774,11 @@ footer .contenedor-footer {
 
 /* ---------- 15A. TRAYECTORIA ---------- */
 
-/* AlineaciÃ³n de los textos */
+.trayectoria {
+  padding-top: 3rem;
+  padding-bottom: 4rem;
+}
+
 .encabezado-trayectoria h1,
 .trayectoria section:not(.encabezado-trayectoria) h2,
 .trayectoria section:not(.encabezado-trayectoria) p {
@@ -849,12 +787,6 @@ footer .contenedor-footer {
   margin-right: auto;
 }
 
-.trayectoria {
-  padding-top: 3rem;
-  padding-bottom: 4rem;
-}
-
-/* Encabezado */
 .encabezado-trayectoria img {
   width: 80%;
   height: 300px;
@@ -874,7 +806,6 @@ footer .contenedor-footer {
   letter-spacing: 2px;
 }
 
-/* Secciones */
 .trayectoria section:not(.encabezado-trayectoria) {
   padding: 2rem 0;
   border-bottom: 1px solid var(--borde);
@@ -888,7 +819,6 @@ footer .contenedor-footer {
   font-size: 1.6rem;
 }
 
-/* Detalle rojo en los tÃ­tulos */
 .trayectoria h2::after {
   content: "";
   display: block;
@@ -898,7 +828,6 @@ footer .contenedor-footer {
   margin-top: 0.8rem;
 }
 
-/* PÃ¡rrafos */
 .trayectoria section p {
   color: var(--humo);
   max-width: 700px;
@@ -906,7 +835,6 @@ footer .contenedor-footer {
   font-size: 1rem;
 }
 
-/* EstadÃ­sticas */
 .estadisticas {
   width: 40%;
   margin: 2rem auto;
@@ -938,44 +866,14 @@ footer .contenedor-footer {
   margin-top: 0.75rem;
 }
 
-@media (max-width: 575.98px) {
-  .encabezado-trayectoria img {
-    width: 100%;
-    height: 250px;
-    object-fit: cover;
-    object-position: center 70%;
-  }
 
-  .encabezado-trayectoria h1 {
-    font-size: 2rem;
-  }
-
-  .estadisticas {
-    gap: 2rem;
-  }
-
-  .estadisticas span {
-    font-size: 3rem;
-  }
-
-  .trayectoria h2 {
-    font-size: 1.5rem;
-  }
-
-  .trayectoria section p {
-    font-size: 1rem;
-  }
-}
-
-
-/* ---------- 15B. MÃšSICA ---------- */
+/* ---------- 15B. MÚSICA ---------- */
 
 .pagina-musica {
   padding-top: 65px;
   padding-bottom: 80px;
 }
 
-/* IntroducciÃ³n */
 .introduccion-musica {
   max-width: 750px;
   margin-bottom: 65px;
@@ -995,12 +893,10 @@ footer .contenedor-footer {
   line-height: 1.6;
 }
 
-/* Bloques musicales */
 .bloque-musical {
   margin-bottom: 75px;
 }
 
-/* Video de YouTube */
 .video-musica {
   position: relative;
   width: 100%;
@@ -1015,7 +911,6 @@ footer .contenedor-footer {
   border: 0;
 }
 
-/* Reproductor SoundCloud */
 .soundcloud-musica {
   width: 100%;
   overflow: hidden;
@@ -1028,28 +923,9 @@ footer .contenedor-footer {
   border: 0;
 }
 
-@media (max-width: 575.98px) {
-  .pagina-musica {
-    padding-top: 40px;
-    padding-bottom: 45px;
-  }
-
-  .introduccion-musica {
-    margin-bottom: 45px;
-  }
-
-  .bloque-musical {
-    margin-bottom: 55px;
-  }
-}
-
 
 /* ---------- 15C. EN VIVO ---------- */
 
-
-/* ---------- 15C. EN VIVO ---------- */
-
-/* Contenedor general */
 .en-vivo {
   width: 90%;
   max-width: 1400px;
@@ -1057,16 +933,16 @@ footer .contenedor-footer {
   padding: 4rem 0;
 }
 
-/* Video principal protagonista */
 .video-principal-en-vivo {
   width: 100%;
   max-width: 1100px;
   aspect-ratio: 16 / 9;
   margin: 2rem auto 5rem;
   overflow: hidden;
-  background: transparent;
-  border: none;
-  border-radius: 0;
+  background: rgba(8, 8, 8, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-top: 2px solid var(--rojo);
+  border-radius: 4px;
   padding: 0;
 }
 
@@ -1074,11 +950,10 @@ footer .contenedor-footer {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   background: transparent;
 }
 
-/* Sección de los otros sets */
 .seccion-sets {
   margin: 4rem 0;
 }
@@ -1089,79 +964,84 @@ footer .contenedor-footer {
 
 .titulo-sets-en-vivo h2 {
   margin-top: 0.5rem;
+  font-family: var(--fuente-titulo);
+  font-size: clamp(25px, 3vw, 36px);
+  color: #fff;
+  text-transform: uppercase;
 }
 
-/* Grilla de videos secundarios */
 .grilla-sets {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2.5rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 25px;
 }
 
-/* Cada video */
 .tarjeta-set {
-  padding: 0;
+  min-width: 0;
+  padding: 12px;
   margin: 0;
-  background: transparent;
-  border: none;
-  border-radius: 0;
+  background: rgba(8, 8, 8, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-top: 2px solid var(--rojo);
+  border-radius: 4px;
   overflow: hidden;
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease;
 }
 
-/* Títulos */
-.tarjeta-set h3 {
-  margin-bottom: 1rem;
+.tarjeta-set:hover {
+  transform: translateY(-4px);
+  border-color: var(--rojo);
+  background: rgba(15, 15, 15, 0.95);
+}
+
+.encabezado-set {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.encabezado-set h3 {
+  margin: 0;
+  color: #fff;
   font-family: var(--fuente-titulo);
-  font-size: 1.5rem;
+  font-size: 20px;
+  letter-spacing: 2px;
+}
+
+.encabezado-set h3 span {
   color: var(--rojo);
 }
 
-.tarjeta-set h3 span {
-  color: #fff;
+.set-indicador {
+  font-family: var(--fuente-texto);
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--rojo);
 }
 
-/* Videos secundarios */
 .tarjeta-set .video-en-vivo {
   width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  background: transparent;
+  border-radius: 3px;
+  background: #080808;
 }
 
 .tarjeta-set .video-en-vivo video {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  background: transparent;
-}
-
-/* Adaptación para celulares */
-@media (max-width: 767.98px) {
-
-  .en-vivo {
-    width: 94%;
-    padding: 2rem 0;
-  }
-
-  .video-principal-en-vivo {
-    margin-bottom: 3rem;
-  }
-
-  .grilla-sets {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-
+  object-fit: cover;
 }
 
 
+/* ---------- 15D. GALERÍA ---------- */
 
-/* ---------- 15D. GALERÃA: COLLAGE ---------- */
-
-
-
-/* Contenedor de galería y flechas */
 .contenedor-galeria {
   position: relative;
   width: 100%;
@@ -1169,7 +1049,6 @@ footer .contenedor-footer {
   margin: 60px auto;
 }
 
-/* Galería horizontal */
 .collage-galeria {
   display: flex;
   gap: 1.5rem;
@@ -1187,7 +1066,6 @@ footer .contenedor-footer {
   display: none;
 }
 
-/* Fotos */
 .foto-galeria {
   position: relative;
   flex: 0 0 420px;
@@ -1206,14 +1084,29 @@ footer .contenedor-footer {
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.4s ease;
+  filter: grayscale(100%);
+  transition:
+    filter 0.4s ease,
+    transform 0.3s ease;
 }
 
 .foto-galeria:hover img {
+  filter: grayscale(0%);
   transform: scale(1.04);
 }
 
-/* Flechas */
+.foto-galeria.glitch-random img {
+  filter:
+    grayscale(0%)
+    drop-shadow(5px 0 var(--rojo))
+    drop-shadow(-5px 0 var(--rojo));
+  animation: glitchRandom 0.25s steps(2);
+}
+
+.foto-galeria.activa img {
+  filter: grayscale(0%);
+}
+
 .flecha-galeria {
   position: absolute;
   top: 50%;
@@ -1243,7 +1136,6 @@ footer .contenedor-footer {
   right: 5px;
 }
 
-/* Animación de aparición */
 @keyframes aparecerFoto {
   from {
     opacity: 0;
@@ -1256,40 +1148,12 @@ footer .contenedor-footer {
   }
 }
 
-/* Aparición escalonada */
 .foto-galeria:nth-child(1) { animation-delay: 0s; }
 .foto-galeria:nth-child(2) { animation-delay: 0.2s; }
 .foto-galeria:nth-child(3) { animation-delay: 0.4s; }
 .foto-galeria:nth-child(4) { animation-delay: 0.6s; }
 .foto-galeria:nth-child(5) { animation-delay: 0.8s; }
 
-/* Celulares */
-@media (max-width: 767.98px) {
-
-  .intro-galeria h1 {
-    font-size: 55px;
-  }
-
-  .contenedor-galeria {
-    margin: 35px auto;
-  }
-
-  .collage-galeria {
-    width: calc(100% - 70px);
-    gap: 1rem;
-  }
-
-  .foto-galeria {
-    flex-basis: 85%;
-    height: 430px;
-  }
-
-  .flecha-galeria {
-    width: 38px;
-    height: 38px;
-    font-size: 17px;
-  }
-}
 .detalle-galeria {
   position: absolute;
   z-index: 5;
@@ -1312,6 +1176,7 @@ footer .contenedor-footer {
   line-height: 0.8;
   transform: rotate(-8deg);
 }
+
 
 /* ---------- 15E. NOSOTROS ---------- */
 
@@ -1360,28 +1225,8 @@ footer .contenedor-footer {
   max-width: 500px;
 }
 
-/* Segunda persona: imagen a la derecha */
 .integrante-invertido {
   flex-direction: row-reverse;
-}
-
-@media (max-width: 767.98px) {
-  .integrante,
-  .integrante-invertido {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 20px;
-    margin-bottom: 45px;
-  }
-
-  .foto-integrante {
-    width: 100%;
-  }
-
-  .foto-integrante img {
-    height: auto;
-    max-height: 400px;
-  }
 }
 
 
@@ -1440,46 +1285,9 @@ footer .contenedor-footer {
   text-decoration: underline;
 }
 
-@media (max-width: 575.98px) {
-  .contacto {
-    padding-top: 35px;
-    padding-bottom: 60px;
-  }
 
-  .contacto-seccion h1 {
-    font-size: 2.8rem;
-  }
+/* ---------- 16. GLITCH, CURSOR Y EXTRAS ---------- */
 
-  .contacto-datos a {
-    font-size: 1.05rem;
-  }
-}
-
-
-/* ---------- 16A. GALERÃA: EFECTO GLITCH ---------- */
-
-/* Las fotos empiezan en blanco y negro */
-.foto-galeria img {
-  filter: grayscale(100%);
-  transition: filter 0.4s ease, transform 0.3s ease;
-}
-
-/* Al pasar el mouse recuperan el color */
-.foto-galeria:hover img {
-  filter: grayscale(0%);
-}
-
-/* Efecto de caos aleatorio */
-.foto-galeria.glitch-random img {
-  filter:
-    grayscale(0%)
-    drop-shadow(5px 0 var(--rojo))
-    drop-shadow(-5px 0 var(--rojo));
-
-  animation: glitchRandom 0.25s steps(2);
-}
-
-/* Movimiento del glitch */
 @keyframes glitchRandom {
   0% {
     transform: translate(0, 0);
@@ -1502,16 +1310,6 @@ footer .contenedor-footer {
   }
 }
 
-/* En celulares, al tocar una foto, aparece a color */
-.foto-galeria.activa img {
-  filter: grayscale(0%);
-}
-
-
-/* ---------- 16B. CURSOR PERSONALIZADO (el punto) ---------- */
-
-/* El cursor del sistema solo se oculta cuando main.js ya creÃ³ el punto
-   y le puso la clase cursor-activo al body */
 body.cursor-activo {
   cursor: none;
 }
@@ -1520,7 +1318,7 @@ body.cursor-activo {
   width: 10px;
   height: 10px;
   background-color: var(--rojo-claro);
-  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.85);   /* aro fino para que se vea sobre el rojo */
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.85);
   border-radius: 50%;
   position: fixed;
   top: 0;
@@ -1530,27 +1328,11 @@ body.cursor-activo {
   transform: translate(-50%, -50%);
 }
 
-/* En celulares se deja el comportamiento tÃ¡ctil normal */
-@media (hover: none) {
-  body.cursor-activo {
-    cursor: auto;
-  }
-
-  .cursor-punto {
-    display: none;
-  }
-}
-
-
-/* ---------- 16C. EXTRAS DEL INICIO ---------- */
-
-/* Lugar donde aparece la mÃºsica cargada con JavaScript */
 #musica-contenido {
   width: 100%;
   min-height: 1px;
 }
 
-/* Instagram en la pÃ¡gina de contacto */
 .instagram-link {
   color: var(--tinta);
   text-decoration: none;
@@ -1568,6 +1350,7 @@ body.cursor-activo {
   color: var(--rojo-claro);
   transform: scale(1.05);
 }
+
 .logo-sitio {
   width: 190px;
   height: auto;
@@ -1576,20 +1359,20 @@ body.cursor-activo {
 }
 
 
-/* FONDO ANIMADO SOLO EN EL CONTENIDO */
+/* ---------- 17. FONDO ANIMADO EN PÁGINAS INTERNAS ---------- */
 
-main {
+/* El fondo se mantiene detrás de la información.
+   No se aplica a la portada de Inicio. */
+
+main:not(.contenido-inicio) {
   position: relative;
   isolation: isolate;
 }
 
-.fondo-contenido {
+main:not(.contenido-inicio) > .fondo-contenido {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: -1;
+  inset: 0;
+  z-index: 0;
   overflow: hidden;
   pointer-events: none;
 }
@@ -1600,6 +1383,8 @@ main {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
+  pointer-events: none;
 }
 
 .fondo-contenido::after {
@@ -1607,15 +1392,25 @@ main {
   position: absolute;
   inset: 0;
   background: rgba(0, 0, 0, 0.75);
+  pointer-events: none;
 }
-/* Contenedor general */
+
+/* El contenido queda por encima del video */
+
+main:not(.contenido-inicio) > :not(.fondo-contenido) {
+  position: relative;
+  z-index: 1;
+}
+
+
+/* ---------- 18. VIDEO COMPARTIDO DE INICIO ---------- */
+
 .contenido-inicio {
   position: relative;
   isolation: isolate;
 }
 
-/* Video compartido por todas las secciones */
-.video-fondo-global {
+.contenido-inicio .video-fondo-global {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -1626,24 +1421,11 @@ main {
   pointer-events: none;
 }
 
-/* Las secciones dejan ver el video */
 #musica-contenido,
 #galeria-contenido,
 #contacto-contenido {
   position: relative;
   background: transparent;
-}
-
-/* La portada ocupa toda la pantalla */
-.hero-inicio {
-  position: relative;
-  min-height: 100vh;
-  background: transparent;
-}
-/* Márgenes generales de las secciones de Inicio */
-#musica-contenido,
-#galeria-contenido,
-#contacto-contenido {
   width: 90%;
   max-width: 1400px;
   margin-left: auto;
@@ -1651,216 +1433,12 @@ main {
   padding: 3rem 2rem;
   box-sizing: border-box;
 }
-@media (max-width: 768px) {
-  #musica-contenido,
-  #galeria-contenido,
-  #contacto-contenido {
-    width: 95%;
-    padding: 2rem 1rem;
-  
-  }
-}
-
-
-/* SETS EN FILA HORIZONTAL */
-
-.grilla-sets {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
-  margin-top: 25px;
-}
-
-.tarjeta-set {
-  min-width: 0;
-}
-
-.tarjeta-set h3 {
-  margin-bottom: 10px;
-}
-
-.tarjeta-set .video-en-vivo video {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  display: block;
-}
-
-/* TABLET */
-@media (max-width: 768px) {
-  .grilla-sets {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-/* CELULAR */
-@media (max-width: 480px) {
-  .grilla-sets {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* =========================================
-   EN VIVO - DISEÑO EDITORIAL KATDOG
-========================================= */
-
-/* VIDEO PRINCIPAL */
-
-.video-principal-en-vivo {
-  width: 100%;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 5px;
-  background: #080808;
-}
-
-.video-principal-en-vivo video {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-}
-
-/* SECCIÓN DE SETS */
-
-.seccion-sets {
-  margin-top: 55px;
-  margin-bottom: 60px;
-}
-
-.titulo-sets-en-vivo {
-  margin-bottom: 22px;
-}
-
-.titulo-sets-en-vivo h2 {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: clamp(25px, 3vw, 36px);
-  color: white;
-  text-transform: uppercase;
-}
-
-/* GRILLA HORIZONTAL */
-
-.grilla-sets {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-}
-
-/* TARJETAS */
-
-.tarjeta-set {
-  min-width: 0;
-  padding: 12px;
-  background: rgba(8, 8, 8, 0.82);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-top: 2px solid #d7061c;
-  border-radius: 4px;
-  transition: transform 0.3s ease,
-              border-color 0.3s ease,
-              background 0.3s ease;
-}
-
-.tarjeta-set:hover {
-  transform: translateY(-4px);
-  border-color: #d7061c;
-  background: rgba(15, 15, 15, 0.95);
-}
-
-/* ENCABEZADO DE CADA SET */
-
-.encabezado-set {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 10px;
-}
-
-.encabezado-set h3 {
-  margin: 0;
-  color: white;
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 20px;
-  letter-spacing: 2px;
-}
-
-.encabezado-set h3 span {
-  color: #d7061c;
-}
-
-.set-indicador {
-  font-family: 'Barlow', sans-serif;
-  font-size: 9px;
-  letter-spacing: 2px;
-  color: #d7061c;
-}
-
-/* VIDEOS PEQUEÑOS */
-
-.tarjeta-set .video-en-vivo {
-  width: 100%;
-  overflow: hidden;
-  border-radius: 3px;
-  background: #080808;
-}
-
-.tarjeta-set .video-en-vivo video {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-}
-
-/* TABLET */
-
-@media (max-width: 900px) {
-  .grilla-sets {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-/* CELULAR */
-
-@media (max-width: 480px) {
-  .grilla-sets {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-
-  .seccion-sets {
-    margin-top: 40px;
-  }
-}
-
-/* MARCO ROJO DEL VIDEO PRINCIPAL */
-
-.video-principal-en-vivo {
-  width: 100%;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-top: 2px solid #d7061c;
-  border-radius: 4px;
-  background: rgba(8, 8, 8, 0.82);
-}
-
-.video-principal-en-vivo video {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-}
-
-/* =========================================
-   AJUSTE FINAL DE LA PORTADA DE INICIO
-========================================= */
 
 .pagina-inicio main.contenido-inicio {
   padding: 0;
   position: relative;
   isolation: isolate;
 }
-
-/* PORTADA COMPLETA */
 
 .pagina-inicio .hero-inicio {
   position: relative;
@@ -1872,17 +1450,11 @@ main {
   isolation: isolate;
 }
 
-/* Capa de fondo */
-
-
 .pagina-inicio .hero-capa {
   position: absolute;
   inset: 0;
   z-index: 1;
 }
-
-
-/* CENTRO DE LA PORTADA */
 
 .pagina-inicio .hero-centro {
   flex: 1;
@@ -1912,10 +1484,7 @@ main {
   bottom: 40%;
 }
 
-/* VIDEO DE FONDO: SOLO EN LA PORTADA */
-
-
-/* VIDEO DE FONDO: PORTADA DE INICIO */
+/* Video de fondo de la portada */
 
 .pagina-inicio .hero-inicio .video-fondo-global {
   position: absolute;
@@ -1930,8 +1499,7 @@ main {
   pointer-events: none;
 }
 
-
-/* CINTA INFERIOR */
+/* Cinta inferior */
 
 .cinta-katdog {
   position: relative;
@@ -1959,8 +1527,7 @@ main {
   white-space: nowrap;
 }
 
-
-/* FOOTER DE INICIO */
+/* Footer de Inicio */
 
 .pagina-inicio .hero-pie {
   position: relative;
@@ -1984,9 +1551,168 @@ main {
   gap: 0.75rem;
 }
 
-/* CELULARES */
+
+/* ---------- 19. AJUSTES RESPONSIVE ---------- */
+
+/* Tablets */
+
+@media (max-width: 991.98px) {
+  .estadisticas {
+    width: 70%;
+  }
+
+  .grilla-sets {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+/* Celulares */
+
+@media (max-width: 767.98px) {
+
+  .box-nosotros {
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1.2rem;
+  }
+
+  .imagen-nosotros {
+    width: 100%;
+    height: 280px;
+    order: 2;
+  }
+
+  .texto-nosotros {
+    order: 1;
+  }
+
+  .texto-nosotros p {
+    font-size: 17px;
+    line-height: 1.5;
+  }
+
+  .integrante,
+  .integrante-invertido {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+    margin-bottom: 45px;
+  }
+
+  .foto-integrante {
+    width: 100%;
+  }
+
+  .foto-integrante img {
+    height: auto;
+    max-height: 400px;
+  }
+
+  .contenedor-galeria {
+    margin: 35px auto;
+  }
+
+  .collage-galeria {
+    width: calc(100% - 70px);
+    gap: 1rem;
+  }
+
+  .foto-galeria {
+    flex-basis: 85%;
+    height: 430px;
+  }
+
+  .flecha-galeria {
+    width: 38px;
+    height: 38px;
+    font-size: 17px;
+  }
+
+  .en-vivo {
+    width: 94%;
+    padding: 2rem 0;
+  }
+
+  .video-principal-en-vivo {
+    margin-bottom: 3rem;
+  }
+
+  .grilla-sets {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #musica-contenido,
+  #galeria-contenido,
+  #contacto-contenido {
+    width: 95%;
+    padding: 2rem 1rem;
+  }
+
+  .estadisticas {
+    width: 85%;
+    gap: 2rem;
+  }
+
+  .estadisticas span {
+    font-size: 3rem;
+  }
+}
+
+
+/* Celulares pequeños */
 
 @media (max-width: 575.98px) {
+
+  .encabezado-trayectoria img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    object-position: center 70%;
+  }
+
+  .encabezado-trayectoria h1 {
+    font-size: 2rem;
+  }
+
+  .trayectoria h2 {
+    font-size: 1.5rem;
+  }
+
+  .trayectoria section p {
+    font-size: 1rem;
+  }
+
+  .pagina-musica {
+    padding-top: 40px;
+    padding-bottom: 45px;
+  }
+
+  .introduccion-musica {
+    margin-bottom: 45px;
+  }
+
+  .bloque-musical {
+    margin-bottom: 55px;
+  }
+
+  .intro-galeria h1 {
+    font-size: 55px;
+  }
+
+  .contacto {
+    padding-top: 35px;
+    padding-bottom: 60px;
+  }
+
+  .contacto-seccion h1 {
+    font-size: 2.8rem;
+  }
+
+  .contacto-datos a {
+    font-size: 1.05rem;
+  }
+
   .pagina-inicio .hero-inicio {
     min-height: calc(100svh - 65px);
   }
@@ -2011,18 +1737,37 @@ main {
   .pagina-inicio .contenedor-footer {
     justify-content: center;
   }
+}
 
-/* ELIMINAR FLECHA DE REPRODUCCIÓN EN IPHONE */
+
+/* ---------- 20. AJUSTES PARA CELULARES TÁCTILES ---------- */
+
+@media (hover: none) {
+  body.cursor-activo {
+    cursor: auto;
+  }
+
+  .cursor-punto {
+    display: none;
+  }
+}
+
+
+/* ---------- 21. VIDEO: OCULTAR CONTROLES Y FLECHA ---------- */
+
+/* Se aplica al video de fondo, no a los reproductores de contenido. */
+
+.video-fondo-global {
+  pointer-events: none;
+  -webkit-appearance: none;
+}
+
+.video-fondo-global::-webkit-media-controls,
+.video-fondo-global::-webkit-media-controls-panel,
 .video-fondo-global::-webkit-media-controls-start-playback-button {
   display: none !important;
   -webkit-appearance: none;
 }
 
-.video-fondo-global::-webkit-media-controls {
-  display: none !important;
-}
 
-
-.video-fondo-global {
-  pointer-events: none;
-}
+/* ---------- FIN DEL CSS ---------- */
