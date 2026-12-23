@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 
@@ -22,79 +21,74 @@
 <body class="pagina-inicio">
 
   <!-- MENÚ PRINCIPAL -->
-  <header class="container">
-    <nav class="navbar navbar-expand-lg" aria-label="Principal">
-      <div class="container-fluid">
+<header class="container">
+  <nav class="navbar navbar-expand-lg" aria-label="Principal">
+    <div class="container-fluid">
 
-        <a class="navbar-brand d-lg-none" href="index.html">
-          KatDog
-        </a>
+      <!-- LOGO A LA IZQUIERDA -->
+      <a class="navbar-brand" href="index.html">
+        KatDog
+      </a>
 
-        <!-- BOTÓN HAMBURGUESA + IDIOMAS + MOVIMIENTO -->
-        <div class="grupo-controles-navbar">
+      <!-- HAMBURGUESA: SOLO EN CELULAR -->
+      <button class="navbar-toggler" type="button"
+        data-bs-toggle="collapse" data-bs-target="#menu"
+        aria-controls="menu" aria-expanded="false"
+        aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
 
-          <button class="navbar-toggler" type="button"
-            data-bs-toggle="collapse" data-bs-target="#menu"
-            aria-controls="menu" aria-expanded="false"
-            aria-label="Abrir menú">
+      <!-- NAVEGACIÓN CENTRAL -->
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav align-items-lg-center">
 
-            <span class="navbar-toggler-icon"></span>
-          </button>
+          <li class="nav-item">
+            <a class="nav-link" href="index.html"
+              data-i18n="inicio">Inicio</a>
+          </li>
 
-          <!-- BOTONES SIEMPRE VISIBLES -->
-          <div class="d-flex align-items-center gap-2">
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#"
+              id="menuKatdog" role="button"
+              data-bs-toggle="dropdown" aria-expanded="false"
+              data-i18n="katdog">KatDog</a>
 
-            <button type="button" class="btn btn-sm btn-outline-light"
-              data-language="es" aria-label="Español">ES</button>
+            <ul class="dropdown-menu" aria-labelledby="menuKatdog">
+              <li><a class="dropdown-item" href="katdog/" data-i18n="sobre">Sobre KatDog</a></li>
+              <li><a class="dropdown-item" href="trayectoria/" data-i18n="trayectoria">Trayectoria</a></li>
+              <li><a class="dropdown-item" href="musica/" data-i18n="musica">Música</a></li>
+              <li><a class="dropdown-item" href="en-vivo/" data-i18n="envivo">En vivo</a></li>
+              <li><a class="dropdown-item" href="galeria/" data-i18n="galeria">Galería</a></li>
+            </ul>
+          </li>
 
-            <button type="button" class="btn btn-sm btn-outline-light"
-              data-language="en" aria-label="English">EN</button>
+          <li class="nav-item">
+            <a class="nav-link" href="contacto/" data-i18n="contacto">Contacto</a>
+          </li>
 
-            <button class="control-movimiento" id="toggleMovimiento"
-              type="button"
-              aria-label="Activar o desactivar movimiento">
-              <span id="iconoMovimiento">Ⅱ</span>
-            </button>
+        </ul>
+      </div>
 
-          </div>
+      <!-- CONTROLES A LA DERECHA -->
+      <div class="grupo-controles-navbar">
 
-        </div>
+        <button type="button" class="btn btn-sm btn-outline-light"
+          data-language="es" aria-label="Español">ES</button>
 
-        <!-- MENÚ DESPLEGABLE -->
-        <div class="collapse navbar-collapse" id="menu">
+        <button type="button" class="btn btn-sm btn-outline-light"
+          data-language="en" aria-label="English">EN</button>
 
-          <ul class="navbar-nav ms-auto align-items-lg-center">
-
-            <li class="nav-item">
-              <a class="nav-link" href="index.html"
-                data-i18n="inicio">Inicio</a>
-            </li>
-
-            <li class="nav-item dropdown">
-              <a class="nav-link dropdown-toggle" href="#"
-                id="menuKatdog" role="button"
-                data-bs-toggle="dropdown" aria-expanded="false"
-                data-i18n="katdog">KatDog</a>
-
-              <ul class="dropdown-menu" aria-labelledby="menuKatdog">
-                <li><a class="dropdown-item" href="katdog/" data-i18n="sobre">Sobre KatDog</a></li>
-                <li><a class="dropdown-item" href="trayectoria/" data-i18n="trayectoria">Trayectoria</a></li>
-                <li><a class="dropdown-item" href="musica/" data-i18n="musica">Música</a></li>
-                <li><a class="dropdown-item" href="en-vivo/" data-i18n="envivo">En vivo</a></li>
-                <li><a class="dropdown-item" href="galeria/" data-i18n="galeria">Galería</a></li>
-              </ul>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link" href="contacto/" data-i18n="contacto">Contacto</a>
-            </li>
-
-          </ul>
-        </div>
+        <button class="control-movimiento" id="toggleMovimiento"
+          type="button"
+          aria-label="Activar o desactivar movimiento">
+          <span id="iconoMovimiento">Ⅱ</span>
+        </button>
 
       </div>
-    </nav>
-  </header>
+
+    </div>
+  </nav>
+</header>
 
 
   <!-- CONTENIDO PRINCIPAL -->
