@@ -2082,24 +2082,13 @@ main {
   z-index: 2; /* encima del video y del overlay, debajo del contenido */
   pointer-events: none;
   background-image:
-    /* textura de puntos (opcional, como Dishype; borrá esta línea y el "4px 4px," de background-size si no la querés) */
-    radial-gradient(circle at 50% 50%, transparent 0 1.05px, rgba(2, 3, 4, 0.7) 1.8px),
-    /* líneas verticales */
-    linear-gradient(90deg, rgba(169, 198, 214, 0.07) 0 1px, transparent 1px),
-    /* líneas horizontales */
-    linear-gradient(180deg, rgba(169, 198, 214, 0.07) 0 1px, transparent 1px);
-  background-size:
-    4px 4px,
-    calc(100% / 12) 100%,
-    100% calc(100vw / 12); /* celdas cuadradas, 12 columnas */
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px);
+  background-size: 32px 32px; /* tamaño de cada cuadro */
 }
 
 @media (max-width: 719px) {
   .fondo-contenido::after {
-    /* celdas más grandes en móvil (4 columnas, como Dishype) */
-    background-size:
-      3px 3px,
-      calc(100% / 4) 100%,
-      100% calc(100vw / 4);
+    background-size: 24px 24px; /* cuadros un poco más chicos en móvil */
   }
 }
